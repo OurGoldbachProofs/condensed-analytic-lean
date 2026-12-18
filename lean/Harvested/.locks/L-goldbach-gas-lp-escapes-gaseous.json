@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasLpEscapesGaseous.lean": "bb2174b770365e6fffb1d14b78bb8efae13b932dc7a580db8c3e18edb76884ee"
+  },
+  "harvested_at": "2026-12-18T07:17:28Z",
+  "module": "Conjectures.Goldbach.GasLpEscapesGaseous",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-lp-escapes-gaseous",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
