@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasNullseqToProdzIntertwine.lean": "e137247f3e47b68ef65b6e8b84cac671eab5cc5531808c4dba7e87a0d399af30"
+  },
+  "harvested_at": "2026-12-18T07:17:31Z",
+  "module": "Conjectures.Goldbach.GasNullseqToProdzIntertwine",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-nullseq-to-prodz-intertwine",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

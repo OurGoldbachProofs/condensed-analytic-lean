@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasPbanachSubaddGaseousInLp.lean": "f7f8ef402f2d139d75bf9845f378d8cba779f38ff5efdeb198706896bfd36b85"
+  },
+  "harvested_at": "2026-12-18T07:17:31Z",
+  "module": "Conjectures.Goldbach.GasPbanachSubaddGaseousInLp",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-pbanach-subadd-gaseous-in-lp",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
