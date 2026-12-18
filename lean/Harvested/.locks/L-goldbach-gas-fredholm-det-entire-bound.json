@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasFredholmDetEntireBound.lean": "b81c3348685e5bf2c9775e83e2f30ddbf84eb63ac7d9cdd70022eb3872185e90"
+  },
+  "harvested_at": "2026-12-18T07:17:22Z",
+  "module": "Conjectures.Goldbach.GasFredholmDetEntireBound",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "A. Grothendieck, La théorie de Fredholm (Bull. Soc. Math. France 84, 1956, 319–384); D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX)",
+  "task_id": "L-goldbach-gas-fredholm-det-entire-bound",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

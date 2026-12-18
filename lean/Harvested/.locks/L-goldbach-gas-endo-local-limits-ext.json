@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasEndoLocalLimitsExt.lean": "6ebfb0ca4f0393d255a443a48f7a7e8aa24c142c31056ce1ed8928fb06b8f7b0"
+  },
+  "harvested_at": "2026-12-18T07:17:22Z",
+  "module": "Conjectures.Goldbach.GasEndoLocalLimitsExt",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-endo-local-limits-ext",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

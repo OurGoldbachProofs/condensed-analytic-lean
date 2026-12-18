@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasFpProductLinearDual.lean": "cb186913289a264c95983608c7d42cc435961445431a1ad4cbcd27183045a184"
+  },
+  "harvested_at": "2026-12-18T07:17:22Z",
+  "module": "Conjectures.Goldbach.GasFpProductLinearDual",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-fp-product-linear-dual",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

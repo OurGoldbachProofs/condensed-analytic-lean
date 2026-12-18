@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasFiniteRankNuclearTrace.lean": "1ddbb9c0eead06e0121ddc51e5f144282a85ce142809a929573f47143743c066"
+  },
+  "harvested_at": "2026-12-18T07:17:22Z",
+  "module": "Conjectures.Goldbach.GasFiniteRankNuclearTrace",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture IX: Trace-class & nuclear maps); A. Grothendieck, Produits tensoriels topologiques et espaces nucléaires (1955)",
+  "task_id": "L-goldbach-gas-finite-rank-nuclear-trace",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
