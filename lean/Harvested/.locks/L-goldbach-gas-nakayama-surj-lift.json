@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasNakayamaSurjLift.lean": "f04afb2bb8c3116edde9c1a07ba9b771235c18dc9cbc1af442e4764375683529"
+  },
+  "harvested_at": "2026-12-18T07:17:28Z",
+  "module": "Conjectures.Goldbach.GasNakayamaSurjLift",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-nakayama-surj-lift",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

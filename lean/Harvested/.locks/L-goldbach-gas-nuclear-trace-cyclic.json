@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasNuclearTraceCyclic.lean": "488d76ab024864e17d6c2212705c87cbe5750ec9cc070a96f7ad30eb31546816"
+  },
+  "harvested_at": "2026-12-18T07:17:28Z",
+  "module": "Conjectures.Goldbach.GasNuclearTraceCyclic",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture IX: Trace-class ideal & cyclicity); P. Scholze, Real Local Langlands (Ch. VI)",
+  "task_id": "L-goldbach-gas-nuclear-trace-cyclic",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

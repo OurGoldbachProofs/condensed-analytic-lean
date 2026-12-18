@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasMatrixDetExpTrace.lean": "0d92ea5a6ff69e4033e435baf54427961e13ab11205494be3c3198f92572fe49"
+  },
+  "harvested_at": "2026-12-18T07:17:28Z",
+  "module": "Conjectures.Goldbach.GasMatrixDetExpTrace",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX: Fredholm determinants); C. G. J. Jacobi (1841) / classical finite-rank det(exp A) = exp(tr A)",
+  "task_id": "L-goldbach-gas-matrix-det-exp-trace",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
