@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasScholzeRealAddUniquePower.lean": "951d380642f6f54b38a6f8a16d093b419139890cb11193bf7d3a3917526ad68c"
+  },
+  "harvested_at": "2026-12-18T07:17:33Z",
+  "module": "Conjectures.Goldbach.GasScholzeRealAddUniquePower",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Scholze, MathOverflow #508426 (Feb 22, 2026) & Gestalten (Lecture 13, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+  "task_id": "L-goldbach-gas-scholze-real-add-unique-power",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

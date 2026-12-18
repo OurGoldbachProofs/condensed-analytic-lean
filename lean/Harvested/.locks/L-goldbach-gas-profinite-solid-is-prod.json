@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasProfiniteSolidIsProd.lean": "1727d8d8192ab007847aecc46fdb62ef7b45a17655ad7abef8cc323aae1d0c20"
+  },
+  "harvested_at": "2026-12-18T07:17:33Z",
+  "module": "Conjectures.Goldbach.GasProfiniteSolidIsProd",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-profinite-solid-is-prod",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
