@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasModularTempered.lean": "fec8e6f353881a2f1e547adf2f8d4fa00d149909e51a3af931ece162d31ce769"
+  },
+  "harvested_at": "2026-12-18T07:17:28Z",
+  "module": "Conjectures.Goldbach.GasModularTempered",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-modular-tempered",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
