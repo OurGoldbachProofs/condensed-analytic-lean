@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasMathlibSolidIntBase.lean": "7adf6b5bd90fc2f4af82da81ccf1235f5bbb7862522cdc55da0452a6ff3152d9"
+  },
+  "harvested_at": "2026-12-18T07:17:28Z",
+  "module": "Conjectures.Goldbach.GasMathlibSolidIntBase",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-mathlib-solid-int-base",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
