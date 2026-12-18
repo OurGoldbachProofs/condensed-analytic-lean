@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasCompactFredholmKerRange.lean": "e37283bff3f9b94de84f36738315bea3d0a1dde56d29e1aa3d92ec09c8ffb4d1"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasCompactFredholmKerRange",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-compact-fredholm-ker-range",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
