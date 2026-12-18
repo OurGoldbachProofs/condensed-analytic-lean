@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasTwistorEndomorphismQuaternion.lean": "f802832cabeaaeb674b374c77ecd5d367fde54be7faa5fef19aea694fce1c373"
+  },
+  "harvested_at": "2026-12-18T07:17:36Z",
+  "module": "Conjectures.Goldbach.GasTwistorEndomorphismQuaternion",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Scholze, Real Local Langlands (End(O(1/2)) ≅ ℍ on P^1_tw, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf); Fargues–Fontaine (Astérisque 406, 2018)",
+  "task_id": "L-goldbach-gas-twistor-endomorphism-quaternion",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
