@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasTemperedCauchyClosure.lean": "68b0fe4859ef5a4252c22c01bb4e7d80c31a0d379a4c32af596efe171facac7f"
+  },
+  "harvested_at": "2026-12-18T07:17:36Z",
+  "module": "Conjectures.Goldbach.GasTemperedCauchyClosure",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-tempered-cauchy-closure",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

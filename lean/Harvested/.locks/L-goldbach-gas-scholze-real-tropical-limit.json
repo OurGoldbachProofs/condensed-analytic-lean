@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasScholzeRealTropicalLimit.lean": "729614edd1851e4e96c0f23f0d5b33ef11bbdb6eaf8e8a5641cca8d81c94cf0a"
+  },
+  "harvested_at": "2026-12-18T07:17:36Z",
+  "module": "Conjectures.Goldbach.GasScholzeRealTropicalLimit",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Scholze, MathOverflow #508426 (Feb 22, 2026) & Gestalten (Lecture 13: Tropical degeneration at s → 0⁺, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf); O. Viro (2001, Dequantization)",
+  "task_id": "L-goldbach-gas-scholze-real-tropical-limit",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

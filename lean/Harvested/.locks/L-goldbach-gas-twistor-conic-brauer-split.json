@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasTwistorConicBrauerSplit.lean": "b47e0a4fbbed0a7fefcabf18ccc100748f76c1855f6483b053d2e6b5889520e2"
+  },
+  "harvested_at": "2026-12-18T07:17:36Z",
+  "module": "Conjectures.Goldbach.GasTwistorConicBrauerSplit",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Scholze, Real Local Langlands (2024–2025, Real twistor line P^1_tw = Proj R[X,Y,Z]/(X^2+Y^2+Z^2), https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf); C. Simpson (1997)",
+  "task_id": "L-goldbach-gas-twistor-conic-brauer-split",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
