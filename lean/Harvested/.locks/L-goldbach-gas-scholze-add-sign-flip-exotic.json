@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasScholzeAddSignFlipExotic.lean": "002737ae4a02deab08c18999268448f67cc94996f6393d116703ba9dfa18f8a2"
+  },
+  "harvested_at": "2026-12-18T07:17:33Z",
+  "module": "Conjectures.Goldbach.GasScholzeAddSignFlipExotic",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-scholze-add-sign-flip-exotic",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
