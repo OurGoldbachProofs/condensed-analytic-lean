@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasPadicFrobeniusLiftStep.lean": "0aebfbdb46d19bcddb7dcaf8b7a97d0fff3a319292420bf5a9b28ec5de94cd94"
+  },
+  "harvested_at": "2026-12-18T07:17:31Z",
+  "module": "Conjectures.Goldbach.GasPadicFrobeniusLiftStep",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Scholze, Perfectoid spaces (Publ. Math. IHES 116, 2012, §3 Tilting equivalence); L. Fargues & J.-M. Fontaine (Astérisque 406, 2018)",
+  "task_id": "L-goldbach-gas-padic-frobenius-lift-step",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
