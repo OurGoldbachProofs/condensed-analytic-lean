@@ -1,0 +1,194 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-gas-prodz-shift-iso",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lecture 5: P^■ ≅ ∏_ℕ ℤ, https://www.mpim-bonn.mpg.de/node/12493); J. E. Rodríguez Camargo, Notes on solid geometry (arXiv:2603.03012v1, March 2026, §3.3)",
+      "statement": "let Z := CategoryTheory.MonoidalCategory.tensorUnit LightCondAb; let D := CategoryTheory.Discrete.functor (fun _ : ℕ => Z); let prodZ := CategoryTheory.Limits.limit D; let π (n : ℕ) : prodZ ⟶ Z := CategoryTheory.Limits.limit.π D ⟨n⟩; let R : prodZ ⟶ prodZ := CategoryTheory.Limits.limit.lift D (CategoryTheory.Limits.Cone.mk prodZ (CategoryTheory.Discrete.natTrans (fun n => match n.as with | 0 => 0 | k + 1 => π k))); CategoryTheory.IsIso (CategoryTheory.CategoryStruct.id prodZ - R)",
+      "plain_statement": {
+        "zh": "子课题 1a（P^■ ≅ ∏_ℕ ℤ 拆分）：可数直积 ∏_ℕ ℤ 上右移差分算子 1 - R 是同构（部分和显式逆）",
+        "en": "Sub-task 1a (P^■ ≅ ∏_ℕ ℤ): right-shift difference 1 - R on ∏_{n:ℕ} ℤ in LightCondAb is an isomorphism"
+      },
+      "brief": {
+        "zh": "Wave 3A 细粒度子课题（Analytic Stacks 第 5 讲 `P^■ ≅ ∏_ℕ ℤ` 拆解第 1 步）。在 `LightCondAb` 中，令 `prodZ = ∏_{n:ℕ} ℤ`，`R : prodZ ⟶ prodZ` 为右移态射 `(x_0, x_1, ...) ↦ (0, x_0, x_1, ...)`。通过构造显式部分和逆态射 `S ≫ π_k = ∑_{j ≤ k} π_j` 并逐分量检验 `(1 - R) ≫ S = 1` 与 `S ≫ (1 - R) = 1`，证明 `1 - R` 是同构。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 5, https://www.mpim-bonn.mpg.de/node/12493); J. E. Rodríguez Camargo (arXiv:2603.03012v1, 2026, §3.3)。",
+        "en": "Wave 3A fine-grained sub-task (step 1 of `P^■ ≅ ∏_ℕ ℤ`). On `prodZ = ∏_{n:ℕ} ℤ` in `LightCondAb`, prove that `𝟙 prodZ - R` (where `R` is the right shift `(x_0, x_1, ...) ↦ (0, x_0, x_1, ...)`) is an isomorphism via the explicit partial-sum inverse `k ↦ ∑_{j ≤ k} π_j`. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 5); J. E. Rodríguez Camargo (arXiv:2603.03012v1, 2026, §3.3)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-nullseq-to-prodz-intertwine",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lecture 5: P^■ ≅ ∏_ℕ ℤ, https://www.mpim-bonn.mpg.de/node/12493); J. E. Rodríguez Camargo, Notes on solid geometry (arXiv:2603.03012v1, March 2026, §3.3)",
+      "statement": "let ι : LightProfinite.of PUnit ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨fun _ => (OnePoint.infty : LightProfinite.NatUnionInfty), continuous_const⟩; let pt (k : ℕ) : LightProfinite.of PUnit ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨fun _ => (OnePoint.some k : LightProfinite.NatUnionInfty), continuous_const⟩; let F := CategoryTheory.Functor.comp lightProfiniteToLightCondSet (LightCondensed.free ℤ); let Z := F.obj (LightProfinite.of PUnit); let i := F.map ι; let shiftFun : LightProfinite.NatUnionInfty → LightProfinite.NatUnionInfty := fun x => match x with | OnePoint.infty => OnePoint.infty | OnePoint.some n => OnePoint.some (n + 1); let hcont : Continuous shiftFun := (LightProfinite.continuous_iff_convergent shiftFun).mpr (((LightProfinite.continuous_iff_convergent (id : LightProfinite.NatUnionInfty → LightProfinite.NatUnionInfty)).mp continuous_id).comp (Filter.tendsto_add_atTop_nat 1)); let S : LightProfinite.NatUnionInfty ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨shiftFun, hcont⟩; let hιS : CategoryTheory.CategoryStruct.comp ι S = ι := CategoryTheory.ConcreteCategory.hom_ext _ _ (fun _ => rfl); let hcond : CategoryTheory.CategoryStruct.comp i (CategoryTheory.CategoryStruct.comp (F.map S) (CategoryTheory.Limits.cokernel.π i)) = 0 := (CategoryTheory.Category.assoc _ _ _).symm.trans ((congrArg (fun f => CategoryTheory.CategoryStruct.comp f (CategoryTheory.Limits.cokernel.π i)) ((F.map_comp ι S).symm.trans (congrArg F.map hιS))).trans (CategoryTheory.Limits.cokernel.condition i)); let P := CategoryTheory.Limits.cokernel i; let shiftP := CategoryTheory.Limits.cokernel.desc i (CategoryTheory.CategoryStruct.comp (F.map S) (CategoryTheory.Limits.cokernel.π i)) hcond; let D := CategoryTheory.Discrete.functor (fun _ : ℕ => Z); let prodZ := CategoryTheory.Limits.limit D; let π (n : ℕ) : prodZ ⟶ Z := CategoryTheory.Limits.limit.π D ⟨n⟩; let R : prodZ ⟶ prodZ := CategoryTheory.Limits.limit.lift D (CategoryTheory.Limits.Cone.mk prodZ (CategoryTheory.Discrete.natTrans (fun n => match n.as with | 0 => 0 | k + 1 => π k))); ∃ η : P ⟶ prodZ, CategoryTheory.CategoryStruct.comp shiftP η = CategoryTheory.CategoryStruct.comp η R ∧ ∀ k m : ℕ, CategoryTheory.CategoryStruct.comp (F.map (pt k)) (CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.cokernel.π i) (CategoryTheory.CategoryStruct.comp η (π m))) = if k = m then CategoryTheory.CategoryStruct.id Z else 0",
+      "plain_statement": {
+        "zh": "子课题 1b（P^■ ≅ ∏_ℕ ℤ 拆分）：构造零序列模到可数直积的典范坐标态射 η : P ⟶ ∏_ℕ ℤ 并证其与移位算子精确交织",
+        "en": "Sub-task 1b (P^■ ≅ ∏_ℕ ℤ): construct canonical coordinate morphism η : P ⟶ ∏_{n:ℕ} ℤ intertwining shiftP and R"
+      },
+      "brief": {
+        "zh": "Wave 3A 细粒度子课题（Analytic Stacks 第 5 讲 `P^■ ≅ ∏_ℕ ℤ` 拆解第 2 步）。在 `LightCondAb` 中，利用 `{m}` 在 `ℕ∪{∞}` 中开闭的性质构造第 `m` 坐标特征态射 `P ⟶ ℤ`（把 `[k] ↦ δ_{k,m}`、`[∞] ↦ 0`），聚合成典范坐标映射 `η : P ⟶ ∏_{n:ℕ} ℤ`，并证明两件事：(1) 与移位精确交织 `shiftP ≫ η = η ≫ R`；(2) 基向量求值满足 `pt k ≫ cokernel.π i ≫ η ≫ π m = δ_{k,m} · 𝟙 Z`。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 5); J. E. Rodríguez Camargo (arXiv:2603.03012v1, 2026, §3.3)。",
+        "en": "Wave 3A fine-grained sub-task (step 2 of `P^■ ≅ ∏_ℕ ℤ`). Using clopenness of `{m} ⊂ ℕ∪{∞}`, construct the canonical coordinate map `η : P ⟶ ∏_{n:ℕ} ℤ` in `LightCondAb` satisfying `shiftP ≫ η = η ≫ R` and Kronecker-delta evaluation on point generators `[k]`. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 5); J. E. Rodríguez Camargo (arXiv:2603.03012v1, 2026, §3.3)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-solidification-nullseq",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lecture 5: P^■ ≅ ∏_ℕ ℤ, https://www.mpim-bonn.mpg.de/node/12493); J. E. Rodríguez Camargo, Notes on solid geometry (arXiv:2603.03012v1, March 2026, §3.3 Theorem 3.3.1)",
+      "statement": "let ι : LightProfinite.of PUnit ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨fun _ => (OnePoint.infty : LightProfinite.NatUnionInfty), continuous_const⟩; let F := CategoryTheory.Functor.comp lightProfiniteToLightCondSet (LightCondensed.free ℤ); let i := F.map ι; let shiftFun : LightProfinite.NatUnionInfty → LightProfinite.NatUnionInfty := fun x => match x with | OnePoint.infty => OnePoint.infty | OnePoint.some n => OnePoint.some (n + 1); let hcont : Continuous shiftFun := (LightProfinite.continuous_iff_convergent shiftFun).mpr (((LightProfinite.continuous_iff_convergent (id : LightProfinite.NatUnionInfty → LightProfinite.NatUnionInfty)).mp continuous_id).comp (Filter.tendsto_add_atTop_nat 1)); let S : LightProfinite.NatUnionInfty ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨shiftFun, hcont⟩; let hιS : CategoryTheory.CategoryStruct.comp ι S = ι := CategoryTheory.ConcreteCategory.hom_ext _ _ (fun _ => rfl); let hcond : CategoryTheory.CategoryStruct.comp i (CategoryTheory.CategoryStruct.comp (F.map S) (CategoryTheory.Limits.cokernel.π i)) = 0 := (CategoryTheory.Category.assoc _ _ _).symm.trans ((congrArg (fun f => CategoryTheory.CategoryStruct.comp f (CategoryTheory.Limits.cokernel.π i)) ((F.map_comp ι S).symm.trans (congrArg F.map hιS))).trans (CategoryTheory.Limits.cokernel.condition i)); let P := CategoryTheory.Limits.cokernel i; let shiftP := CategoryTheory.Limits.cokernel.desc i (CategoryTheory.CategoryStruct.comp (F.map S) (CategoryTheory.Limits.cokernel.π i)) hcond; let solidOp := CategoryTheory.CategoryStruct.id P - shiftP; let prodZ := CategoryTheory.Limits.limit (CategoryTheory.Discrete.functor (fun _ : ℕ => CategoryTheory.MonoidalCategory.tensorUnit LightCondAb)); ∃ η : P ⟶ prodZ, ∀ M : LightCondAb, CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre solidOp).app M) → CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre η).app M)",
+      "plain_statement": {
+        "zh": "子课题 1c（P^■ ≅ ∏_ℕ ℤ 总成）：典范映射 η : P ⟶ ∏_ℕ ℤ 对一切轻固态阿贝尔群诱导内同态同构",
+        "en": "Sub-task 1c (P^■ ≅ ∏_ℕ ℤ master): canonical η : P ⟶ ∏_{n:ℕ} ℤ induces an isomorphism on ihom(-, M) for all light solid M"
+      },
+      "brief": {
+        "zh": "Wave 3A 旗舰收口子课题（Analytic Stacks 第 5 讲与 Camargo `arXiv:2603.03012v1` 定理 3.3.1）。证明在 `LightCondAb` 中存在典范坐标态射 `η : P ⟶ ∏_{n:ℕ} ℤ`，使得对任意轻固态阿贝尔群 `M`（即 `(pre (1 - shiftP)).app M` 为同构），`(pre η).app M` 亦为同构，从而确立 `∏_ℕ ℤ` 是 `P` 的万有轻固态化 `P^■`。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 5); J. E. Rodríguez Camargo (arXiv:2603.03012v1, 2026, §3.3)。",
+        "en": "Wave 3A centerpiece sub-task (Analytic Stacks Lecture 5; Camargo `arXiv:2603.03012v1` Thm. 3.3.1). Certify that `η : P ⟶ ∏_{n:ℕ} ℤ` induces an isomorphism `(MonoidalClosed.pre η).app M` for every light solid `M : LightCondAb`, establishing `P^■ ≅ ∏_{n:ℕ} ℤ`. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 5); J. E. Rodríguez Camargo (arXiv:2603.03012v1, 2026, §3.3)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-solid-limit-reduces-to-base",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Mathlib/Condensed/Solid.lean lines 22–23 official TODOs (D. Asgeirsson, 2023–2026); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Lecture V Proposition 5.7 & Theorem 5.8)",
+      "statement": "(∀ (R : Type 1) [Ring R] (J : Type) [CategoryTheory.SmallCategory J] (F : CategoryTheory.Functor J (CondensedMod.{0} R)), (∀ j : J, CondensedMod.IsSolid R (F.obj j)) → CondensedMod.IsSolid R (CategoryTheory.Limits.limit F)) ∧ (∀ (R : Type 1) [Ring R], CondensedMod.IsSolid R ((Condensed.profiniteFree R).obj (Profinite.of PUnit)) → ∀ S : Profinite.{0}, CondensedMod.IsSolid R ((Condensed.profiniteSolid R).obj S))",
+      "plain_statement": {
+        "zh": "子课题 2a（Mathlib Solid.lean TODO 归约引擎）：CondensedMod.IsSolid 对极限封闭，且把两个官方 TODO 同时归约到单点基环 R 自身的固态性",
+        "en": "Sub-task 2a (Mathlib Solid.lean reduction): IsSolid is closed under limits and reduces both official TODOs to IsSolid of rank-1 R"
+      },
+      "brief": {
+        "zh": "Wave 3A 关键范畴杠杆（一举把 Mathlib `Solid.lean` 第 22 行与第 23 行两个悬置官方 TODO 同时归约到单个对象 `R`）。证明：(1) `CondensedMod.IsSolid R` 对任意小图极限封闭（由 `yoneda` 把极限变为集合极限立得）；(2) 若秩 1 自由凝聚模 `R = (profiniteFree R).obj *` 是固态的，则每个有限集上的 `(finFree R).obj F` 作为有限直积是固态的，进而右 Kan 扩张 `(profiniteSolid R).obj S`（本质小极限）对任意 `S : Profinite.{0}` 自动固态！参考文献：Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Lecture V)。",
+        "en": "Wave 3A categorical lever reducing BOTH official TODOs in `Mathlib/Condensed/Solid.lean` (lines 22–23) to a single object check. Prove: (1) `CondensedMod.IsSolid R` is closed under small limits; (2) if `(profiniteFree R).obj *` is solid, then every `(finFree R).obj F` (finite product) and its pointwise right Kan extension `(profiniteSolid R).obj S` is solid for all `S : Profinite.{0}`. References: Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Lecture V)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-profinite-solid-is-prod",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Mathlib/Condensed/Solid.lean & Mathlib/Topology/Category/Profinite/Nobeling/Induction.lean; P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Corollary 5.5)",
+      "statement": "∀ (R : Type 1) [CommRing R] (S : Profinite.{0}) (I : Type), Module.Basis I R (LocallyConstant S R) → Nonempty (CategoryTheory.Iso ((Condensed.profiniteSolid R).obj S) (CategoryTheory.Limits.limit (CategoryTheory.Discrete.functor (fun _ : I => (Condensed.profiniteFree R).obj (Profinite.of PUnit)))))",
+      "plain_statement": {
+        "zh": "子课题 2b（Nöbeling 到固态化的核心桥梁）：当 LocallyConstant S R 有基 I 时，右 Kan 扩张 (profiniteSolid R).obj S ≅ ∏_{i:I} R",
+        "en": "Sub-task 2b (Nöbeling-to-Solid bridge): a basis I of LocallyConstant S R induces (profiniteSolid R).obj S ≅ ∏_{i:I} R in CondensedMod R"
+      },
+      "brief": {
+        "zh": "Wave 3A 关键桥梁（直接把 Mathlib 已证的 Nöbeling 定理 `LocallyConstant.freeOfProfinite` 和域向量空间基接到 `Solid.lean`）。设 `LocallyConstant S R` 有 `R`-基 `I`，对任意紧 Hausdorff 测试空间 `T`，`(lim_Q R[Q])(T) ≅ lim_Q Hom_R(Map(Q, R), C(T, R)) ≅ Hom_R(LocallyConstant S R, C(T, R)) ≅ (I → C(T, R))`，自然同构于乘积 `(∏_{i:I} R)(T)`，从而证明 `(profiniteSolid R).obj S ≅ ∏_{i:I} R`（Scholze `arXiv:2605.03658` 推论 5.5）。参考文献：Mathlib4 `Mathlib/Condensed/Solid.lean`, `Nobeling/Induction.lean`; P. Scholze (arXiv:2605.03658, Cor. 5.5)。",
+        "en": "Wave 3A bridge connecting Mathlib's already-proved Nöbeling theorem (`LocallyConstant.freeOfProfinite`) to `Solid.lean` (Scholze `arXiv:2605.03658`, Cor. 5.5). Given `Module.Basis I R (LocallyConstant S R)`, prove `(Condensed.profiniteSolid R).obj S ≅ ∏_{i:I} R` in `CondensedMod.{0} R` by evaluating the cofiltered limit over finite discrete quotients on every `T : CompHaus`. References: Mathlib4 `Solid.lean`, `Nobeling/Induction.lean`; P. Scholze (arXiv:2605.03658, Cor. 5.5)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-fp-product-linear-dual",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Mathlib/Condensed/Solid.lean line 23 official TODO; P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Lecture V)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime] [TopologicalSpace (ZMod p)] [DiscreteTopology (ZMod p)] (I : Type) (f : (I → ZMod p) →ₗ[ZMod p] ZMod p), Continuous f → ∃ s : Finset I, ∃ c : I → ZMod p, ∀ x : I → ZMod p, f x = ∑ i ∈ s, c i * x i",
+      "plain_statement": {
+        "zh": "子课题 2c（Solid.lean 第 23 行拓扑代数引擎）：任意连续 𝔽_p-线性泛函 (I → 𝔽_p) → 𝔽_p 必为有限个坐标投影的线性组合",
+        "en": "Sub-task 2c (Solid.lean line 23 engine): every continuous 𝔽_p-linear map (I → 𝔽_p) → 𝔽_p factors through finitely many coordinates"
+      },
+      "brief": {
+        "zh": "Wave 3A 轻量高杠杆子课题（与子课题 2a/2b 合拢即直通 Mathlib `Solid.lean` 第 23 行 TODO）。由于 `ZMod p` 赋予离散拓扑且 `f` 连续，`ker f = f⁻¹({0})` 包含 `0` 的一个乘积拓扑柱邻域 `{x | ∀ i ∈ s, x i = 0}`（`s : Finset I`）；对任意 `x`，`x - ∑_{i∈s} x i • Pi.single i 1 ∈ ker f`，立即得 `f x = ∑_{i∈s} f(e_i) * x i`。参考文献：Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Lecture V)。",
+        "en": "Wave 3A sharp algebraic-topological engine for Mathlib `Solid.lean` line 23. Since `ZMod p` is discrete, `f⁻¹({0})` contains a basic product neighborhood `{x | ∀ i ∈ s, x i = 0}` of `0`, forcing `f x = ∑_{i ∈ s} f(Pi.single i 1) * x i`. References: Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Lecture V)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-mathlib-solid-fp-base",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Mathlib/Condensed/Solid.lean line 23 official TODO (D. Asgeirsson, 2023–2026); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Theorem 5.8)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime], CondensedMod.IsSolid (ULift.{1} (ZMod p)) ((Condensed.profiniteFree (ULift.{1} (ZMod p))).obj (Profinite.of PUnit))",
+      "plain_statement": {
+        "zh": "子课题 2d（直通 Mathlib Solid.lean 第 23 行 TODO）：离散凝聚 𝔽_p-模 𝔽_p[*] 满足 CondensedMod.IsSolid",
+        "en": "Sub-task 2d (discharges Solid.lean line 23 via 2a): discrete condensed 𝔽_p-module (profiniteFree 𝔽_p).obj * is solid"
+      },
+      "brief": {
+        "zh": "Wave 3A 直击 Mathlib `Solid.lean` 第 23 行 TODO 的精简版靶心（配合子课题 2a 立即自动推出任意 `S : Profinite` 的 `((profiniteSolid 𝔽_p).obj S).IsSolid`！）。对任意 `X : Profinite.{0}`，将 `𝔽_p[X]^■ ≅ ∏_{i:I} 𝔽_p` 与紧射影有限空间 `(I → 𝔽_p)` 上连续线性对偶结合，证得 `Hom(𝔽_p[X]^■, 𝔽_p) ≃ Hom(𝔽_p[X], 𝔽_p)`。参考文献：Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Theorem 5.8)。",
+        "en": "Wave 3A streamlined bullseye for `Mathlib/Condensed/Solid.lean` line 23 (combined with Sub-task 2a, immediately proves the full official TODO for all `S : Profinite`). Prove `CondensedMod.IsSolid (ULift.{1} (ZMod p))` for the rank-1 discrete condensed module `𝔽_p[*]`. References: Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Theorem 5.8)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-specker-theorem-int",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "E. Specker, Additive Gruppen von Folgen ganzer Zahlen, Portugal. Math. 9 (1950), 131–140; P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Lecture V Prop. 5.7)",
+      "statement": "∀ f : (ℕ → ℤ) →+ ℤ, (∃ N : ℕ, ∀ n : ℕ, N ≤ n → f (Pi.single n 1) = 0) ∧ ∀ a : ℕ → ℤ, f a = ∑' n : ℕ, f (Pi.single n 1) * a n",
+      "plain_statement": {
+        "zh": "子课题 3a（经典 Specker 1950 定理——Solid.lean 第 22 行与 P^■ ≅ ∏_ℕ ℤ 共同的代数心脏）：Hom_Ab(∏_ℕ ℤ, ℤ) ≅ ⊕_ℕ ℤ",
+        "en": "Sub-task 3a (Specker's 1950 theorem — algebraic heart of Solid.lean line 22 & P^■ ≅ ∏_ℕ ℤ): Hom_Ab(∏_ℕ ℤ, ℤ) ≅ ⊕_ℕ ℤ"
+      },
+      "brief": {
+        "zh": "Wave 3A 经典名定理（Mathlib 尚未收录，同时驱动 `P^■ ≅ ∏_ℕ ℤ` 与 `Solid.lean` 第 22 行 TODO）。证明任意阿贝尔群同态 `f : (ℕ → ℤ) →+ ℤ` 必在除有限项外所有基向量 `e_n = Pi.single n 1` 上归零，且对一切序列 `a : ℕ → ℤ` 满足 `f a = ∑' n, f(e_n) * a n`（后半步用 Bézout 把每项拆成 `2^n` 倍数与 `3^n` 倍数之和即可 5 行推出若 `∀ n, f(e_n)=0` 则 `f = 0`；前半步用 `n!` 整除对角论证）。参考文献：E. Specker, Portugal. Math. 9 (1950), 131–140; P. Scholze (arXiv:2605.03658, Lecture V)。",
+        "en": "Wave 3A landmark algebra theorem (missing from Mathlib and powering both `P^■ ≅ ∏_ℕ ℤ` and `Solid.lean` line 22): prove every additive homomorphism `f : (ℕ → ℤ) →+ ℤ` vanishes on `Pi.single n 1` for all `n ≥ N` and satisfies `f a = ∑' n, f (Pi.single n 1) * a n` (using `gcd(2^n, 3^n) = 1` Bézout splitting for the tail vanishing and factorial diagonalization for finite support). References: E. Specker (1950); P. Scholze (arXiv:2605.03658, Lecture V)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-mathlib-solid-int-base",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Mathlib/Condensed/Solid.lean line 22 official hard TODO (D. Asgeirsson, 2023–2026); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Theorem 5.8)",
+      "statement": "CondensedMod.IsSolid (ULift.{1} ℤ) ((Condensed.profiniteFree (ULift.{1} ℤ)).obj (Profinite.of PUnit))",
+      "plain_statement": {
+        "zh": "子课题 3b（直通 Mathlib Solid.lean 第 22 行硬核 TODO）：离散凝聚阿贝尔群 ℤ[*] 满足 CondensedMod.IsSolid",
+        "en": "Sub-task 3b (discharges Solid.lean line 22 via 2a): discrete condensed abelian group (profiniteFree ℤ).obj * is solid"
+      },
+      "brief": {
+        "zh": "Wave 3A 直击 Mathlib `Solid.lean` 第 22 行硬核官方 TODO 的精简靶心（配合子课题 2a 立即自动推出任意 `S : Profinite` 的 `((profiniteSolid ℤ).obj S).IsSolid`！）。结合 Nöbeling 定理（`ℤ[X]^■ ≅ ∏_I ℤ`）与凝聚版 Specker 定理（`Hom_{CondAb}(∏_I ℤ, ℤ) ≅ ⊕_I ℤ`），证明离散凝聚整数群 `ℤ[*]` 是固态的。参考文献：Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Theorem 5.4 & 5.8)。",
+        "en": "Wave 3A streamlined bullseye for the hard TODO on line 22 of `Mathlib/Condensed/Solid.lean` (combined with Sub-task 2a, immediately proves the full TODO for all `S : Profinite`). Prove `CondensedMod.IsSolid (ULift.{1} ℤ)` for the rank-1 discrete condensed abelian group `ℤ[*]`. References: Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Theorems 5.4 & 5.8)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-gas-nullseq-direct-summand",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lectures 4–5, MPIM/IHES 2023–2024, https://www.mpim-bonn.mpg.de/node/12493); Mathlib.Condensed.Light.Sequence (J. van der Schaaf & D. Asgeirsson, 2026)",
+      "statement": "∀ (R : Type) [CommRing R], let ι : LightProfinite.of PUnit ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨fun _ => (OnePoint.infty : LightProfinite.NatUnionInfty), continuous_const⟩; let F := CategoryTheory.Functor.comp lightProfiniteToLightCondSet (LightCondensed.free R); let i := F.map ι; CategoryTheory.InternallyProjective (CategoryTheory.Limits.cokernel i) ∧ Nonempty (CategoryTheory.Iso (CategoryTheory.Limits.biprod (F.obj (LightProfinite.of PUnit)) (CategoryTheory.Limits.cokernel i)) (F.obj LightProfinite.NatUnionInfty))",
+      "plain_statement": {
+        "zh": "轻凝聚零序列自由模 P_R = R[ℕ∪{∞}]/R[∞] 的直和拆分与内部投射性",
+        "en": "Direct-summand splitting R[ℕ∪{∞}] ≅ R[*] ⊞ P_R and internal projectivity of P_R = R[ℕ∪{∞}]/R[∞]"
+      },
+      "brief": {
+        "zh": "第 1 层（轻固态阿贝尔群）核心支柱引理（消解上游 `CondensedAnalytic.NullSeqDirectSummandInput`）。利用常数映射 `π : ℕ∪{∞} ⟶ *` 是 `ι : * ⟶ ℕ∪{∞}`（映向 `∞`）的左逆，将自由轻凝聚模 `R[ℕ∪{∞}]` 拆分为直和 `R[*] ⊞ P_R`（其中 `P_R = cokernel i`），并直接从 Mathlib 2026 已证定理 `LightCondensed.internallyProjective_free_natUnionInfty` 推出直和项 `P_R` 依然满足 `InternallyProjective`。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lectures 4–5, https://www.mpim-bonn.mpg.de/node/12493); Mathlib.Condensed.Light.Sequence (2026)。",
+        "en": "Layer-1 core pillar discharging `CondensedAnalytic.NullSeqDirectSummandInput`. Using the canonical retraction `π : ℕ∪{∞} ⟶ *` of `ι : * ⟶ ℕ∪{∞}` (`() ↦ ∞`), split `R[ℕ∪{∞}] ≅ R[*] ⊞ cokernel i` in `LightCondMod R` and deduce `InternallyProjective (cokernel i)` as a retract of Mathlib's `LightCondensed.internallyProjective_free_natUnionInfty`. References: D. Clausen & P. Scholze, Analytic Stacks (Lectures 4–5, https://www.mpim-bonn.mpg.de/node/12493); Mathlib.Condensed.Light.Sequence (2026)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-int-light-solid",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lecture 5: Light solid abelian groups, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Lecture V)",
+      "statement": "let ι : LightProfinite.of PUnit ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨fun _ => (OnePoint.infty : LightProfinite.NatUnionInfty), continuous_const⟩; let F := CategoryTheory.Functor.comp lightProfiniteToLightCondSet (LightCondensed.free ℤ); let i := F.map ι; let shiftFun : LightProfinite.NatUnionInfty → LightProfinite.NatUnionInfty := fun x => match x with | OnePoint.infty => OnePoint.infty | OnePoint.some n => OnePoint.some (n + 1); let hcont : Continuous shiftFun := (LightProfinite.continuous_iff_convergent shiftFun).mpr (((LightProfinite.continuous_iff_convergent (id : LightProfinite.NatUnionInfty → LightProfinite.NatUnionInfty)).mp continuous_id).comp (Filter.tendsto_add_atTop_nat 1)); let S : LightProfinite.NatUnionInfty ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨shiftFun, hcont⟩; let hιS : CategoryTheory.CategoryStruct.comp ι S = ι := CategoryTheory.ConcreteCategory.hom_ext _ _ (fun _ => rfl); let hcond : CategoryTheory.CategoryStruct.comp i (CategoryTheory.CategoryStruct.comp (F.map S) (CategoryTheory.Limits.cokernel.π i)) = 0 := (CategoryTheory.Category.assoc _ _ _).symm.trans ((congrArg (fun f => CategoryTheory.CategoryStruct.comp f (CategoryTheory.Limits.cokernel.π i)) ((F.map_comp ι S).symm.trans (congrArg F.map hιS))).trans (CategoryTheory.Limits.cokernel.condition i)); let shiftP := CategoryTheory.Limits.cokernel.desc i (CategoryTheory.CategoryStruct.comp (F.map S) (CategoryTheory.Limits.cokernel.π i)) hcond; CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre (CategoryTheory.CategoryStruct.id (CategoryTheory.Limits.cokernel i) - shiftP)).app (CategoryTheory.MonoidalCategory.tensorUnit LightCondAb))",
+      "plain_statement": {
+        "zh": "Clausen–Scholze 第 5 讲基本定理：离散整数 ℤ 是轻固态阿贝尔群（1 - shift 在 ihom(P, ℤ) 上为同构）",
+        "en": "Analytic Stacks Lecture 5 fundamental theorem: discrete ℤ is a light solid abelian group"
+      },
+      "brief": {
+        "zh": "第 1 层旗舰定理（直接补齐 Mathlib `Condensed/Solid.lean` 的 2024 轻固态路线，消解上游 `CondensedAnalytic.IntLightSolidInput`）。证明离散单位对象 `ℤ = 𝟙_ LightCondAb` 满足轻固态判据：在零序列模 `P = ℤ[ℕ∪{∞}]/ℤ[∞]` 上，`1 - shift` 诱导的预复合映射 `(pre (1 - shiftP)).app ℤ` 是同构。具体在每个轻射影有限集 `S` 上，`Hom(P ⊗ ℤ[S], ℤ)` 由连续映射 `S × ℕ∪{∞} → ℤ`（在 `S × {∞}` 上恒为 `0`）组成，紧性保证它们在某个 `N` 之后恒为 `0`，因此差分算子 `(a_n) ↦ (a_n - a_{n+1})` 有显式有限尾和逆 `(b_n) ↦ (∑_{k≥n} b_k)`！结合极限封闭立即可推出 `∏_{n:ℕ} ℤ` 与所有 `ℤ_p` 均为轻固态。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 5, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658)。",
+        "en": "Layer-1 flagship theorem discharging `CondensedAnalytic.IntLightSolidInput` (implementing the 2024 light-solid route missing from Mathlib's `Condensed/Solid.lean`). Prove that the monoidal unit `ℤ = 𝟙_ LightCondAb` is light solid: `pre (1 - shiftP)` is an isomorphism on `ihom P ℤ`. On every light profinite test space `S`, maps `S × ℕ∪{∞} → ℤ` vanishing on `S × {∞}` are locally constant and hence vanish uniformly for `n ≥ N`, so `(a_n) ↦ (a_n - a_{n+1})` admits the explicit finite tail-sum inverse `(b_n) ↦ (∑_{k≥n} b_k)`. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 5, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze (arXiv:2605.03658)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-hom-real-int-zero",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lectures 4–5: Hom(ℝ, ℤ) = 0 & ℝ is not solid, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Lecture IV–V)",
+      "statement": "(∀ (S : LightProfinite.{0}) (f : S × ℝ → ℤ), Continuous f → (∀ s x y, f (s, x + y) = f (s, x) + f (s, y)) → ∀ s x, f (s, x) = 0) ∧ (¬ ∃ a : ℕ → ℝ, Filter.Tendsto a Filter.atTop (nhds 0) ∧ ∀ n : ℕ, a n - a (n + 1) = ((n : ℝ) + 1)⁻¹)",
+      "plain_statement": {
+        "zh": "内同态消零 Hom_LightCondAb(ℝ, ℤ) = 0 与调和级数对 ℝ 非固态性的显式反例见证",
+        "en": "Vanishing of internal hom Hom_LightCondAb(ℝ, ℤ) = 0 and harmonic-series witness that ℝ is not solid"
+      },
+      "brief": {
+        "zh": "第 1 层经典反差引理（消解上游 `CondensedAnalytic.HomRealIntZeroInput`）。证明两件事：(1) 对任意轻射影有限集 `S`，任何关于 `ℝ` 可加的连续映射 `f : S × ℝ → ℤ`（`ℤ` 赋予离散拓扑）恒为 `0`（固定 `s` 后连通空间 `ℝ` 到离散空间 `ℤ` 的连续映射必为常数，且 `f(s, 0) = 0`），这正是内同态 `ihom(ℝ, ℤ) = 0` 与固态化 `ℝ^■ = 0` 的几何源头；(2) 调和零序列 `b_n = 1/(n+1) → 0` 不存在任何满足 `a_n - a_{n+1} = 1/(n+1)` 的趋零实数列 `a_n → 0`（否则 `a_0 - a_N = ∑_{k<N} 1/(k+1) → ∞` 矛盾），直接见证 `1 - shift` 在 `ℝ` 上不满射故 `ℝ` 非固态。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lectures 4–5); P. Scholze (arXiv:2605.03658)。",
+        "en": "Layer-1 foundational contrast discharging `CondensedAnalytic.HomRealIntZeroInput`. Prove: (1) for every light profinite `S`, every continuous map `f : S × ℝ → ℤ` additive in `ℝ` vanishes identically (connectedness of `ℝ` into discrete `ℤ`), proving `ihom(ℝ, ℤ) = 0`; (2) the harmonic null sequence `1/(n+1)` has no null preimage under `a_n - a_{n+1}`, directly witnessing that `ℝ` is not solid. References: D. Clausen & P. Scholze, Analytic Stacks (Lectures 4–5); P. Scholze (arXiv:2605.03658)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-endo-local-limits-ext",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lectures 5 & 12, https://www.mpim-bonn.mpg.de/node/12493); D. Clausen, Continuous K-theory Notes (Theorem 2.6, https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf)",
+      "statement": "(∀ (R : Type) [CommRing R] (P : LightCondMod R) (φ : P ⟶ P) (J : Type) [CategoryTheory.SmallCategory J] (F : CategoryTheory.Functor J (LightCondMod R)) [CategoryTheory.Limits.HasLimit F], (∀ j : J, CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app (F.obj j))) → CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app (CategoryTheory.Limits.limit F))) ∧ (∀ (R : Type) [CommRing R] (P : LightCondMod R) [CategoryTheory.InternallyProjective P] (φ : P ⟶ P) (S : CategoryTheory.ShortComplex (LightCondMod R)), S.ShortExact → CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app S.X₁) → CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app S.X₃) → CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app S.X₂))",
+      "plain_statement": {
+        "zh": "轻固态/气态 φ-局部模范畴的任意极限封闭性与短正合列扩张封闭性（Clausen 定理 2.6 补完）",
+        "en": "Closure of φ-local (solid/gaseous) LightCondMod R objects under arbitrary small limits and extensions"
+      },
+      "brief": {
+        "zh": "第 1/2 层通用范畴支柱（与 Wave 1 核/余核封闭拼齐完整 Clausen 定理 2.6，消解上游 `CondensedAnalytic.EndoLocalLimitsExtInput`）。证明：(1) 任意小图极限封闭性——因 `ihom P` 是右伴随自动保极限，同构族的极限仍是同构；(2) 短正合列扩张封闭性——当 `P` 内部投射时 `ihom P` 保满态射且保核，从而把短正合列 `0 → X₁ → X₂ → X₃ → 0` 映为短正合列，由阿贝尔范畴 5-引理立即推出中间项 `(pre φ).app X₂` 也是同构。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lectures 5 & 12); D. Clausen, Theorem 2.6 (https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf)。",
+        "en": "Layer-1/2 general categorical pillar completing Clausen Theorem 2.6 alongside Wave-1 kernel/cokernel closure (discharges `CondensedAnalytic.EndoLocalLimitsExtInput`). Prove: (1) closure under arbitrary small limits (`ihom P` is a right adjoint, hence preserves limits); (2) closure under short exact extensions via exactness of `ihom P` (from `InternallyProjective P`) and the 5-lemma. References: D. Clausen & P. Scholze, Analytic Stacks (Lectures 5 & 12); D. Clausen, Theorem 2.6 (https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-banach-gaseous-sum",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lecture 12: Gaseous real vector spaces, https://www.mpim-bonn.mpg.de/node/12493); D. Clausen, Continuous K-theory Notes (Remark 2.5 & Thm. 2.6, https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf)",
+      "statement": "∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (l : ℝ), |l| < 1 → (∀ b : ℕ → E, (∃ C : ℝ, ∀ n : ℕ, ‖b n‖ ≤ C) → ∃! a : ℕ → E, (∃ M : ℝ, ∀ n : ℕ, ‖a n‖ ≤ M) ∧ ∀ n : ℕ, a n - l • a (n + 1) = b n) ∧ (∀ b : ℕ → E, Filter.Tendsto b Filter.atTop (nhds 0) → ∃ a : ℕ → E, Filter.Tendsto a Filter.atTop (nhds 0) ∧ ∀ n : ℕ, a n - l • a (n + 1) = b n)",
+      "plain_statement": {
+        "zh": "Banach 空间气态完备性核心定理：任意完备赋范空间上 1 - λ·shift (|λ|<1) 在有界/趋零序列上双射可逆",
+        "en": "Gaseous completeness of every real Banach space: 1 - λ·shift (|λ|<1) is bijective on bounded & null sequences"
+      },
+      "brief": {
+        "zh": "第 2 层泛函分析核心支柱（消解上游 `CondensedAnalytic.BanachGaseousInput`）。对任意实 Banach 空间 `E` 与任意 `|l| < 1`（特别取 `l = 1/2`），证明气态算子 `a ↦ (n ↦ a n - l • a (n+1))` 在有界序列空间上存在唯一有界逆 `a n = ∑' k, l^k • b (n+k)`（唯一性由 `‖a n‖ = |l|^k ‖a (n+k)‖ ≤ |l|^k M → 0` 得），且该逆算子保持趋零序列（若 `b n → 0` 则 `a n → 0`）。这直接奠定了所有实/复 Banach 空间（尤其 `ℝ, ℂ`）均为 `ℝ_gas`-气态模的分析基石。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 12); D. Clausen, Remark 2.5 & Theorem 2.6 (https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf)。",
+        "en": "Layer-2 functional-analytic pillar discharging `CondensedAnalytic.BanachGaseousInput`. For any real Banach space `E` and `|l| < 1` (e.g. `l = 1/2`), prove `a ↦ (n ↦ a n - l • a (n+1))` is uniquely invertible on bounded sequences via `a n = ∑' k, l^k • b (n+k)` and preserves null sequences (`b n → 0 ⇒ a n → 0`), establishing the analytic core of why every Banach space (in particular `ℝ` and `ℂ`) is gaseous. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 12); D. Clausen, Remark 2.5 (https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-harbater-complex-kernel",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Harbater, Convergent arithmetic power series, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1(1), pp. 42–43, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "∀ (r : ℝ) (x : ℂ), 0 < r → r < 1 → 0 < ‖x‖ → ‖x‖ ≤ r → ∃ f : LaurentSeries ℤ, (∃ r₁ : ℝ, r < r₁ ∧ Filter.Tendsto (fun n : ℕ => |(f.coeff (n : ℤ) : ℝ)| * r₁ ^ n) Filter.atTop (nhds 0)) ∧ ∀ g : LaurentSeries ℤ, (∃ r₂ : ℝ, r < r₂ ∧ Filter.Tendsto (fun n : ℕ => |(g.coeff (n : ℤ) : ℝ)| * r₂ ^ n) Filter.atTop (nhds 0)) → ((∑' n : ℤ, ((g.coeff n : ℤ) : ℂ) * x ^ n) = 0 ↔ ∃ q : LaurentSeries ℤ, (∃ r₃ : ℝ, r < r₃ ∧ Filter.Tendsto (fun n : ℕ => |(q.coeff (n : ℤ) : ℝ)| * r₃ ^ n) Filter.atTop (nhds 0)) ∧ g = f * q)",
+      "plain_statement": {
+        "zh": "Harbater–Scholze 第 VII 讲定理 7.1(1)：固定半径环 ℤ((T))_{>r} 在任意复闭点 0 < |x| ≤ r 处的求值核为主理想",
+        "en": "Harbater–Scholze Lecture VII Theorem 7.1(1): ker(ev_x) in ℤ((T))_{>r} is principal for every complex 0 < |x| ≤ r"
+      },
+      "brief": {
+        "zh": "第 3 层旗舰定理之一（消解上游 `CondensedAnalytic.HarbaterComplexKernelInput`）。按 Scholze《Lectures on Analytic Geometry》第 VII 讲第 42–43 页原证明：对 `0 < |x| ≤ r < 1`，先用经典线性因子构造在 `x`（及共轭 `x̄`）取零的实系数级数 `g_n ∈ 1 + T^n ℝ[[T]]`，取 `n` 使 `r^n < 2(1-r)`，逐项舍入构造 `h = 1 + ∑_{i≥n} c_i T^i`（`|c_i| ≤ 1/2`，从而在 `|y| ≤ r` 上严格可逆）使乘积 `f = g_n h ∈ 1 + T^n ℤ[[T]]`，进而对任何在 `x` 归零的 `g ∈ ℤ((T))_{>r}`，商 `g / f` 保持整系数且仍在 `{0 < |y| < r'}` 全纯，故 `ker(ev_x) = (f)`。参考文献：D. Harbater, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Thm. 7.1, pp. 42–43, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)。",
+        "en": "Layer-3 flagship theorem discharging `CondensedAnalytic.HarbaterComplexKernelInput`. Follow Scholze's *Lectures on Analytic Geometry* Lecture VII (pp. 42–43): choose `n` with `r^n < 2(1-r)` and construct `h = 1 + ∑_{i≥n} c_i T^i` (`|c_i| ≤ 1/2`, hence invertible on `|y| ≤ r`) so that `f = g_n h ∈ 1 + T^n ℤ[[T]]` vanishes only at `{x, x̄}` inside `{|y| ≤ r}`, generating `ker(ev_x)` in `ℤ((T))_{>r}`. References: D. Harbater, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Thm. 7.1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-harbater-padic-kernel",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Harbater, Convergent arithmetic power series, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1(3), pp. 42–46, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime] (r : ℝ) (x : ℚ_[p]), 0 < r → r < 1 → 0 < ‖x‖ → ‖x‖ < 1 → ∃ f : LaurentSeries ℤ, (∃ r₁ : ℝ, r < r₁ ∧ Filter.Tendsto (fun n : ℕ => |(f.coeff (n : ℤ) : ℝ)| * r₁ ^ n) Filter.atTop (nhds 0)) ∧ ∀ g : LaurentSeries ℤ, (∃ r₂ : ℝ, r < r₂ ∧ Filter.Tendsto (fun n : ℕ => |(g.coeff (n : ℤ) : ℝ)| * r₂ ^ n) Filter.atTop (nhds 0)) → ((∑' n : ℤ, ((g.coeff n : ℤ) : ℚ_[p]) * x ^ n) = 0 ↔ ∃ q : LaurentSeries ℤ, (∃ r₃ : ℝ, r < r₃ ∧ Filter.Tendsto (fun n : ℕ => |(q.coeff (n : ℤ) : ℝ)| * r₃ ^ n) Filter.atTop (nhds 0)) ∧ g = f * q)",
+      "plain_statement": {
+        "zh": "Harbater–Scholze 第 VII 讲定理 7.1(3)：固定半径环 ℤ((T))_{>r} 在任意 p-进闭点 0 < ‖x‖_p < 1 处的求值核为主理想",
+        "en": "Harbater–Scholze Lecture VII Theorem 7.1(3): ker(ev_x) in ℤ((T))_{>r} is principal for every p-adic 0 < ‖x‖_p < 1"
+      },
+      "brief": {
+        "zh": "第 3 层旗舰定理之二（消解上游 `CondensedAnalytic.HarbaterPadicKernelInput`）。对任意素数 `p`、`0 < r < 1` 与任意 `p`-进拓扑幂零单位 `x ∈ ℚ_[p]`（`0 < ‖x‖_p < 1`，即 `x ∈ pℤ_[p] \\ {0}`），构造全局元素 `f ∈ ℤ((T))_{>r}` 生成求值核 `ker(ev_x)`：将 `x` 展成有界 `p`-进级数并用 `p`-进 Weierstrass 准备定理 / Scholze 第 VII 讲舍入技巧消去复平面圆盘 `|y| ≤ r` 上的多余零点，证得 `g(x) = 0` 当且仅当 `f ∣ g` 于 `ℤ((T))_{>r}` 中。参考文献：D. Harbater, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Thm. 7.1(3), https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)。",
+        "en": "Layer-3 flagship theorem discharging `CondensedAnalytic.HarbaterPadicKernelInput`. For any prime `p`, `0 < r < 1`, and topologically nilpotent unit `x ∈ ℚ_[p]` (`0 < ‖x‖_p < 1`), construct a global generator `f ∈ ℤ((T))_{>r}` for `ker(ev_x)` via `p`-adic Weierstrass preparation and Scholze Lecture VII's archimedean adjustment avoiding zeros on `|y| ≤ r`. References: D. Harbater, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Thm. 7.1(3), https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-harbater-pid",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Harbater, Convergent arithmetic power series, Amer. J. Math. 106 (1984), Theorem 1.7, pp. 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1, pp. 42–46, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "∀ r : ℝ, 0 < r → r < 1 → ∃ S : Subring (LaurentSeries ℤ), (∀ f : LaurentSeries ℤ, f ∈ S ↔ ∃ r' : ℝ, r < r' ∧ Filter.Tendsto (fun n : ℕ => |(f.coeff (n : ℤ) : ℝ)| * r' ^ n) Filter.atTop (nhds 0)) ∧ IsPrincipalIdealRing S",
+      "plain_statement": {
+        "zh": "Harbater–Scholze 主定理（Analytic.pdf 第 VII 讲定理 7.1）：全局固定半径算术环 ℤ((T))_{>r} 是主理想整环（PID）",
+        "en": "Harbater–Scholze Main Theorem (Analytic.pdf Lecture VII Thm. 7.1): ℤ((T))_{>r} is a Principal Ideal Domain for every 0 < r < 1"
+      },
+      "brief": {
+        "zh": "第 3 层镇馆明珠总定理（消解上游 `CondensedAnalytic.HarbaterPIDInput`）。证明对任意 `0 < r < 1`，收敛算术洛朗级数子环 `ℤ((T))_{>r} ⊆ LaurentSeries ℤ` 构成一个主理想整环（`IsPrincipalIdealRing`，进而自动有 `Pic(ℤ((T))_{>r}) = 0` 且所有有限生成投射模均自由）。遵循 Scholze《Lectures on Analytic Geometry》第 VII 讲（原出 Harbater 1984）：结合复闭点 `0 < |x| ≤ r`、`p`-进闭点 `0 < |x|_p < 1` 与特征 `p` 理想 `(p)` 的主理想生成元与阶数/零点有限性归纳，证明每个非零理想均可由单一元素生成。参考文献：D. Harbater, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)。",
+        "en": "Layer-3 crown-jewel theorem discharging `CondensedAnalytic.HarbaterPIDInput`. Prove that for every `0 < r < 1`, the convergent arithmetic Laurent subring `ℤ((T))_{>r} ⊆ LaurentSeries ℤ` is a Principal Ideal Domain (`IsPrincipalIdealRing`, directly implying `Pic = 0` and freeness of all finitely generated projective modules). Follows Harbater (1984) and Scholze's *Lectures on Analytic Geometry* Lecture VII (Theorem 7.1). References: D. Harbater, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-ostrowski-berkovich",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "V. G. Berkovich, Spectral theory and analytic geometry over non-Archimedean fields (AMS, 1990); P. Scholze, Lectures on Analytic Geometry (2020, Prop. 14.12 & Fig. 1: M(ℤ), https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "∀ v : ℤ → ℝ, v 0 = 0 → v 1 = 1 → (∀ n, 0 ≤ v n) → (∀ a b, v (a * b) = v a * v b) → (∀ a b, v (a + b) ≤ v a + v b) → (∀ n : ℤ, n ≠ 0 → v n = 1) ∨ (∃ t : ℝ, 0 < t ∧ t ≤ 1 ∧ ∀ n : ℤ, v n = (|n| : ℝ) ^ t) ∨ (∃ p : ℕ, p.Prime ∧ ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ n : ℤ, v n = if n = 0 then 0 else c ^ (n.natAbs.factorization p))",
+      "plain_statement": {
+        "zh": "Berkovich 整数谱 M(ℤ) 的完整 Ostrowski 星形树点集分类定理",
+        "en": "Complete Ostrowski star-tree point classification of the Berkovich spectrum M(ℤ)"
+      },
+      "brief": {
+        "zh": "第 5 层旗舰定理（消解上游 `CondensedAnalytic.OstrowskiBerkovichInput`）。严格证明 `ℤ` 上任意满足 `v(0)=0, v(1)=1, v≥0`、乘性 `v(ab)=v(a)v(b)` 与三角不等式 `v(a+b)≤v(a)+v(b)` 的乘性半范数，必落入 Berkovich 谱 `ℳ(ℤ)` 无限星形树的三大分支之一：(1) 中心节点——平凡范数 `v(n)=1 (n≠0)`；(2) 阿基米德射线——`|n|_∞^t (0 < t ≤ 1)`（当存在 `m ≥ 2` 使 `v(m) > 1` 时由 Ostrowski `m`-进制展开法得出）；(3) 素数 `p` 射线及其 `𝔽_p` 端点——`c^{v_p(n)} (0 ≤ c < 1)`（当对所有自然数 `v(m) ≤ 1` 时由二项式开 `k` 次根得超度量不等式，从而 `{n | v(n) < 1}` 为 `ℤ` 的素理想 `(0)` 或 `(p)`）。参考文献：V. G. Berkovich (AMS, 1990); P. Scholze, Lectures on Analytic Geometry (2020, Prop. 14.12 & Fig. 1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)。",
+        "en": "Layer-5 flagship theorem discharging `CondensedAnalytic.OstrowskiBerkovichInput`. Completely classify every multiplicative seminorm `v : ℤ → ℝ` (`v 0 = 0`, `v 1 = 1`, `v ≥ 0`, multiplicative, triangle inequality) into the exact points of Berkovich's star tree `ℳ(ℤ)`: (1) the central trivial norm; (2) the archimedean ray `|n|_∞^t` (`0 < t ≤ 1`, when `∃ m ≥ 2, v m > 1`); (3) a `p`-adic ray or `𝔽_p` endpoint `c^{v_p(n)}` (`0 ≤ c < 1`, when `∀ m : ℕ, v m ≤ 1`, where binomial `k`-th roots yield the ultrametric inequality and `{n | v n < 1}` is a prime ideal of `ℤ`). References: V. G. Berkovich (AMS, 1990); P. Scholze (2020, Prop. 14.12 & Fig. 1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-habiro-ohtsuki-gluing",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "S. Garoufalidis, P. Scholze, C. Wheeler & D. Zagier, The Habiro ring of a number field (2024, §1 Eq. (9) & §5.1 Eq. (322), https://people.mpim-bonn.mpg.de/scholze/Habiro.pdf); K. Habiro, Publ. RIMS 40 (2004), 1127–1146; F. Wagner, q-Hodge complexes over the Habiro ring (arXiv:2510.04782, 2025)",
+      "statement": "(∀ c : ℕ → Polynomial ℤ, let γ (k : ℕ) : ℤ := (∑ n ∈ Finset.range (k + 1), (c n * ∏ j ∈ Finset.Icc 1 n, (1 - Polynomial.X ^ j : Polynomial ℤ)).comp (Polynomial.X + 1)).coeff k; (∑' k : ℕ, (γ k : ℤ_[2]) * (-2 : ℤ_[2]) ^ k) = (((c 0).eval (-1) + 2 * (c 1).eval (-1) : ℤ) : ℤ_[2])) ∧ (∀ (p M : ℕ), p.Prime → 1 ≤ M → ∀ c : ℕ → Polynomial ℤ, let γ (k : ℕ) : ℤ := (∑ n ∈ Finset.range (k + 1), (c n * ∏ j ∈ Finset.Icc 1 n, (1 - Polynomial.X ^ j : Polynomial ℤ)).comp (Polynomial.X + 1)).coeff k; (∑ k ∈ Finset.range (M * (p - 1)), Polynomial.C (γ k) * (Polynomial.X - 1) ^ k) - (∑ n ∈ Finset.range p, c n * ∏ j ∈ Finset.Icc 1 n, (1 - Polynomial.X ^ j : Polynomial ℤ)) ∈ Ideal.span ({((p : Polynomial ℤ) ^ M), Polynomial.cyclotomic p ℤ} : Set (Polynomial ℤ)))",
+      "plain_statement": {
+        "zh": "Habiro–Ohtsuki / GSWZ (2024) 跨素数 p-进单位根粘合定理（ℤ_2 精确求值 + 任意素数模 (p^M, Φ_p(q)) 同余）",
+        "en": "Habiro–Ohtsuki / GSWZ (2024) cross-prime p-adic gluing theorem (exact ℤ_2 identity at q = -1 & mod (p^M, Φ_p(q)) congruence for all primes p)"
+      },
+      "brief": {
+        "zh": "第 5 层旗舰定理（消解上游 `CondensedAnalytic.HabiroCrossPrimeGluingInput`，对应 GSWZ 2024 第 5.1 节 (322) 式 Ohtsuki 同余）。对任意 Habiro 级数 `f(q) = ∑ c_n(q)(q;q)_n`，令 `γ_k` 为其在 `q = 1 + x` 处的精确泰勒系数，证明：(1) 在 `ℤ_[2]` 中，泰勒展开平移到 `q = ζ_2 = -1`（即 `x = -2`）后由超度量无条件 Fubini 严格收敛并等于 `f(-1) = c_0(-1) + 2 c_1(-1)`；(2) 对任意素数 `p` 与任意精度 `M ≥ 1`，由 `Φ_p(1+x) ≡ x^{p-1} (mod p)` 推出 `(X-1)^{M(p-1)} ∈ (p^M, Φ_p(X))`，结合 `n ≥ p` 时 `Φ_p(X) ∣ (q;q)_n`，直接证得 `q=1` 处 `M(p-1)` 阶截断泰勒多项式与 `q=ζ_p` 处精确截断和在理想 `(p^M, Φ_p(X))` 下严格同余！参考文献：S. Garoufalidis, P. Scholze, C. Wheeler & D. Zagier, The Habiro ring of a number field (2024, Eq. (9) & (322), https://people.mpim-bonn.mpg.de/scholze/Habiro.pdf); K. Habiro (2004); F. Wagner (arXiv:2510.04782, 2025)。",
+        "en": "Layer-5 flagship theorem discharging `CondensedAnalytic.HabiroCrossPrimeGluingInput` (GSWZ 2024 §5.1 Eq. (322) Ohtsuki congruences). For any Habiro series `f(q) = ∑ c_n(q)(q;q)_n` with `q = 1 + x` Taylor coefficients `γ_k ∈ ℤ`: (1) prove in `ℤ_[2]` via ultrametric Fubini that `∑' k, γ_k (-2)^k = c_0(-1) + 2 c_1(-1)`; (2) for every prime `p` and `M ≥ 1`, using `(X - 1)^{M(p-1)} ∈ (p^M, Φ_p(X))` and `Φ_p(X) ∣ (q;q)_n` (`n ≥ p`), prove that the `M(p-1)`-truncated Taylor expansion at `q = 1` agrees with `∑_{n<p} c_n(q)(q;q)_n` modulo `(p^M, Φ_p(X))`. References: S. Garoufalidis, P. Scholze, C. Wheeler & D. Zagier (2024, Eq. (9) & (322), https://people.mpim-bonn.mpg.de/scholze/Habiro.pdf); K. Habiro (2004); F. Wagner (arXiv:2510.04782, 2025)."
+      }
+    }
+  ]
+}

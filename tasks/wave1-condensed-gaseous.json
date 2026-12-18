@@ -1,0 +1,236 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-gas-tempered-cauchy-closure",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Clausen–Scholze, Analytic Stacks (Lecture 14, MPIM/IHES 2023–2024, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele, Tempered holomorphic functions in analytic geometry (Bonn MSc Thesis, 2025, Thm. B & Def. 2.40, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)",
+      "statement": "∀ f g : PowerSeries ℤ, (∃ N₁ k₁ : ℕ, ∀ m : ℕ, |PowerSeries.coeff m f| ≤ (N₁ : ℤ) * ((m : ℤ) + 1) ^ k₁) → (∃ N₂ k₂ : ℕ, ∀ m : ℕ, |PowerSeries.coeff m g| ≤ (N₂ : ℤ) * ((m : ℤ) + 1) ^ k₂) → ∃ N k : ℕ, ∀ m : ℕ, |PowerSeries.coeff m (f * g)| ≤ (N : ℤ) * ((m : ℤ) + 1) ^ k",
+      "plain_statement": {
+        "zh": "全局气态幂级数环 ℤ[[q]]_temp 的柯西乘积封闭性（多项式增长乘法闭环）",
+        "en": "Cauchy-product closure of Clausen–Scholze's gaseous tempered power series ring ℤ[[q]]_temp"
+      },
+      "brief": {
+        "zh": "无条件纯 Mathlib 基础引理（消解上游 `CondensedAnalytic.TemperedMulInput`）。证明系数满足多项式增长 `|a_m| ≤ N(m+1)^k` 的整系数形式幂级数对乘法封闭：由柯西乘积公式 `coeff m (f * g) = ∑_{i+j=m} coeff i f * coeff j g`（共 `m+1` 项），每项绝对值至多 `N₁ N₂ (m+1)^(k₁+k₂)`，故总和被 `N₁ N₂ (m+1)^(k₁+k₂+1)` 控制。这是构造全局气态算术环 `ℤ[[q]]_temp` 子环结构的核心一步。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 14, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele, Tempered holomorphic functions in analytic geometry (2025, Theorem B & Def. 2.40, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)。",
+        "en": "Unconditional pure-Mathlib foundation lemma discharging `CondensedAnalytic.TemperedMulInput`. Show that integer formal power series with polynomial-growth coefficients `|a_m| ≤ N(m+1)^k` are closed under Cauchy product: each of the `m+1` antidiagonal terms is bounded by `N₁ N₂ (m+1)^(k₁+k₂)`, yielding the explicit degree `k₁+k₂+1` bound `N₁ N₂ (m+1)^(k₁+k₂+1)`. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 14, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele, Tempered holomorphic functions in analytic geometry (2025, Theorem B & Def. 2.40, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-cyclotomic-units",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Clausen–Scholze, Analytic Stacks (Lectures 14–15, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele (2025, Def. 2.40, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)",
+      "statement": "∀ d : ℕ, 1 ≤ d → ∃ g : PowerSeries ℤ, (∃ N k : ℕ, ∀ m : ℕ, |PowerSeries.coeff m g| ≤ (N : ℤ) * ((m : ℤ) + 1) ^ k) ∧ (1 - PowerSeries.X ^ d) * g = 1",
+      "plain_statement": {
+        "zh": "气态环 ℤ[[q]]_temp 中所有单位圆因子 1 - q^d (d ≥ 1) 均为可逆单位",
+        "en": "Every cyclotomic factor 1 - q^d (d ≥ 1) is a unit in the gaseous ring ℤ[[q]]_temp"
+      },
+      "brief": {
+        "zh": "无条件纯 Mathlib 引理（消解上游 `CondensedAnalytic.CyclotomicUnitsInput`）。对任意 `d ≥ 1`，显式构造几何逆级数 `g = PowerSeries.mk (fun m => if d ∣ m then 1 else 0)`：其系数恒在 `{0, 1}` 内（满足 `N = 1, k = 0` 的有界多项式增长），且逐系数验证 `(1 - X^d) * g = 1`。这从代数上刻画了单位圆上所有单位根已从全局气态谱 `AnSpec(ℤ[[q]]_gas)` 中移除。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lectures 14–15, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele (2025, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)。",
+        "en": "Unconditional pure-Mathlib lemma discharging `CondensedAnalytic.CyclotomicUnitsInput`. For every `d ≥ 1`, construct the explicit geometric inverse `g = PowerSeries.mk (fun m => if d ∣ m then 1 else 0)` with bounded `{0, 1}` coefficients (`N = 1, k = 0`) and verify `(1 - X^d) * g = 1` coefficientwise. References: D. Clausen & P. Scholze, Analytic Stacks (Lectures 14–15, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele (2025, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-archimedean-kernel",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Clausen–Scholze, Analytic Stacks (Lecture 14: V(1 - mq) = AnSpec(ℝ_gas), https://www.mpim-bonn.mpg.de/node/12493); A. Zeff, Overview of analytic rings (2024, https://math.berkeley.edu/~avizeff/seminars/analytic-rings.pdf)",
+      "statement": "∀ m : ℕ, 2 ≤ m → (∀ f : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n f| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) → Summable (fun n : ℕ => ((PowerSeries.coeff n f : ℤ) : ℝ) * ((m : ℝ) ^ n)⁻¹)) ∧ (∀ x : ℝ, ∃ f : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n f| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ (∑' n : ℕ, ((PowerSeries.coeff n f : ℤ) : ℝ) * ((m : ℝ) ^ n)⁻¹) = x) ∧ (∀ f : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n f| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) → ((∑' n : ℕ, ((PowerSeries.coeff n f : ℤ) : ℝ) * ((m : ℝ) ^ n)⁻¹) = 0 ↔ ∃ g : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n g| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ f = (1 - (m : PowerSeries ℤ) * PowerSeries.X) * g))",
+      "plain_statement": {
+        "zh": "全局气体曲线的实无穷位闭点定理：ℤ[[q]]_temp / (1 - mq) ≃ ℝ (m ≥ 2)",
+        "en": "Archimedean closed-point quotient theorem on ℤ[[q]]_temp: ev_{1/m} is surjective onto ℝ with exact kernel (1 - mq)"
+      },
+      "brief": {
+        "zh": "路线 1 旗舰引理（消解上游 `CondensedAnalytic.ArchimedeanKernelInput`）。对任意整数 `m ≥ 2` 证明三件事：(1) 任何多项式增长级数在 `q = 1/m` 处绝对收敛；(2) 求值映射到 `ℝ` 满射（取 `a_0 = ⌊x⌋`，`a_n ∈ {0..m-1}` 为小数部分的 `m` 进制数字，系数天然有界）；(3) 核严格等于主理想 `(1 - mq)`——当 `∑ a_n m^{-n} = 0` 时，令整系数余项 `b_n := ∑_{j≤n} a_j m^{n-j} = -∑_{j>n} a_j m^{n-j}`，由第二式及 `(n+t+1)^k ≤ ((n+1)(t+1))^k` 立刻得 `|b_n| ≤ C_{k,m} N (n+1)^k` 保持同阶多项式增长，且 `(1 - mq) ∑ b_n q^n = f`。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 14, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); A. Zeff, Overview of analytic rings (2024, https://math.berkeley.edu/~avizeff/seminars/analytic-rings.pdf)。",
+        "en": "Route-1 flagship lemma discharging `CondensedAnalytic.ArchimedeanKernelInput`. For any integer `m ≥ 2`, prove: (1) polynomial-growth series are summable at `q = 1/m`; (2) evaluation onto `ℝ` is surjective (using `a_0 = ⌊x⌋` and bounded base-`m` fractional digits); (3) the kernel is exactly the principal ideal `(1 - mq)` in `ℤ[[q]]_temp` via exact integer remainders `b_n = ∑_{j≤n} a_j m^{n-j} = -∑_{j>n} a_j m^{n-j}`, which preserve polynomial growth of degree `k`. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 14, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); A. Zeff (2024, https://math.berkeley.edu/~avizeff/seminars/analytic-rings.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-padic-kernel",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Clausen–Scholze, Analytic Stacks (Lecture 14: V(q - p) = AnSpec(ℤ_p), https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime], (∀ f : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n f| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) → Summable (fun n : ℕ => ((PowerSeries.coeff n f : ℤ) : ℤ_[p]) * (p : ℤ_[p]) ^ n)) ∧ (∀ x : ℤ_[p], ∃ f : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n f| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ (∑' n : ℕ, ((PowerSeries.coeff n f : ℤ) : ℤ_[p]) * (p : ℤ_[p]) ^ n) = x) ∧ (∀ f : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n f| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) → ((∑' n : ℕ, ((PowerSeries.coeff n f : ℤ) : ℤ_[p]) * (p : ℤ_[p]) ^ n) = 0 ↔ ∃ g : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n g| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ f = (PowerSeries.X - (p : PowerSeries ℤ)) * g))",
+      "plain_statement": {
+        "zh": "全局气体曲线的有限素数闭点定理：ℤ[[q]]_temp / (q - p) ≃ ℤ_p",
+        "en": "p-adic closed-point quotient theorem on ℤ[[q]]_temp: ev_p is surjective onto ℤ_p with exact kernel (q - p)"
+      },
+      "brief": {
+        "zh": "路线 1 旗舰引理（消解上游 `CondensedAnalytic.PadicKernelInput`）。对任意素数 `p` 证明：(1) `∑ a_n p^n` 在超度量完备空间 `ℤ_[p]` 中收敛；(2) 求值到 `ℤ_[p]` 满射（由 `p` 进制有界数字 `{0..p-1}` 提升）；(3) 核严格等于主理想 `(q - p)`——当 `∑ a_n p^n = 0` 时，每个部分和 `∑_{j≤n} a_j p^j` 均被 `p^{n+1}` 整除，定义整数商 `c_n := -(∑_{j≤n} a_j p^j) / p^{n+1}`，有 `|c_n| ≤ (N/(p-1))(n+1)^k ≤ N(n+1)^k` 保持多项式增长，且 `(q - p) ∑ c_n q^n = f`。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 14, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)。",
+        "en": "Route-1 flagship lemma discharging `CondensedAnalytic.PadicKernelInput`. For any prime `p`, prove: (1) `∑ a_n p^n` is summable in `ℤ_[p]`; (2) evaluation onto `ℤ_[p]` is surjective via bounded digits `{0..p-1}`; (3) the kernel is exactly `(q - p)` inside `ℤ[[q]]_temp` via exact integer carry quotients `c_n = -(∑_{j≤n} a_j p^j) / p^{n+1}`, which obey `|c_n| ≤ N(n+1)^k` and `(q - p) ∑ c_n q^n = f`. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 14, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-mod-p-fiber",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Thm. 7.1(2), https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); D. Clausen & P. Scholze, Analytic Stacks (Lecture 14)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime], (∀ h : PowerSeries (ZMod p), ∃ f : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n f| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ ∀ n : ℕ, ((PowerSeries.coeff n f : ℤ) : ZMod p) = PowerSeries.coeff n h) ∧ (∀ f : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n f| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) → ((∀ n : ℕ, ((PowerSeries.coeff n f : ℤ) : ZMod p) = 0) ↔ ∃ g : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n g| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ f = (p : PowerSeries ℤ) * g))",
+      "plain_statement": {
+        "zh": "气态环 ℤ[[q]]_temp 的特征 p 纤维同构：ℤ[[q]]_temp / (p) ≃ (ZMod p)[[q]]",
+        "en": "Characteristic-p fiber of ℤ[[q]]_temp: coefficient reduction mod p is surjective with exact kernel (p)"
+      },
+      "brief": {
+        "zh": "无条件纯 Mathlib 引理（消解上游 `CondensedAnalytic.ModPFiberInput`）。对任意素数 `p`，证明：(1) 任意 `h ∈ (ZMod p)⟦X⟧` 均可逐项取典型代表元 `0 ≤ (coeff n h).val < p` 提升到有界系数幂级数 `f ∈ ℤ[[q]]_temp`；(2) `f` 的所有系数模 `p` 为 `0` 当且仅当 `f = p * g` 且商级数 `g` 保持多项式增长（`|a_n / p| ≤ |a_n|`）。参考文献：P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1(2), https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); D. Clausen & P. Scholze, Analytic Stacks (Lecture 14)。",
+        "en": "Unconditional pure-Mathlib lemma discharging `CondensedAnalytic.ModPFiberInput`. For any prime `p`, lift `h ∈ (ZMod p)⟦X⟧` coefficientwise via canonical representatives in `{0..p-1}` (bounded growth), and verify that all coefficients vanish mod `p` iff `f = p * g` with `g` tempered. References: P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1(2), https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); D. Clausen & P. Scholze, Analytic Stacks (Lecture 14)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-cross-place-comaximal",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Clausen–Scholze, Analytic Stacks (Lectures 14–15, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Thm. 7.1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "(∀ p₁ p₂ : ℕ, p₁.Prime → p₂.Prime → p₁ ≠ p₂ → ∃ u v : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n u| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n v| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ u * (PowerSeries.X - (p₁ : PowerSeries ℤ)) + v * (PowerSeries.X - (p₂ : PowerSeries ℤ)) = 1) ∧ (∀ p m : ℕ, p.Prime → 2 ≤ m → ∃ u v : PowerSeries ℤ, (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n u| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ (∃ N k : ℕ, ∀ n : ℕ, |PowerSeries.coeff n v| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ k) ∧ u * (PowerSeries.X - (p : PowerSeries ℤ)) + v * (1 - (m : PowerSeries ℤ) * PowerSeries.X) = 1)",
+      "plain_statement": {
+        "zh": "全局气体曲线闭点两两互素律：(q - p₁, q - p₂) = (1) 与 (q - p, 1 - mq) = (1)",
+        "en": "Pairwise comaximality of all finite-prime and real closed points in ℤ[[q]]_temp"
+      },
+      "brief": {
+        "zh": "路线 2 旗舰引理（消解上游 `CondensedAnalytic.CrossPlaceComaximalInput`）。在无需倒置 `q` 的 `ℤ[[q]]_temp` 内直接证明不同闭点理想严格互素：(1) 对不同素数 `p₁ ≠ p₂`，令 `D = |p₁ - p₂| ≥ 1`，因 `gcd(p₁, D) = 1`，在模 `D` 下求逆 `p₁ r ≡ 1 (mod D)`，取有界系数提升 `w(q) = ∑ (-r^{n+1} mod D) q^n ∈ ℤ[[q]]_temp` 使 `(q - p₁) w(q) ≡ 1 (mod D)`，再除以 `D = ±((q-p₂)-(q-p₁))` 即得显式贝祖系数 `u, v ∈ ℤ[[q]]_temp`；(2) 对任意素数 `p` 与 `m ≥ 2`，令 `M = mp - 1 ≥ 3`，由 `gcd(p, M) = 1` 同理构造有界模 `M` 几何逆，代入 `M = -(m(q-p)+(1-mq))` 即得 `u(q-p) + v(1-mq) = 1`。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lectures 14–15, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)。",
+        "en": "Route-2 flagship lemma discharging `CondensedAnalytic.CrossPlaceComaximalInput`. Prove strict comaximality directly inside `ℤ[[q]]_temp`: for distinct primes `p₁ ≠ p₂` (with `D = |p₁ - p₂|`, `gcd(p₁, D) = 1`) and for prime `p, m ≥ 2` (with `M = mp - 1`, `gcd(p, M) = 1`), lift the mod-`D` / mod-`M` geometric inverse of `q - p` using bounded residues `{0..M-1}` to obtain explicit bounded Bézout witnesses `u, v ∈ ℤ[[q]]_temp`. References: D. Clausen & P. Scholze, Analytic Stacks (Lectures 14–15, https://www.mpim-bonn.mpg.de/node/12493); P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-modular-tempered",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Clausen–Scholze, Analytic Stacks (Lecture 14: Tate elliptic curve & arithmetic q-series over ℤ((q))_gas, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele (2025, Def. 2.40, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)",
+      "statement": "(∀ k : ℕ, ∃ N d : ℕ, ∀ n : ℕ, |PowerSeries.coeff n (PowerSeries.mk (fun m : ℕ => (ArithmeticFunction.sigma k m : ℤ)))| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ d) ∧ (∃ N d : ℕ, ∀ n : ℕ, |PowerSeries.coeff n ((PowerSeries.mk (fun m : ℕ => if m.Prime then (1 : ℤ) else 0)) ^ 2)| ≤ (N : ℤ) * ((n : ℤ) + 1) ^ d)",
+      "plain_statement": {
+        "zh": "算术除数级数 ∑ σ_k(n) q^n 与哥德巴赫平方级数 (∑_p q^p)² 均合法属于气态环 ℤ[[q]]_temp",
+        "en": "Eisenstein divisor series ∑ σ_k(n) q^n and the squared prime series (∑_p q^p)² lie in ℤ[[q]]_temp"
+      },
+      "brief": {
+        "zh": "无条件纯 Mathlib 引理（消解上游 `CondensedAnalytic.ModularTemperedInput`）。证明：(1) 对任意 `k : ℕ`，除数幂和 `σ_k(n) = ∑_{d ∣ n} d^k ≤ n^{k+1} ≤ (n+1)^{k+1}`，故所有整系数 Eisenstein 级数均天然住在 `ℤ[[q]]_temp`；(2) 素数示性级数的平方（其第 `n` 项即哥德巴赫表法数 `R₂(n)`）满足 `0 ≤ R₂(n) ≤ n + 1`，合法属于 `ℤ[[q]]_temp`。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 14, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele (2025, Def. 2.40, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)。",
+        "en": "Unconditional pure-Mathlib lemma discharging `CondensedAnalytic.ModularTemperedInput`. Prove `σ_k(n) ≤ (n+1)^{k+1}` for all `k, n` (placing all Eisenstein divisor `q`-series inside `ℤ[[q]]_temp`) and `0 ≤ R₂(n) ≤ n + 1` for the squared prime indicator series. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 14, https://www.mpim-bonn.mpg.de/node/12493); L. M. Valle Thiele (2025, Def. 2.40, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-berkovich-norms",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Lectures on Analytic Geometry (2020, Prop. 14.12 & Fig. 1: M(ℤ), https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); P. Scholze, Geometry and Higher Category Theory / Gestalten (2026, Lectures 8–9, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+      "statement": "(∀ t : ℝ, 0 < t → t ≤ 1 → (∀ a b : ℤ, (|(a * b : ℤ)| : ℝ) ^ t = (|a| : ℝ) ^ t * (|b| : ℝ) ^ t) ∧ (∀ a b : ℤ, (|(a + b : ℤ)| : ℝ) ^ t ≤ (|a| : ℝ) ^ t + (|b| : ℝ) ^ t)) ∧ (∀ (p : ℕ) [Fact p.Prime] (t : ℝ), 0 < t → (∀ a b : ℤ, (‖((a * b : ℤ) : ℚ_[p])‖ : ℝ) ^ t = (‖(a : ℚ_[p])‖ : ℝ) ^ t * (‖(b : ℚ_[p])‖ : ℝ) ^ t) ∧ (∀ a b : ℤ, (‖((a + b : ℤ) : ℚ_[p])‖ : ℝ) ^ t ≤ max ((‖(a : ℚ_[p])‖ : ℝ) ^ t) ((‖(b : ℚ_[p])‖ : ℝ) ^ t)))",
+      "plain_statement": {
+        "zh": "Berkovich 整数谱 M(ℤ) 星形树各射线乘性范数（阿基米德射线 t ∈ (0,1] 与 p-进射线 t > 0）",
+        "en": "Multiplicative seminorms along the archimedean and p-adic rays of the Berkovich spectrum M(ℤ)"
+      },
+      "brief": {
+        "zh": "无条件纯 Mathlib 引理（消解上游 `CondensedAnalytic.BerkovichNormsInput`）。验证 Berkovich 谱 `M(ℤ)` 两条基本射线族的乘性与三角不等式：(1) 阿基米德射线 `|a|_∞^t`（`0 < t ≤ 1`），由 `Real.mul_rpow` 及凹函数不等式 `(x+y)^t ≤ x^t + y^t` 证得；(2) `p`-进射线 `‖a‖_p^t`（`t > 0`），由 `Padic.norm_mul` 与非阿基米德超度量不等式 `‖a+b‖_p ≤ max ‖a‖_p ‖b‖_p` 及单调性证得。参考文献：V. G. Berkovich, Spectral theory and analytic geometry over non-Archimedean fields (AMS, 1990); P. Scholze, Lectures on Analytic Geometry (2020, Prop. 14.12 & Fig. 1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); P. Scholze, Gestalten (2026, Lectures 8–9, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)。",
+        "en": "Unconditional pure-Mathlib lemma discharging `CondensedAnalytic.BerkovichNormsInput`. Verify multiplicativity and triangle/ultrametric inequalities for the archimedean ray `|a|_∞^t` (`0 < t ≤ 1`, via `(x+y)^t ≤ x^t + y^t`) and every `p`-adic ray `‖a‖_p^t` (`t > 0`) of the Berkovich spectrum `M(ℤ)`. References: V. G. Berkovich (AMS, 1990); P. Scholze, Lectures on Analytic Geometry (2020, Prop. 14.12 & Fig. 1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); P. Scholze, Gestalten (2026, Lectures 8–9, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-fixed-radius-ring",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Harbater, Convergent arithmetic power series, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1, pp. 42–43, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "(∀ r : ℝ, 0 < r → r < 1 → ∀ f g : LaurentSeries ℤ, (∃ r₁ : ℝ, r < r₁ ∧ Filter.Tendsto (fun n : ℕ => |(f.coeff (n : ℤ) : ℝ)| * r₁ ^ n) Filter.atTop (nhds 0)) → (∃ r₂ : ℝ, r < r₂ ∧ Filter.Tendsto (fun n : ℕ => |(g.coeff (n : ℤ) : ℝ)| * r₂ ^ n) Filter.atTop (nhds 0)) → (∃ r₃ : ℝ, r < r₃ ∧ Filter.Tendsto (fun n : ℕ => |((f + g).coeff (n : ℤ) : ℝ)| * r₃ ^ n) Filter.atTop (nhds 0)) ∧ (∃ r₄ : ℝ, r < r₄ ∧ Filter.Tendsto (fun n : ℕ => |((f * g).coeff (n : ℤ) : ℝ)| * r₄ ^ n) Filter.atTop (nhds 0))) ∧ (∀ (r : ℝ) (n : ℕ) (c : ℕ → ℝ), 0 < r → r < 1 → r ^ n < 2 * (1 - r) → (∀ i : ℕ, |c i| ≤ (1 : ℝ) / 2) → (∑' k : ℕ, |c (n + k)| * r ^ (n + k)) < 1)",
+      "plain_statement": {
+        "zh": "Harbater–Scholze 固定半径环 ℤ((T))_{>r} 的环结构闭环与第 VII 讲单位尾和上界",
+        "en": "Ring closure of Harbater–Scholze's fixed-radius ring ℤ((T))_{>r} and Lecture VII unit-tail bound"
+      },
+      "brief": {
+        "zh": "路线 3（Harbater–Scholze PID 定理）头号地基引理（消解上游 `CondensedAnalytic.FixedRadiusFoundationInput`）。证明两件事：(1) 对任意 `0 < r < 1`，满足 `∃ r' > r, |a_n|(r')^n → 0` 的整系数洛朗级数对加法和乘法封闭（加法取 `r₃ = min r₁ r₂`，乘法取严格中间半径 `r₄ = (r + min r₁ r₂) / 2`，利用有限负次项截断与几何衰减 `(r₄ / min r₁ r₂)^m` 压制线性项数增长）；(2) Scholze《Lectures on Analytic Geometry》第 VII 讲第 42–43 页关键可逆估计：若 `r^n < 2(1-r)` 且 `|c_i| ≤ 1/2`，则 `∑_{k≥0} |c_{n+k}| r^{n+k} ≤ (1/2) r^n / (1-r) < 1`。参考文献：D. Harbater, Convergent arithmetic power series, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)。",
+        "en": "Route-3 flagship foundation lemma (Harbater–Scholze PID track) discharging `CondensedAnalytic.FixedRadiusFoundationInput`. Prove (1) additive and multiplicative closure of `ℤ((T))_{>r}` (`0 < r < 1`) using `r₃ = min r₁ r₂` and strict midpoint `r₄ = (r + min r₁ r₂) / 2` for Laurent Cauchy products; (2) Scholze Lecture VII's archimedean invertibility tail bound `∑_{k≥0} |c_{n+k}| r^{n+k} < 1` whenever `r^n < 2(1-r)` and `|c_i| ≤ 1/2`. References: D. Harbater, Amer. J. Math. 106 (1984), 801–846; P. Scholze, Lectures on Analytic Geometry (2020, Lecture VII Theorem 7.1, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-habiro-cyclotomic-div",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "K. Habiro, Cyclotomic completions of polynomial rings, Publ. RIMS 40 (2004), 1127–1146; S. Garoufalidis, P. Scholze, C. Wheeler & D. Zagier, The Habiro ring of a number field (2024, https://people.mpim-bonn.mpg.de/scholze/Habiro.pdf); F. Wagner, q-Hodge complexes over the Habiro ring (arXiv:2510.04782, 2025)",
+      "statement": "(∀ m r n : ℕ, 1 ≤ m → r * m ≤ n → (Polynomial.cyclotomic m ℤ) ^ r ∣ ∏ k ∈ Finset.Icc 1 n, (1 - Polynomial.X ^ k : Polynomial ℤ)) ∧ (∀ m n : ℕ, 1 ≤ m → m ≤ n → Polynomial.aeval (Complex.exp (2 * Real.pi * Complex.I / (m : ℂ))) (∏ k ∈ Finset.Icc 1 n, (1 - Polynomial.X ^ k : Polynomial ℤ)) = 0)",
+      "plain_statement": {
+        "zh": "经典 Habiro 环 q-Pochhammer 乘积的任意阶分圆多项式幂整除与全部单位根归零定理",
+        "en": "Arbitrary-order cyclotomic-power divisibility and root-of-unity vanishing for Habiro q-Pochhammer products"
+      },
+      "brief": {
+        "zh": "路线 4A（Habiro 环）核心基础引理（消解上游 `CondensedAnalytic.HabiroEvalInput`）。证明：(1) 当 `1 ≤ m` 且 `r * m ≤ n` 时，分圆多项式的 `r` 次幂 `(Φ_m(X))^r` 整除 `(q; q)_n = ∏_{k=1}^n (1 - X^k)`（因为乘积包含 `m, 2m, ..., rm` 这 `r` 个互异倍数，每项 `1 - X^{jm}` 均被 `1 - X^m` 进而被 `Φ_m(X)` 整除）——这正是 Habiro 环能在所有单位根 `ζ_m` 处同时诱导任意阶泰勒展开同态 `ℋ → ℤ[ζ_m][[x]]` 的精确代数原因；(2) 当 `1 ≤ m ≤ n` 时 `(q; q)_n` 在 `ζ_m = exp(2πi/m)` 处精确为 `0`。参考文献：K. Habiro, Publ. RIMS 40 (2004), 1127–1146; S. Garoufalidis, P. Scholze, C. Wheeler & D. Zagier, The Habiro ring of a number field (2024, https://people.mpim-bonn.mpg.de/scholze/Habiro.pdf); F. Wagner, q-Hodge complexes over the Habiro ring (arXiv:2510.04782, 2025)。",
+        "en": "Route-4A foundation lemma (Habiro ring) discharging `CondensedAnalytic.HabiroEvalInput`. Prove that `(Φ_m(X))^r ∣ ∏_{k=1}^n (1 - X^k)` whenever `1 ≤ m` and `r * m ≤ n` (picking out the `r` distinct multiples `m, 2m, ..., rm`, giving the algebraic foundation for simultaneous formal Taylor expansions `ℋ → ℤ[ζ_m][[x]]` at every root of unity) and that the product vanishes at `ζ_m = exp(2πi/m)` for `1 ≤ m ≤ n`. References: K. Habiro, Publ. RIMS 40 (2004), 1127–1146; S. Garoufalidis, P. Scholze, C. Wheeler & D. Zagier, The Habiro ring of a number field (2024, https://people.mpim-bonn.mpg.de/scholze/Habiro.pdf); F. Wagner (arXiv:2510.04782, 2025)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-light-gaseous-abelian",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lecture 12, https://www.mpim-bonn.mpg.de/node/12493); D. Clausen, Continuous K-theory Masterclass Notes (Thm. 2.6, https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658); Mathlib.Condensed.Light.Sequence (J. van der Schaaf & D. Asgeirsson, 2026)",
+      "statement": "∀ (R : Type) [CommRing R] (P M N : LightCondMod R) [CategoryTheory.InternallyProjective P] (φ : P ⟶ P) (f : M ⟶ N), CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app M) → CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app N) → CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app (CategoryTheory.Limits.kernel f)) ∧ CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre φ).app (CategoryTheory.Limits.cokernel f))",
+      "plain_statement": {
+        "zh": "Clausen 定理 2.6（轻凝聚气态模范畴核与余核封闭性，直接对接 Mathlib LightCondMod）",
+        "en": "Clausen Theorem 2.6: closure of φ-local (gaseous/solid) LightCondMod R objects under kernels and cokernels"
+      },
+      "brief": {
+        "zh": "路线 4B 旗舰引理（直接咬合 Mathlib 2026 `LightCondMod` 与 `InternallyProjective`，消解上游 `CondensedAnalytic.LightGaseousClosureInput`）。对任意交换环 `R`、任意内部投射轻凝聚模 `P : LightCondMod R`（特别是 Mathlib 已证的 `R[ℕ∪∞]`）以及自同态 `φ : P ⟶ P`（如气态算子 `1 - q·shift`），证明满足 `(pre φ).app X` 为同构的 `φ`-局部模在核 `kernel f` 与余核 `cokernel f` 下封闭：由右伴随 `ihom P` 保极限立得保核；由 `InternallyProjective P` 知 `ihom P` 保满态射从而是阿贝尔范畴间的正合函子，故同时保像与保余核，再由核/余核对态射同构的函子性即可收尾。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 12, https://www.mpim-bonn.mpg.de/node/12493); D. Clausen, Theorem 2.6 (https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658); Mathlib.Condensed.Light.Sequence (J. van der Schaaf & D. Asgeirsson, 2026)。",
+        "en": "Route-4B flagship lemma directly atop Mathlib's `LightCondMod` and `InternallyProjective`, discharging `CondensedAnalytic.LightGaseousClosureInput`. For any internally projective `P : LightCondMod R` (such as Mathlib's `R[ℕ∪∞]`) and endomorphism `φ : P ⟶ P`, prove that `φ`-local objects (those `X` with `IsIso ((MonoidalClosed.pre φ).app X)`) are closed under both `kernel f` and `cokernel f`: `ihom P` preserves kernels as a right adjoint and preserves epimorphisms by internal projectivity, hence is exact on the abelian category `LightCondMod R`. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 12, https://www.mpim-bonn.mpg.de/node/12493); D. Clausen, Theorem 2.6 (https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf); P. Scholze (arXiv:2605.03658); Mathlib.Condensed.Light.Sequence (2026)."
+      }
+    }
+  ]
+}

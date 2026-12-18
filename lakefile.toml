@@ -1,0 +1,27 @@
+name = "CondensedAnalytic"
+version = "0.1.0"
+keywords = ["condensed-mathematics", "analytic-stacks", "gaseous-rings", "harbater", "habiro", "lean4"]
+defaultTargets = ["CondensedAnalytic"]
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+maxHeartbeats = 4000000
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Conjectures"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "CondensedAnalytic"
+
+[[lean_lib]]
+name = "AxiomsAudit"

@@ -1,0 +1,173 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-gas-finite-rank-nuclear-trace",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture IX: Trace-class & nuclear maps); A. Grothendieck, Produits tensoriels topologiques et espaces nucléaires (1955)",
+      "statement": "∀ (E : Type) [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (n : ℕ) (φ : Fin n → (E →ₗ[ℝ] ℝ)) (y : Fin n → E) (f : Module.End ℝ E), (∀ x : E, f x = ∑ i : Fin n, φ i x • y i) → LinearMap.trace ℝ E f = ∑ i : Fin n, φ i (y i)",
+      "plain_statement": {
+        "zh": "子课题 4C-1（核模迹公式 1/4）：有限秩核展开 f(x) = ∑ φ_i(x)•y_i 的核迹 ∑ φ_i(y_i) 与表示无关并精确等于线性迹 trace(f)",
+        "en": "Sub-task 4C-1 (Nuclear trace 1/4): finite-rank nuclear trace ∑ φ_i(y_i) equals LinearMap.trace f (hence is representation-independent)"
+      },
+      "brief": {
+        "zh": "Wave 4B 细粒度子课题（第 4 层核模迹公式基石）。证明在有限维实向量空间 `E` 上，若线性自同态 `f` 写成有限秩核展开 `f(x) = ∑_i φ_i(x) • y_i`，则核迹 `∑_i φ_i(y_i)` 精确等于 `LinearMap.trace ℝ E f`（从而自动证明核迹与展开选取无关，接通有限秩核态射与经典矩阵迹）。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX); A. Grothendieck (1955)。",
+        "en": "Wave 4B fine-grained sub-task (Layer-4 nuclear trace anchor). Prove that on any finite-dimensional real vector space `E`, a finite-rank nuclear expansion `f x = ∑ i, φ i x • y i` has `LinearMap.trace ℝ E f = ∑ i, φ i (y i)`, certifying representation independence. References: D. Clausen & P. Scholze (arXiv:2605.11731, Lec. IX); A. Grothendieck (1955)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-nuclear-trace-cyclic",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture IX: Trace-class ideal & cyclicity); P. Scholze, Real Local Langlands (Ch. VI)",
+      "statement": "∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (φ : ℕ → (E →L[ℝ] ℝ)) (y : ℕ → E) (g : E →L[ℝ] E), Summable (fun n : ℕ => ‖φ n‖ * ‖y n‖) → Summable (fun n : ℕ => ‖φ n‖ * ‖g (y n)‖) ∧ Summable (fun n : ℕ => ‖(φ n).comp g‖ * ‖y n‖) ∧ (∑' n : ℕ, φ n (g (y n))) = ∑' n : ℕ, ((φ n).comp g) (y n) ∧ ∀ (f : E →L[ℝ] E), (∀ x : E, f x = ∑' n : ℕ, φ n x • y n) → (∀ x : E, (g.comp f) x = ∑' n : ℕ, φ n x • g (y n)) ∧ (∀ x : E, (f.comp g) x = ∑' n : ℕ, ((φ n).comp g) x • y n)",
+      "plain_statement": {
+        "zh": "子课题 4C-2（核模迹公式 2/4）：实 Banach 空间上核/迹类算子的双边理想封闭性与迹循环律 Tr(g ∘ f) = Tr(f ∘ g)",
+        "en": "Sub-task 4C-2 (Nuclear trace 2/4): two-sided ideal closure of nuclear operators on real Banach spaces and trace cyclicity Tr(g ∘ f) = Tr(f ∘ g)"
+      },
+      "brief": {
+        "zh": "Wave 4B 细粒度子课题（核模迹类算子的双边理想性与循环不变性，衔接 `CondensedAnalytic/NuclearFredholm.lean` 的抽象范畴迹类理想）。证明在实 Banach 空间 `E` 上，若 `f(x) = ∑' n, φ_n(x) • y_n` 满足核范数收敛 `∑ ‖φ_n‖ ‖y_n‖ < ∞`，则对任意有界算子 `g : E →L[ℝ] E`，左右复合 `g ∘ f` 与 `f ∘ g` 均保持核范数收敛、有显式核展开，且核迹严格满足循环律 `Tr(g ∘ f) = Tr(f ∘ g)`。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX); P. Scholze, Real Local Langlands (Ch. VI)。",
+        "en": "Wave 4B fine-grained sub-task (analytic realization of our categorical trace-class ideal). For a nuclear operator `f x = ∑' n, φ n x • y n` (`∑ ‖φ n‖ * ‖y n‖ < ∞`) and any bounded `g : E →L[ℝ] E`, prove `g ∘ f` and `f ∘ g` are nuclear with explicit expansions and equal traces `Tr(g ∘ f) = Tr(f ∘ g)`. References: D. Clausen & P. Scholze (arXiv:2605.11731, Lec. IX); P. Scholze (RealLocalLanglands.pdf, Ch. VI)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-matrix-det-exp-trace",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX: Fredholm determinants); C. G. J. Jacobi (1841) / classical finite-rank det(exp A) = exp(tr A)",
+      "statement": "∀ (n : ℕ) (A : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)), LinearMap.det (NormedSpace.exp A).toLinearMap = Complex.exp (LinearMap.trace ℂ (Fin n → ℂ) A.toLinearMap)",
+      "plain_statement": {
+        "zh": "子课题 4C-3（Fredholm 行列式 1/2，Mathlib 缺口）：Jacobi 指数迹行列式公式 det(exp A) = exp(tr A)",
+        "en": "Sub-task 4C-3 (Fredholm determinant 1/2, missing from Mathlib): Jacobi's identity det(exp A) = exp(tr A) on ℂ^n"
+      },
+      "brief": {
+        "zh": "Wave 4B 经典缺口子课题（Mathlib 尚未收录的 Jacobi 公式，也是 `Complex.pdf` 第 IX 讲 Fredholm 行列式在有限秩上的锚点）。对任意 `n : ℕ` 与线性算子 `A : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)`，证明 `det(exp A) = exp(tr A)`（可经代数闭域 `ℂ` 上三角化基把问题化为上三角矩阵对角元乘积，或解标量 ODE `f(t) = det(exp(tA))` 满足 `f'(t) = (tr A) f(t)`）。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX); Jacobi (1841)。",
+        "en": "Wave 4B classic theorem (currently missing from Mathlib and anchoring finite-rank Fredholm determinants in `Complex.pdf` Lec. IX): prove `LinearMap.det (NormedSpace.exp A) = Complex.exp (LinearMap.trace ℂ _ A)` for every `A : (Fin n → ℂ) →L[ℂ] (Fin n → ℂ)` (via upper triangularization over `ℂ` or ODE `d/dt det(exp(tA)) = tr(A) det(exp(tA))`). References: D. Clausen & P. Scholze (arXiv:2605.11731, Lec. IX)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-fredholm-det-entire-bound",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "A. Grothendieck, La théorie de Fredholm (Bull. Soc. Math. France 84, 1956, 319–384); D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX)",
+      "statement": "∀ (a : ℕ → ℝ), (∀ n : ℕ, 0 ≤ a n) → Summable a → ∀ (k : ℕ) (s : Finset ℕ), (∑ t ∈ s.powersetCard k, ∏ i ∈ t, a i) ≤ (∑' n : ℕ, a n) ^ k / (Nat.factorial k : ℝ)",
+      "plain_statement": {
+        "zh": "子课题 4C-4（Fredholm 行列式 2/2）：核权初等对称和精确阶乘界 e_k(a) ≤ (∑ a_n)^k / k!（证出 Fredholm 行列式 det(1+zf) 为整函数）",
+        "en": "Sub-task 4C-4 (Fredholm determinant 2/2): nuclear elementary symmetric bound e_k(a) ≤ (∑ a_n)^k / k! certifying entireness of det(1 + z f)"
+      },
+      "brief": {
+        "zh": "Wave 4B 细粒度分析组合子课题（Grothendieck 1956 与 `Complex.pdf` 第 IX 讲证明核/迹类算子的 Fredholm 行列式 `det(1 + z f) = ∑ c_k z^k` 是全复平面整函数的核心估计）。对任意非负可和核权 `a : ℕ → ℝ`、阶数 `k : ℕ` 与有限截断 `s : Finset ℕ`，利用单射 `k`-元组计数证明 `k! * ∑_{t ⊆ s, |t|=k} ∏_{i ∈ t} a_i ≤ (∑_{i ∈ s} a_i)^k ≤ (∑' n, a_n)^k`，立即给出 `e_k(a) ≤ (∑' a)^k / k!`。参考文献：A. Grothendieck, Bull. SMF 84 (1956); D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX)。",
+        "en": "Wave 4B fine-grained analytic-combinatorial core behind entireness of Grothendieck's Fredholm determinant `det(1 + z f)`. For nonnegative summable `a : ℕ → ℝ`, prove `∑_{t ∈ s.powersetCard k} ∏_{i ∈ t} a i ≤ (∑' n, a n)^k / k!` via injective `k`-tuple expansion. References: A. Grothendieck (1956); D. Clausen & P. Scholze (arXiv:2605.11731, Lec. IX)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-eilenberg-swindle-k0",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen, Continuous K-theory (Masterclass Copenhagen, https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf); A. Efimov, K-theory and localizing invariants of large categories (arXiv:2405.10390, 2024)",
+      "statement": "(∀ (R : Type) [CommRing R] (G : Type) [AddCommGroup G] (χ : LightCondMod R → G), (∀ X Y : LightCondMod R, Nonempty (X ≅ Y) → χ X = χ Y) → (∀ X Y : LightCondMod R, χ (CategoryTheory.Limits.biprod X Y) = χ X + χ Y) → ∀ X : LightCondMod R, χ X = 0) ∧ (∀ (R : Type) [CommRing R] [Nontrivial R] (m n : ℕ), Nonempty ((Fin m → R) ≃ₗ[R] (Fin n → R)) → m = n)",
+      "plain_statement": {
+        "zh": "子课题 4C-5（Clausen 连续 K-理论 / Efimov 对偶化范畴动机）：大范畴 LightCondMod R 上 Eilenberg 欺诈令一切可加 K₀ 不变量归零 vs 有限秩自由模秩不变性",
+        "en": "Sub-task 4C-5 (Clausen Continuous K-theory / Efimov 2024): Eilenberg swindle kills every additive K₀ invariant on LightCondMod R vs finite-rank IBN"
+      },
+      "brief": {
+        "zh": "Wave 4B 细粒度范畴子课题（解释 Clausen 连续 K-理论与 Efimov `arXiv:2405.10390` 为何必须限制到紧/核对偶化范畴才能避开 `K₀ = 0` 坍缩）。证明：(1) 在具有可数直积的 `LightCondMod R` 中，令 `P = ∏_{n:ℕ} X`，构造同构 `X ⊞ P ≅ P`，从而任何同构不变且对双积可加的群值不变量 `χ : LightCondMod R → G` 必恒为 `0`（Eilenberg 欺诈）；(2) 对比有限秩范畴：在任意非平凡交换环 `R` 上，`R^m ≃ₗ[R] R^n` 强制 `m = n`，故有限秩 `K₀` 非平凡。参考文献：D. Clausen, Continuous K-theory; A. Efimov (arXiv:2405.10390, 2024)。",
+        "en": "Wave 4B fine-grained categorical motivation for Clausen's Continuous K-theory and Efimov (`arXiv:2405.10390`). Prove: (1) on `LightCondMod R`, constructing `X ⊞ (∏_ℕ X) ≅ ∏_ℕ X` forces every additive isomorphism invariant `χ : LightCondMod R → G` to vanish (Eilenberg swindle); (2) over any nontrivial `CommRing R`, `R^m ≃ R^n → m = n` (preserving nontrivial finite-rank `K₀`). References: D. Clausen; A. Efimov (arXiv:2405.10390)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-padic-log-radius",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025); A. M. Robert, A Course in p-adic Analysis (Ch. 5, §4.1)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime] (x : ℚ_[p]), Summable (fun n : ℕ => (-1 : ℚ_[p]) ^ n * x ^ (n + 1) / ((n + 1 : ℕ) : ℚ_[p])) ↔ ‖x‖ < 1",
+      "plain_statement": {
+        "zh": "子课题 4B-5（p-进解析 de Rham 4/6）：p-进对数 log_p(1+x) = ∑ (-1)^n x^{n+1}/(n+1) 在 ℚ_p 中收敛当且仅当 |x|_p < 1（严格大于 exp_p 半径）",
+        "en": "Sub-task 4B-5 (p-adic analytic de Rham): p-adic logarithm log_p(1+x) converges in ℚ_p iff ‖x‖ < 1 (strictly larger disk than exp_p)"
+      },
+      "brief": {
+        "zh": "Wave 4B 细粒度 `p`-进分析子课题（与 `exp_p` 半径 `p^{-1/(p-1)}` 对照）。证明对任意素数 `p` 与 `x ∈ ℚ_[p]`，`log_p(1 + x) = ∑_{n≥0} (-1)^n x^{n+1} / (n + 1)` 可和当且仅当 `‖x‖ < 1`（`‖x‖ < 1` 时 `‖x^{n+1}/(n+1)‖ ≤ (n+1) ‖x‖^{n+1} → 0`；`‖x‖ ≥ 1` 时沿子列 `n = p * k` 有 `p ∤ (p*k + 1)`，故通项范数 `‖x‖^{pk+1} ≥ 1` 不趋零）。参考文献：J. E. Rodríguez Camargo (arXiv:2510.15196); A. M. Robert, Ch. 5。",
+        "en": "Wave 4B fine-grained `p`-adic analysis sub-task contrasting `log_p` with `exp_p`. Prove `Summable (fun n => (-1)^n * x^(n+1) / (n+1)) ↔ ‖x‖ < 1` in `ℚ_[p]` (using `‖x^{n+1}/(n+1)‖ ≤ (n+1)‖x‖^{n+1} → 0` for `‖x‖ < 1` and the subsequence `n = p * k` for `‖x‖ ≥ 1`). References: J. E. Rodríguez Camargo (arXiv:2510.15196); A. M. Robert, Ch. 5."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-padic-exp-add-law",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025); A. M. Robert, A Course in p-adic Analysis (Ch. 5, §4.2)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime] (x y : ℚ_[p]), ‖x‖ < (p : ℝ) ^ (-((1 : ℝ) / ((p : ℝ) - 1))) → ‖y‖ < (p : ℝ) ^ (-((1 : ℝ) / ((p : ℝ) - 1))) → let expP (z : ℚ_[p]) : ℚ_[p] := ∑' n : ℕ, z ^ n / (Nat.factorial n : ℚ_[p]); expP (x + y) = expP x * expP y ∧ ‖expP x - 1‖ = ‖x‖",
+      "plain_statement": {
+        "zh": "子课题 4B-6（p-进解析 de Rham 5/6）：在精确 de Rham 圆盘 |x|_p < p^{-1/(p-1)} 上，exp_p 满足加法群同态律与精确等距性 ‖exp_p(x) - 1‖ = ‖x‖",
+        "en": "Sub-task 4B-6 (p-adic analytic de Rham): on ‖x‖ < p^{-1/(p-1)}, exp_p obeys the group law exp_p(x+y) = exp_p(x)exp_p(y) and exact isometry ‖exp_p(x) - 1‖ = ‖x‖"
+      },
+      "brief": {
+        "zh": "Wave 4B 细粒度 `p`-进解析群胚子课题。在收敛圆盘 `‖x‖, ‖y‖ < p^{-1/(p-1)}` 上，证明 `exp_p(x) = ∑' n, x^n / n!` 满足：(1) 柯西乘积群律 `exp_p(x + y) = exp_p(x) * exp_p(y)`；(2) 精确等距性 `‖exp_p(x) - 1‖ = ‖x‖`（因对一切 `n ≥ 2` 有 `‖x^n / n!‖ < ‖x‖`，超度量强三角不等式直接锁定首项范数）。参考文献：J. E. Rodríguez Camargo (arXiv:2510.15196); A. M. Robert, Ch. 5 §4.2。",
+        "en": "Wave 4B fine-grained `p`-adic analytic group-law sub-task. On `‖x‖, ‖y‖ < p^{-1/(p-1)}`, prove `exp_p(x + y) = exp_p(x) * exp_p(y)` (Cauchy product) and exact isometry `‖exp_p(x) - 1‖ = ‖x‖` (ultrametric dominance of the `n = 1` term). References: J. E. Rodríguez Camargo (arXiv:2510.15196); A. M. Robert, Ch. 5."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-padic-exp-log-inverse",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025); A. M. Robert, A Course in p-adic Analysis (Ch. 5, §4.2: Isometric isomorphism B(0, r_p) ≃ 1 + B(0, r_p))",
+      "statement": "∀ (p : ℕ) [Fact p.Prime] (x : ℚ_[p]), ‖x‖ < (p : ℝ) ^ (-((1 : ℝ) / ((p : ℝ) - 1))) → let expP (z : ℚ_[p]) : ℚ_[p] := ∑' n : ℕ, z ^ n / (Nat.factorial n : ℚ_[p]); let logP (z : ℚ_[p]) : ℚ_[p] := ∑' n : ℕ, (-1 : ℚ_[p]) ^ n * z ^ (n + 1) / ((n + 1 : ℕ) : ℚ_[p]); expP (logP x) = 1 + x ∧ logP (expP x - 1) = x",
+      "plain_statement": {
+        "zh": "子课题 4B-7（p-进解析 de Rham 6/6）：在收敛圆盘 |x|_p < p^{-1/(p-1)} 上，exp_p 与 log_p(1+·) 互为严格逆等距同构",
+        "en": "Sub-task 4B-7 (p-adic analytic de Rham): on ‖x‖ < p^{-1/(p-1)}, exp_p and log_p(1+·) are exact mutual inverses"
+      },
+      "brief": {
+        "zh": "Wave 4B 旗舰 `p`-进解析同构子课题。在圆盘 `‖x‖ < p^{-1/(p-1)}` 上，利用 Bernoulli 界 `v_p(n) ≤ (n-1)/(p-1)` 证得 `‖log_p(1 + x)‖ = ‖x‖ < p^{-1/(p-1)}` 且 `‖exp_p(x) - 1‖ = ‖x‖ < p^{-1/(p-1)}`，再结合形式幂级数恒等式与超度量无条件 Fubini 重排证明 `exp_p(log_p(1 + x)) = 1 + x` 及 `log_p(exp_p(x)) = x`。参考文献：J. E. Rodríguez Camargo (arXiv:2510.15196); A. M. Robert, Ch. 5 §4.2。",
+        "en": "Wave 4B flagship `p`-adic analytic isomorphism sub-task. On `‖x‖ < p^{-1/(p-1)}`, prove `exp_p (log_p x) = 1 + x` and `log_p (exp_p x - 1) = x` via formal series identities and non-archimedean Fubini rearrangement. References: J. E. Rodríguez Camargo (arXiv:2510.15196); A. M. Robert, Ch. 5 §4.2."
+      }
+    }
+  ]
+}

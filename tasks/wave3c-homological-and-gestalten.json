@@ -1,0 +1,173 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-gas-r1lim-mittag-leffler",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Lectures on Analytic Geometry (2020, Appendix to Lecture VIII, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); L. M. Valle Thiele (2025, §3, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)",
+      "statement": "∀ (A : ℕ → Type) [∀ n, AddCommGroup (A n)] (f : ∀ n, A (n + 1) →+ A n), (∀ n, Function.Surjective (f n)) → Function.Surjective (fun (a : ∀ n, A n) (n : ℕ) => a n - f n (a (n + 1)))",
+      "plain_statement": {
+        "zh": "子课题 8a（R¹lim 拆分前半）：满射可数逆系统的 Mittag-Leffler 消零定理（R¹lim = 0）",
+        "en": "Sub-task 8a (R¹lim part 1): Mittag-Leffler vanishing R¹lim = 0 for surjective countable inverse systems"
+      },
+      "brief": {
+        "zh": "Wave 3C 细粒度同调代数子课题（`Analytic.pdf` 第 VIII 讲附录第 1 步）。对任意满射过渡同态塔 `f_n : A_{n+1} ↠ A_n`，给定目标序列 `b_n ∈ A_n`，置 `a_0 = 0` 并递归选取 `a_{n+1}` 使 `f_n(a_{n+1}) = a_n - b_n`，直接证明差分算子 `(a_n) ↦ (a_n - f_n(a_{n+1}))` 满射（即 `R¹lim = 0`）。参考文献：P. Scholze, Lectures on Analytic Geometry (2020, Appendix to Lecture VIII); L. M. Valle Thiele (2025, §3)。",
+        "en": "Wave 3C fine-grained homological sub-task (step 1 of `R¹lim` dichotomy). For any countable inverse system of abelian groups with surjective transitions `f_n : A_{n+1} ↠ A_n`, prove `(a_n) ↦ (a_n - f_n(a_{n+1}))` is surjective (`R¹lim = 0`) by recursive choice from `a_0 = 0`. References: P. Scholze (Analytic.pdf, Appendix to Lecture VIII); L. M. Valle Thiele (2025, §3)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-r1lim-padic-nonzero",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Lectures on Analytic Geometry (2020, Appendix to Lecture VIII, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); L. M. Valle Thiele (2025, §3)",
+      "statement": "∀ p : ℕ, 2 ≤ p → ¬ Function.Surjective (fun (a : ℕ → ℤ) (n : ℕ) => a n - (p : ℤ) * a (n + 1))",
+      "plain_statement": {
+        "zh": "子课题 8b（R¹lim 拆分后半）：对一切 p ≥ 2 有 R¹lim(ℤ, ×p) ≠ 0（偶指示序列严格证伪）",
+        "en": "Sub-task 8b (R¹lim part 2): nonvanishing R¹lim(ℤ, ×p) ≠ 0 for all p ≥ 2 via even-indicator witness"
+      },
+      "brief": {
+        "zh": "Wave 3C 细粒度同调代数子课题（`Analytic.pdf` 第 VIII 讲附录第 2 步）。证明对一切 `p ≥ 2`，乘法塔 `(ℤ, ×p)` 的差分算子 `(a_n) ↦ (a_n - p a_{n+1})` 不满射（取偶指示序列 `b_n = if Even n then 1 else 0`，若存在整数解则对所有 `k` 有 `p^{2k} ∣ ((p²-1)a_0 + 1)`，迫使 `(p²-1) ∣ 1`，与 `p²-1 ≥ 3` 矛盾，全涵盖 `p = 2`）。参考文献：P. Scholze, Lectures on Analytic Geometry (2020, Appendix to Lecture VIII); L. M. Valle Thiele (2025, §3)。",
+        "en": "Wave 3C fine-grained homological sub-task (step 2 of `R¹lim` dichotomy). Prove `(a_n) ↦ (a_n - p * a_{n+1})` is not surjective on `ℕ → ℤ` for any `p ≥ 2` using the even-indicator sequence `b_n = if Even n then 1 else 0` (forcing `p^{2k} ∣ ((p²-1)a_0 + 1)` for all `k`, valid even at `p = 2`). References: P. Scholze (Analytic.pdf, Appendix to Lecture VIII); L. M. Valle Thiele (2025, §3)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-deninger-frobenius-rescaling",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Geometry and Higher Category Theory / Gestalten (2026, Lectures 8–9, pp. 84–85, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (v : K → ℝ), (∀ x y : K, v (x * y) = v x * v y) → ∀ (k : ℕ) (x : K), v ((frobenius K p)^[k] x) = (v x) ^ (p ^ k)",
+      "plain_statement": {
+        "zh": "子课题 9a（Scholze 2026 Gestalten 第 8–9 讲 1/3）：特征 p 域上 k 次 Frobenius 精确把任意乘性范数放缩为 p^k 次方",
+        "en": "Sub-task 9a (Scholze 2026 Gestalten 1/3): k-th iterate of char-p Frobenius rescales every multiplicative norm by p^k"
+      },
+      "brief": {
+        "zh": "Wave 3C 细粒度子课题（Scholze 2026《Gestalten》第 8–9 讲 Deninger 流第 1 步）。证明在特征 `p` 域 `K` 上，对任意乘性函数 `v : K → ℝ` 与任意迭代次数 `k : ℕ`，Frobenius 迭代 `(frobenius K p)^[k]` 满足 `v(F^k(x)) = v(x)^{p^k}`，从而在 `[ℳ(𝔽_p)]_Berk` 上沿 `ℝ_{≥1}` 放缩流精确生成离散周期群 `p^ℕ`（对数周期 `log p`）。参考文献：P. Scholze, Gestalten (2026, Lectures 8–9, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)。",
+        "en": "Wave 3C fine-grained sub-task (Scholze 2026 *Gestalten* Lectures 8–9, step 1). Prove `v ((frobenius K p)^[k] x) = (v x) ^ (p ^ k)` for every multiplicative norm `v` on a char-`p` field `K`, generating Deninger's exact period `p` (`log p`) along the `ℝ_{≥1}` flow. References: P. Scholze, Gestalten (2026, Lectures 8–9)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-deninger-rat-rigidity",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Geometry and Higher Category Theory / Gestalten (2026, Lectures 8–9, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf); P. Scholze, MO #508426 (Feb 2026)",
+      "statement": "∀ (φ : ℚ →+* ℚ) (t : ℝ), 0 < t → (∀ x : ℚ, (|φ x| : ℝ) = (|x| : ℝ) ^ t) → φ = RingHom.id ℚ ∧ t = 1",
+      "plain_statement": {
+        "zh": "子课题 9b（Scholze 2026 Gestalten 第 8–9 讲 2/3）：特征 0 有理数域 ℚ 的无周期刚性（φ = id 且 t = 1）",
+        "en": "Sub-task 9b (Scholze 2026 Gestalten 2/3): characteristic-0 rigidity over ℚ forces φ = id and t = 1"
+      },
+      "brief": {
+        "zh": "Wave 3C 细粒度子课题（Scholze 2026《Gestalten》第 8–9 讲第 2 步）。证明任何环自同态 `φ : ℚ →+* ℚ` 与 `t > 0` 若满足 `|φ x| = |x|^t`，则必有 `φ = id` 且 `t = 1`（对比特征 `p` 的 Frobenius 周期 `p`，解释为什么 `ℚ` 处没有经典 Frobenius 闭合轨道）。参考文献：P. Scholze, Gestalten (2026, Lectures 8–9); P. Scholze, MO #508426 (Feb 2026)。",
+        "en": "Wave 3C fine-grained sub-task (Scholze 2026 *Gestalten* Lectures 8–9, step 2). Prove that any ring endomorphism `φ : ℚ →+* ℚ` rescaling the archimedean norm by `t > 0` forces `φ = RingHom.id ℚ` and `t = 1`. References: P. Scholze, Gestalten (2026, Lectures 8–9); P. Scholze, MO #508426 (Feb 2026)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-berkovich-power-flow-action",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Geometry and Higher Category Theory / Gestalten (2026, Lectures 8–9: ℝ_{>0}-flow on ℳ(ℤ), https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf); P. Scholze, Analytic.pdf (Prop. 14.12 & Fig. 1)",
+      "statement": "(∀ (R : Type) [CommRing R] (v : R → ℝ), v 0 = 0 → v 1 = 1 → (∀ x, 0 ≤ v x) → (∀ x y, v (x * y) = v x * v y) → (∀ x y, v (x + y) ≤ max (v x) (v y)) → ∀ t : ℝ, 0 < t → (v 0) ^ t = 0 ∧ (v 1) ^ t = 1 ∧ (∀ x, 0 ≤ (v x) ^ t) ∧ (∀ x y, (v (x * y)) ^ t = (v x) ^ t * (v y) ^ t) ∧ (∀ x y, (v (x + y)) ^ t ≤ max ((v x) ^ t) ((v y) ^ t))) ∧ (∀ t : ℝ, 0 < t → ((∀ a b : ℤ, (|(a + b : ℤ)| : ℝ) ^ t ≤ (|a| : ℝ) ^ t + (|b| : ℝ) ^ t) ↔ t ≤ 1))",
+      "plain_statement": {
+        "zh": "子课题 9c（Scholze 2026 Gestalten 第 8–9 讲 3/3）：Deninger 幂流 v ↦ v^t 在非阿基米德分支对一切 t > 0 延拓，在阿基米德分支精确截止于 t = 1",
+        "en": "Sub-task 9c (Scholze 2026 Gestalten 3/3): power flow v ↦ v^t extends for all t > 0 on ultrametric rays but terminates sharply at t = 1 on the archimedean ray"
+      },
+      "brief": {
+        "zh": "Wave 3C 细粒度子课题（Scholze《Gestalten》第 8–9 讲与《Analytic.pdf》图 1 几何真相）。证明幂次流 `v ↦ v^t` 在两类位点上的本质不对称：(1) 对任意超度量乘性半范数 `v`，对一切 `t > 0`，`v^t` 仍保持全部超度量半范数公理（对应 `ℳ(ℤ)` 上每条素数 `p` 射线无限延伸至 `t → ∞` 的 `𝔽_p` 端点）；(2) 对阿基米德范数 `|n|_∞^t`，三角不等式成立当且仅当 `0 < t ≤ 1`（在 `t > 1` 处 `1 + 1 = 2` 即刻破缺，精确解释阿基米德射线为何在 `t = 1` 戛然而止）。参考文献：P. Scholze, Gestalten (2026, Lectures 8–9); P. Scholze, Analytic.pdf (Prop. 14.12)。",
+        "en": "Wave 3C fine-grained sub-task (Scholze *Gestalten* Lectures 8–9 & *Analytic.pdf* Fig. 1). Prove the sharp asymmetry of the power flow `v ↦ v^t`: (1) every ultrametric multiplicative seminorm stays ultrametric for ALL `t > 0` (infinite `p`-adic rays); (2) archimedean `|n|^t` obeys the triangle inequality iff `0 < t ≤ 1` (failing at `1 + 1` for `t > 1`, explaining the finite termination of the archimedean ray). References: P. Scholze, Gestalten (2026); P. Scholze, Analytic.pdf (Prop. 14.12)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-scholze-add-forbids-prime-perm",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, MathOverflow #508426 (Feb 22, 2026) & Gestalten (Lecture 13, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+      "statement": "∀ φ : ℤ ≃* ℤ, (∀ a b : ℤ, |φ.symm (φ a + φ b)| ≤ |a| + |b|) ↔ (∀ n : ℤ, |φ n| = |n|)",
+      "plain_statement": {
+        "zh": "子课题 10a（Scholze 2026 MO#508426 基准 1/3）：(ℤ, ·, |·|_∞) 上迁移加法满足三角不等式当且仅当 |φ(n)| = |n|（彻底禁绝素数置换）",
+        "en": "Sub-task 10a (Scholze 2026 MO#508426 1/3): transported addition on (ℤ, ·, |·|_∞) obeys triangle inequality iff |φ n| = |n| (forbids prime permutations)"
+      },
+      "brief": {
+        "zh": "Wave 3C 细粒度前沿子课题（Scholze 2026 年 2 月 `MO#508426` 问题基准第 1 步）。证明对任意乘法自同构 `φ : ℤ ≃* ℤ`，迁移加法 `a ⊕ b := φ⁻¹(φ a + φ b)` 满足阿基米德三角不等式 `|a ⊕ b| ≤ |a| + |b|` 当且仅当 `∀ n, |φ n| = |n|`（利用 `φ(-1) = -1` 推出 `f(n) := |φ⁻¹(n)|` 是 `ℕ → ℕ` 双射且由三角不等式得 `f(n) ≤ n`，强归纳立即锁死 `f(n) = n`，一举禁绝所有非平凡素数置换）。参考文献：P. Scholze, MO #508426 (Feb 2026); P. Scholze, Gestalten (2026, Lecture 13)。",
+        "en": "Wave 3C fine-grained frontier sub-task (Scholze Feb 2026 `MO#508426` benchmark, part 1). Prove transported addition `a ⊕ b := φ.symm (φ a + φ b)` satisfies `|a ⊕ b| ≤ |a| + |b|` iff `∀ n, |φ n| = |n|` (via `f(n) := |φ.symm n|` being a bijection `ℕ → ℕ` with `f n ≤ n`, ruling out all nontrivial prime permutations). References: P. Scholze, MO #508426 (2026); P. Scholze, Gestalten (2026, Lecture 13)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-scholze-add-sign-flip-exotic",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, MathOverflow #508426 (Feb 22, 2026) & Gestalten (Lecture 13, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+      "statement": "∃ φ : ℤ ≃* ℤ, φ.symm (φ 1 + φ 1) = -2 ∧ ∀ a b : ℤ, |φ.symm (φ a + φ b)| ≤ |a| + |b|",
+      "plain_statement": {
+        "zh": "子课题 10b（Scholze 2026 MO#508426 基准 2/3）：显式构造素数 2 翻号奇异相容加法（保乘法与范数三角不等式，却有 1 ⊕ 1 = -2）",
+        "en": "Sub-task 10b (Scholze 2026 MO#508426 2/3): explicit exotic prime-2 sign-flip norm-compatible addition on (ℤ, ·, |·|_∞) with 1 ⊕ 1 = -2"
+      },
+      "brief": {
+        "zh": "Wave 3C 细粒度前沿子课题（Scholze 2026 `MO#508426` 基准第 2 步）。显式构造素数 2 翻号乘法对合 `φ(n) = (-1)^{v_2(n)} n`（`φ(0) = 0`），证明它是合法 `ℤ ≃* ℤ`、保绝对值 `|φ(n)| = |n|` 故满足全部环公理与三角不等式 `|a ⊕ b| ≤ |a| + |b|`，却给出非标准加法 `1 ⊕ 1 = -2`（揭示固定 `(ℤ, ·, |·|_∞)` 后仍存在不可数族 `∏_p {±1}` 奇异相容加法！）。参考文献：P. Scholze, MO #508426 (Feb 2026); P. Scholze, Gestalten (2026, Lecture 13)。",
+        "en": "Wave 3C fine-grained frontier sub-task (Scholze 2026 `MO#508426` benchmark, part 2). Explicitly construct the prime-2 sign-flip involution `φ(n) = (-1)^{v_2(n)} n` on `ℤ`, yielding a norm-compatible ring addition obeying the triangle inequality yet satisfying `1 ⊕ 1 = -2`. References: P. Scholze, MO #508426 (2026); P. Scholze, Gestalten (2026, Lecture 13)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-scholze-add-positivity-rigid",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, MathOverflow #508426 (Feb 22, 2026) & Gestalten (Lecture 13, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+      "statement": "∀ φ : ℤ ≃* ℤ, (∀ a b : ℤ, |φ.symm (φ a + φ b)| ≤ |a| + |b|) → (∀ a b : ℤ, 0 < a → 0 < b → 0 < φ.symm (φ a + φ b)) → φ = MulEquiv.refl ℤ",
+      "plain_statement": {
+        "zh": "子课题 10c（Scholze 2026 MO#508426 基准 3/3）：加上正序相容公理（a, b > 0 ⇒ a ⊕ b > 0）后唯一锁死标准加法 φ = id",
+        "en": "Sub-task 10c (Scholze 2026 MO#508426 3/3): adding order positivity (a, b > 0 → a ⊕ b > 0) uniquely locks φ = id"
+      },
+      "brief": {
+        "zh": "Wave 3C 细粒度前沿子课题（Scholze 2026 `MO#508426` 基准第 3 步）。结合 `|φ n| = |n|` 与正序公理 `a, b > 0 ⇒ a ⊕ b > 0`，从 `φ(1) = 1` 归纳证明 `φ(n + 1) = n + 1`（由 `φ⁻¹(φ n + φ 1) = φ⁻¹(n + 1) > 0` 与 `|φ⁻¹(n+1)| = n+1` 立得），从而彻底清除所有素数翻号奇异加法，唯一锁死标准加法 `+`。参考文献：P. Scholze, MO #508426 (Feb 2026); P. Scholze, Gestalten (2026, Lecture 13)。",
+        "en": "Wave 3C fine-grained frontier sub-task (Scholze 2026 `MO#508426` benchmark, part 3). Prove that norm compatibility `|a ⊕ b| ≤ |a| + |b|` plus positivity `a, b > 0 → a ⊕ b > 0` uniquely forces `φ = MulEquiv.refl ℤ` by induction from `φ 1 = 1`. References: P. Scholze, MO #508426 (2026); P. Scholze, Gestalten (2026, Lecture 13)."
+      }
+    }
+  ]
+}

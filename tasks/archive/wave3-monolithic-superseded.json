@@ -1,0 +1,215 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-gas-solidification-nullseq",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Analytic Stacks (Lecture 5: P^■ ≅ ∏_ℕ ℤ, https://www.mpim-bonn.mpg.de/node/12493); J. E. Rodríguez Camargo, Notes on solid geometry (arXiv:2603.03012v1, March 2026, §3.3 Theorem 3.3.1)",
+      "statement": "let ι : LightProfinite.of PUnit ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨fun _ => (OnePoint.infty : LightProfinite.NatUnionInfty), continuous_const⟩; let F := CategoryTheory.Functor.comp lightProfiniteToLightCondSet (LightCondensed.free ℤ); let i := F.map ι; let shiftFun : LightProfinite.NatUnionInfty → LightProfinite.NatUnionInfty := fun x => match x with | OnePoint.infty => OnePoint.infty | OnePoint.some n => OnePoint.some (n + 1); let hcont : Continuous shiftFun := (LightProfinite.continuous_iff_convergent shiftFun).mpr (((LightProfinite.continuous_iff_convergent (id : LightProfinite.NatUnionInfty → LightProfinite.NatUnionInfty)).mp continuous_id).comp (Filter.tendsto_add_atTop_nat 1)); let S : LightProfinite.NatUnionInfty ⟶ LightProfinite.NatUnionInfty := CategoryTheory.ConcreteCategory.ofHom ⟨shiftFun, hcont⟩; let hιS : CategoryTheory.CategoryStruct.comp ι S = ι := CategoryTheory.ConcreteCategory.hom_ext _ _ (fun _ => rfl); let hcond : CategoryTheory.CategoryStruct.comp i (CategoryTheory.CategoryStruct.comp (F.map S) (CategoryTheory.Limits.cokernel.π i)) = 0 := (CategoryTheory.Category.assoc _ _ _).symm.trans ((congrArg (fun f => CategoryTheory.CategoryStruct.comp f (CategoryTheory.Limits.cokernel.π i)) ((F.map_comp ι S).symm.trans (congrArg F.map hιS))).trans (CategoryTheory.Limits.cokernel.condition i)); let P := CategoryTheory.Limits.cokernel i; let shiftP := CategoryTheory.Limits.cokernel.desc i (CategoryTheory.CategoryStruct.comp (F.map S) (CategoryTheory.Limits.cokernel.π i)) hcond; let solidOp := CategoryTheory.CategoryStruct.id P - shiftP; let prodZ := CategoryTheory.Limits.limit (CategoryTheory.Discrete.functor (fun _ : ℕ => CategoryTheory.MonoidalCategory.tensorUnit LightCondAb)); ∃ η : P ⟶ prodZ, ∀ M : LightCondAb, CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre solidOp).app M) → CategoryTheory.IsIso ((CategoryTheory.MonoidalClosed.pre η).app M)",
+      "plain_statement": {
+        "zh": "Analytic Stacks 第 5 讲核心计算：零序列模的固态化 P^■ ≅ ∏_{n:ℕ} ℤ 的万有同构性质",
+        "en": "Analytic Stacks Lecture 5 centerpiece: universal solidification isomorphism P^■ ≅ ∏_{n:ℕ} ℤ in LightCondAb"
+      },
+      "brief": {
+        "zh": "前沿边界旗舰题（对应 Scholze 第 5 讲与 Rodríguez Camargo 2026 `arXiv:2603.03012v1` 定理 3.3.1）。在 `LightCondAb` 中，零序列自由模 `P = ℤ[ℕ∪{∞}]/ℤ[∞]` 向可数直积 `∏_{n:ℕ} ℤ` 存在典范坐标嵌入 `η : P ⟶ ∏_ℕ ℤ`（第 `k` 分量把 `[k] ↦ 1`、其余映为 `0`），证明对任意轻固态阿贝尔群 `M`（即 `pre (1 - shift)` 在 `ihom(P, M)` 上为同构），预复合 `(pre η).app M` 是同构——从而严格刻画 `∏_{n:ℕ} ℤ` 就是 `P` 的万有固态化 `P^■`（也是轻固态阿贝尔群范畴的紧投射生成元）。参考文献：D. Clausen & P. Scholze, Analytic Stacks (Lecture 5, https://www.mpim-bonn.mpg.de/node/12493); J. E. Rodríguez Camargo, Notes on solid geometry (arXiv:2603.03012v1, 2026, §3.3)。",
+        "en": "Frontier centerpiece corresponding to Scholze Lecture 5 and Rodríguez Camargo (`arXiv:2603.03012v1`, Thm. 3.3.1). Construct the canonical coordinate morphism `η : P = ℤ[ℕ∪{∞}]/ℤ[∞] ⟶ ∏_{n:ℕ} ℤ` in `LightCondAb` and prove that `(MonoidalClosed.pre η).app M` is an isomorphism for every light solid `M`, certifying `∏_{n:ℕ} ℤ ≅ P^■` as the solidification of `P` and compact projective generator of light solid abelian groups. References: D. Clausen & P. Scholze, Analytic Stacks (Lecture 5); J. E. Rodríguez Camargo (arXiv:2603.03012v1, 2026, §3.3)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-mathlib-solid-fp-todo",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Mathlib/Condensed/Solid.lean line 23 official TODO (D. Asgeirsson, 2023–2026); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Theorem 5.8)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime] (S : Profinite.{0}), CondensedMod.IsSolid (ULift.{1} (ZMod p)) ((Condensed.profiniteSolid (ULift.{1} (ZMod p))).obj S)",
+      "plain_statement": {
+        "zh": "直击 Mathlib 官方 TODO（Condensed/Solid.lean 第 23 行）：对任意射影有限集 S，𝔽_p[S]^■ 是固态 𝔽_p-模",
+        "en": "Official Mathlib TODO (Mathlib/Condensed/Solid.lean line 23): ((profiniteSolid 𝔽_p).obj S).IsSolid for all S : Profinite"
+      },
+      "brief": {
+        "zh": "直接攻克 Mathlib 核心源码 `Mathlib/Condensed/Solid.lean` 第 23 行悬置至今的官方 TODO（`TODO (slightly easier): prove that ((profiniteSolid 𝔽ₚ).obj S).IsSolid for S : Profinite`）。证明对任意素数 `p` 与任意 `S : Profinite.{0}`，由右 Kan 扩张定义的 `𝔽_p[S]^■` 满足 `CondensedMod.IsSolid`（即对每个 `X : Profinite`，固化映射诱导 `Hom(𝔽_p[X]^■, 𝔽_p[S]^■) ≃ Hom(𝔽_p[X], 𝔽_p[S]^■)`，可借助 `𝔽_p` 上射影有限空间函数空间的对偶 / 离散自由模乘积分解证明）。证出后可直接向上游 Mathlib 提交 PR。参考文献：Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Lecture V, Theorem 5.8)。",
+        "en": "Directly targets the open official TODO on line 23 of `Mathlib/Condensed/Solid.lean`: prove `((Condensed.profiniteSolid (ULift.{1} (ZMod p))).obj S).IsSolid` for every prime `p` and `S : Profinite.{0}`. A verified solution is directly upstreamable to Mathlib4. References: Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Lecture V, Theorem 5.8)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-mathlib-solid-int-todo",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "Mathlib/Condensed/Solid.lean line 22 official TODO (D. Asgeirsson, 2023–2026); P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Theorem 5.8 & Corollary 5.5)",
+      "statement": "∀ (S : Profinite.{0}), CondensedMod.IsSolid (ULift.{1} ℤ) ((Condensed.profiniteSolid (ULift.{1} ℤ)).obj S)",
+      "plain_statement": {
+        "zh": "直击 Mathlib 官方硬骨头 TODO（Condensed/Solid.lean 第 22 行）：对任意射影有限集 S，ℤ[S]^■ 是固态阿贝尔群",
+        "en": "Official Mathlib hard TODO (Mathlib/Condensed/Solid.lean line 22): ((profiniteSolid ℤ).obj S).IsSolid for all S : Profinite"
+      },
+      "brief": {
+        "zh": "直接挑战 Mathlib 核心源码 `Mathlib/Condensed/Solid.lean` 第 22 行的硬核官方 TODO（`TODO (hard): prove that ((profiniteSolid ℤ).obj S).IsSolid for S : Profinite`）——也是 Scholze《Lectures on Condensed Mathematics》第 V 讲定理 5.8 的核心命题。证明对任意 `S : Profinite.{0}`，右 Kan 扩张 `ℤ[S]^■` 本身是固态的（经典路线用 Nöbeling 定理证明连续函数群 `C(S, ℤ)` 是自由阿贝尔群，从而 `ℤ[S]^■ ≅ ∏_I ℤ` 且满足 `Hom(∏_J ℤ, ℤ) ≅ ⊕_J ℤ`）。证出后将成为 Mathlib 凝聚数学里程碑级贡献。参考文献：Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze, Lectures on Condensed Mathematics (arXiv:2605.03658, Theorem 5.4 & 5.8)。",
+        "en": "Directly targets the landmark hard TODO on line 22 of `Mathlib/Condensed/Solid.lean` (Scholze, *Lectures on Condensed Mathematics*, Theorem 5.8): prove `((Condensed.profiniteSolid (ULift.{1} ℤ)).obj S).IsSolid` for every `S : Profinite.{0}` (classically via Nöbeling's theorem showing `C(S, ℤ)` is free abelian so `ℤ[S]^■ ≅ ∏_I ℤ`). References: Mathlib4 `Mathlib/Condensed/Solid.lean`; P. Scholze (arXiv:2605.03658, Theorems 5.4 & 5.8)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-fredholm-nuclear-operator",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture IX Prop. 9.4 & 9.11); P. Scholze, Real Local Langlands (Ch. VI Prop. VI.1.5, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)",
+      "statement": "∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (f : E →L[ℝ] E) (φ : ℕ → (E →L[ℝ] ℝ)) (y : ℕ → E), Summable (fun n : ℕ => ‖φ n‖ * ‖y n‖) → (∀ x : E, f x = ∑' n : ℕ, φ n x • y n) → FiniteDimensional ℝ (LinearMap.ker (ContinuousLinearMap.id ℝ E - f).toLinearMap) ∧ IsClosed (Set.range (ContinuousLinearMap.id ℝ E - f)) ∧ FiniteDimensional ℝ (E ⧸ LinearMap.range (ContinuousLinearMap.id ℝ E - f).toLinearMap)",
+      "plain_statement": {
+        "zh": "第 4 层 Fredholm 核心定理（Complex.pdf 第 IX 讲命题 9.11 地基）：Banach 空间上核（迹类）扰动 1 - f 的核/余核均有限维且像闭",
+        "en": "Layer-4 Fredholm core (Complex.pdf Prop. 9.11): 1 - f for a nuclear operator f on a real Banach space has finite-dim kernel & cokernel and closed range"
+      },
+      "brief": {
+        "zh": "第 4 层（核模与 Fredholm 解析环）泛函分析核心定理。Clausen–Scholze 在《Complex Geometry》（`arXiv:2605.11731` 第 IX 讲命题 9.4/9.11）与《Real Local Langlands》（命题 VI.1.5）中定义 Fredholm 解析环的核心条件就是“对任意迹类/核自同态 `f`，`cone(1 - f)` 完美/有限维”。本引理证明其经典 Banach 模型：若 `f x = ∑' n, φ_n(x) • y_n` 满足绝对核范数收敛 `∑ ‖φ_n‖ ‖y_n‖ < ∞`，则 `f` 为有限秩算子的范数极限（紧算子），由 Riesz–Schauder 理论得 `ker(1 - f)` 有限维、`range(1 - f)` 闭且余维有限。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX); P. Scholze, Real Local Langlands (Prop. VI.1.5, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)。",
+        "en": "Layer-4 functional-analytic core behind Clausen–Scholze's Fredholm analytic rings (`arXiv:2605.11731` Prop. 9.4 & 9.11; `RealLocalLanglands.pdf` Prop. VI.1.5). For any nuclear operator `f x = ∑' n, φ_n(x) • y_n` (`∑ ‖φ_n‖ ‖y_n‖ < ∞`) on a real Banach space `E`, prove via finite-rank approximation and Riesz–Schauder theory that `1 - f` has finite-dimensional kernel, closed range, and finite-dimensional cokernel. References: D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX); P. Scholze (https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf, Prop. VI.1.5)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-fredholm-nakayama-descent",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Real Local Langlands (Ch. VI Proposition VI.1.7, p. 52, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)",
+      "statement": "∀ (A B : Type) [CommRing A] [CommRing B] [Algebra A B], Function.Surjective (algebraMap A B) → RingHom.ker (algebraMap A B) ≤ Ideal.jacobson (⊥ : Ideal A) → ∀ (M : Type) [AddCommGroup M] [Module A M] [Module.FinitePresentation A M] [Module.Flat A M] (r : ℕ), Nonempty ((Fin r → B) ≃ₗ[B] TensorProduct A B M) → Nonempty ((Fin r → A) ≃ₗ[A] M)",
+      "plain_statement": {
+        "zh": "Scholze RealLocalLanglands 命题 VI.1.7 代数核：沿 Jacobson 根满环同态的有限展示平坦模自由性下降",
+        "en": "Algebraic core of Scholze's RealLocalLanglands Prop. VI.1.7: freeness descent of finitely presented flat modules along surjective Jacobson-kernel ring maps"
+      },
+      "brief": {
+        "zh": "第 4 层 Fredholm 下降代数支柱（对应 Scholze《Real Local Langlands》第 VI 章命题 VI.1.7 第 52 页的归纳下降论证）。设 `A → B` 是满交换环同态且核含于 `A` 的 Jacobson 根（满足 Nakayama 归零条件），`M` 是有限展示平坦 `A`-模；若基变换 `B ⊗_A M ≃ B^r`，把 `r` 个生成元提升为 `u : A^r → M`，先由 Nakayama 得 `coker u = 0`（满射），再由有限展示性知 `K = ker u` 有限生成，且由 `M` 平坦性知 `B ⊗_A K = 0`，二次用 Nakayama 得 `K = 0`，故 `A^r ≃ M`。参考文献：P. Scholze, Real Local Langlands (Ch. VI, Prop. VI.1.7, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)。",
+        "en": "Layer-4 algebraic descent pillar mirroring Scholze's *Real Local Langlands* Prop. VI.1.7 (p. 52). Along a surjective ring map `A → B` with kernel in `Jacobson(A)`, lift a `B`-basis of `B ⊗_A M` to `u : A^r → M`, deduce surjectivity by Nakayama, use finite presentation to get finite generation of `ker u`, and use flatness of `M` + Nakayama to prove `ker u = 0`, yielding `A^r ≃ₗ[A] M`. References: P. Scholze (https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf, Prop. VI.1.7)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-liquid-vs-gaseous-boundary",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, MathOverflow #467433 (March 2024: Light liquid vs gaseous open frontier); P. Scholze, Lectures on Analytic Geometry (2020, Lectures III–VI, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "∀ p : ℝ, 0 < p → p < 1 → (∀ x y : ℝ, 0 ≤ x → 0 ≤ y → (x + y) ^ p ≤ x ^ p + y ^ p) ∧ (∀ (l C : ℝ) (a : ℕ → ℝ), 0 < l → l < 1 → 0 ≤ C → (∀ n : ℕ, |a n| ≤ C * l ^ n) → Summable (fun n : ℕ => |a n| ^ p)) ∧ (Summable (fun n : ℕ => |((n : ℝ) + 1) ^ (-(2 / p))| ^ p) ∧ ∀ l : ℝ, 0 < l → l < 1 → ¬ ∃ C : ℝ, ∀ n : ℕ, |((n : ℝ) + 1) ^ (-(2 / p))| ≤ C * l ^ n)",
+      "plain_statement": {
+        "zh": "Scholze 2024 开放前沿（液态 vs 气态严格分界）：p-液态非凸三角不等式与多项式衰减序列对指数气态衰减的严格分离",
+        "en": "Scholze 2024 Liquid-vs-Gaseous boundary: p-Banach subadditivity and strict separation of ℓ^p sequences from gaseous exponential decay"
+      },
+      "brief": {
+        "zh": "直面 Scholze 2024 年 3 月 MathOverflow `#467433` 专门强调的“轻液态理论仍未简化、气态无法替代光滑流形 $C^\\infty$ 液态张量积”的定量分界。对任意 `0 < p < 1` 证明三件事：(1) `p`-拟范数次可加性 `(x+y)^p ≤ x^p + y^p`；(2) 所有气态指数衰减序列 `|a_n| ≤ C l^n`（`0 < l < 1`）都严格落在 `p`-液态空间 `ℓ^p` 内；(3) 显式多项式衰减序列 `a_n = (n+1)^{-2/p}` 属于 `ℓ^p`（因 `|a_n|^p = (n+1)^{-2}` 可和），却严格逃逸于一切气态指数衰减界之外。参考文献：P. Scholze, MO #467433 (2024); P. Scholze, Lectures on Analytic Geometry (2020, https://www.math.uni-bonn.mpg.de/people/scholze/Analytic.pdf)。",
+        "en": "Quantitative separation at the liquid-vs-gaseous boundary highlighted by Scholze (`MO#467433`, March 2024). For every `0 < p < 1`, prove: (1) `p`-Banach subadditivity `(x+y)^p ≤ x^p + y^p`; (2) every gaseous exponential-decay sequence lies in `ℓ^p`; (3) the explicit polynomial-decay sequence `(n+1)^{-2/p}` lies in `ℓ^p` yet violates every exponential decay bound `C l^n` (`0 < l < 1`). References: P. Scholze, MO #467433 (2024); P. Scholze, Lectures on Analytic Geometry (2020)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-tempered-complex-nonnoetherian",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "L. M. Valle Thiele, Tempered holomorphic functions in analytic geometry (Bonn MSc Thesis under P. Scholze & J. E. Rodríguez Camargo, 2025, Theorem A, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf); contrast with D. Harbater (1984) / Scholze Analytic.pdf Lecture VII",
+      "statement": "∀ S : Subring (PowerSeries ℂ), (∀ f : PowerSeries ℂ, f ∈ S ↔ ∃ (C : ℝ) (k : ℕ), ∀ m : ℕ, ‖PowerSeries.coeff m f‖ ≤ C * ((m : ℝ) + 1) ^ k) → ¬ IsNoetherianRing S",
+      "plain_statement": {
+        "zh": "气态几何锐利边界（对照 Harbater PID）：Valle Thiele 定理 A 的缓增全纯函数环 ℂ[[q]]_temp 严格非 Noether（Blaschke 乘积证伪）",
+        "en": "Sharp gaseous boundary (contrasting Harbater PID): the tempered holomorphic ring ℂ[[q]]_temp (Valle Thiele Thm. A) is strictly non-Noetherian"
+      },
+      "brief": {
+        "zh": "揭示气态边界几何与固定半径几何本质分水岭的研究级定理：固定半径环 `ℤ((T))_{>r}` 是主理想整环（Noether），但在单位圆盘边界 `r → 1⁻` 的缓增全纯函数环 `𝒪^{temp}(𝔻) = ℂ[[q]]_temp`（Valle Thiele 2025 定理 A）却严格**不是 Noether 环**！构造以 `z_k = 1 - 2^{-k}`（满足 `∑ (1 - z_k) = 1 < ∞`）为零点的有界 Blaschke 乘积 `B_N(q) = ∏_{k≥N} (z_k - q)/(1 - z_k q)`：因 `|B_N(q)| ≤ 1`，由柯西估计其泰勒系数有界 `‖a_m‖ ≤ 1` 故 `B_N ∈ S`，且在 `z_k (k ≥ N)` 归零而在 `z_{N-1}` 非零，由此造出严格递增理想链 `I_1 ⊊ I_2 ⊊ ...`。参考文献：L. M. Valle Thiele (2025, Theorem A, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf); D. Clausen & P. Scholze, Analytic Stacks (Lecture 14)。",
+        "en": "Research-level boundary theorem contrasting Harbater's fixed-radius PID (`ℤ((T))_{>r}`) with the open-disk gaseous ring `𝒪^{temp}(𝔻) = ℂ[[q]]_temp` (Valle Thiele 2025 Theorem A): prove `¬ IsNoetherianRing S` via Blaschke products `B_N(q) = ∏_{k≥N} (z_k - q)/(1 - z_k q)` with zeros `z_k = 1 - 2^{-k}` (`∑ (1 - z_k) = 1 < ∞`), whose boundedness `|B_N| ≤ 1` puts `B_N ∈ S` and yields a strictly ascending chain of vanishing ideals `I_1 ⊊ I_2 ⊊ ...`. References: L. M. Valle Thiele (2025, Theorem A, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf); D. Clausen & P. Scholze, Analytic Stacks (Lecture 14)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-r1lim-mittag-leffler-vs-padic",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Lectures on Analytic Geometry (2020, Appendix to Lecture VIII: Derived inverse limits, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf); L. M. Valle Thiele (2025, §3, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf)",
+      "statement": "(∀ (A : ℕ → Type) [∀ n, AddCommGroup (A n)] (f : ∀ n, A (n + 1) →+ A n), (∀ n, Function.Surjective (f n)) → Function.Surjective (fun (a : ∀ n, A n) (n : ℕ) => a n - f n (a (n + 1)))) ∧ (∀ p : ℕ, 2 ≤ p → ¬ Function.Surjective (fun (a : ℕ → ℤ) (n : ℕ) => a n - (p : ℤ) * a (n + 1)))",
+      "plain_statement": {
+        "zh": "导出逆极限 R¹lim 精确分水岭（Analytic.pdf 第 VIII 讲附录）：满射过渡系统的 Mittag-Leffler 消零 vs R¹lim(ℤ, ×p) ≠ 0",
+        "en": "Derived inverse limit R¹lim dichotomy (Analytic.pdf Lecture VIII Appendix): Mittag-Leffler vanishing vs R¹lim(ℤ, ×p) ≠ 0 for all p ≥ 2"
+      },
+      "brief": {
+        "zh": "导出凝聚上同调与 Valle Thiele 定理 A/B（证明导出气态完备化集中在 0 阶）的核心同调引擎。证明导出逆极限 `R¹lim = coker((a_n) ↦ (a_n - f_n(a_{n+1})))` 的精确对照：(1) 当所有过渡同态 `f_n : A_{n+1} →+ A_n` 均满射时，差分算子严格满射（即 `R¹lim = 0`，直接按 `n` 递推选取 `a_{n+1}`）；(2) 对任意 `p ≥ 2`，乘法过渡 `f_n(x) = p * x` 的差分算子严格不满射（即 `R¹lim(ℤ, ×p) ≅ ℤ_p/ℤ ≠ 0`——取偶指示序列 `b_n = if Even n then 1 else 0`，若存在整数解则对所有 `k` 有 `p^{2k} ∣ ((p²-1)a_0 + 1)`，迫使 `(p²-1) ∣ 1`，与 `p²-1 ≥ 3` 矛盾）。参考文献：P. Scholze, Lectures on Analytic Geometry (2020, Appendix to Lecture VIII, p. 56, https://www.math.uni-bonn.mpg.de/people/scholze/Analytic.pdf); L. M. Valle Thiele (2025, §3)。",
+        "en": "Derived inverse-limit engine behind Scholze's *Analytic.pdf* (Appendix to Lecture VIII) and Valle Thiele (2025): prove (1) `R¹lim = 0` (`(a_n) ↦ (a_n - f_n(a_{n+1}))` is surjective) whenever every transition `f_n` is surjective; (2) for every `p ≥ 2`, `R¹lim(ℤ, ×p) ≠ 0` via the even-indicator witness `b_n = if Even n then 1 else 0` forcing `p^{2k} ∣ ((p²-1)a_0 + 1)` for all `k`. References: P. Scholze, Lectures on Analytic Geometry (2020, Appendix to Lecture VIII); L. M. Valle Thiele (2025, §3)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-deninger-frobenius-period",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Geometry and Higher Category Theory / Gestalten (2026, Lectures 8–9, pp. 84–85: Deninger ℝ_{≥1}-flow on [ℳ(ℤ)]_Berk, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+      "statement": "(∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (v : K → ℝ), (∀ x y : K, v (x * y) = v x * v y) → ∀ x : K, v (frobenius K p x) = (v x) ^ p) ∧ (∀ (φ : ℚ →+* ℚ) (t : ℝ), 0 < t → (∀ x : ℚ, (|φ x| : ℝ) = (|x| : ℝ) ^ t) → t = 1)",
+      "plain_statement": {
+        "zh": "Scholze 2026 Gestalten 第 8–9 讲 Deninger 流机制：特征 p 的 Frobenius 精确生成周期 p（对数周期 log p）与特征 0 ℚ 的无周期刚性",
+        "en": "Scholze 2026 Gestalten Lectures 8–9 Deninger flow mechanism: Frobenius creates exact period p in char p vs rigidity t = 1 over ℚ"
+      },
+      "brief": {
+        "zh": "直接形式化 Scholze 2026 年冬季课程《Gestalten》（第 8–9 讲与 `MO#508426`）实现 Deninger 预言的几何机理：(1) 在特征 `p` 域 `K` 上，对任意乘性范数 `v`，Frobenius 环自同态 `F(x) = x^p` 拉回范数恰好等于把范数放缩为 `p` 次方 `v(F(x)) = v(x)^p`——因此 `ℝ_{≥1}` 放缩流在 `[ℳ(𝔽_p)]_Berk` 上沿 `t = p`（对数时间 `log p`）精确闭合为周期轨道；(2) 对比特征 `0` 有理数域 `ℚ`，由于 `ℚ` 只有恒等环自同态，不存在任何 `t ≠ 1` 使得 `|φ(x)| = |x|^t`。参考文献：P. Scholze, Geometry and Higher Category Theory / Gestalten (2026, Lectures 8–9, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf); P. Scholze, MathOverflow #508426 (Feb 2026)。",
+        "en": "Formalizes the exact norm-rescaling mechanism from Scholze's 2026 *Gestalten* (Lectures 8–9 & `MO#508426`): (1) over any char-`p` field `K` with multiplicative norm `v`, pulling back `v` along `frobenius K p` equals `v^p`, producing Deninger's exact period `p ∈ ℝ_{≥1}` (`log p`); (2) over `ℚ` in char `0`, ring-endomorphism rigidity forces `t = 1`. References: P. Scholze, Gestalten (2026, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf); P. Scholze, MO #508426 (Feb 2026)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-scholze-addition-monoid-moduli",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, MathOverflow #508426 (Feb 22, 2026) & Gestalten (Lecture 13: Moduli of compatible addition structures on a fixed normed multiplicative monoid, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+      "statement": "(∀ φ : ℤ ≃* ℤ, (∀ a b : ℤ, |φ.symm (φ a + φ b)| ≤ |a| + |b|) ↔ (∀ n : ℤ, |φ n| = |n|)) ∧ (∃ φ : ℤ ≃* ℤ, φ ≠ MulEquiv.refl ℤ ∧ ∀ a b : ℤ, |φ.symm (φ a + φ b)| ≤ |a| + |b|) ∧ (∀ φ : ℤ ≃* ℤ, (∀ a b : ℤ, |φ.symm (φ a + φ b)| ≤ |a| + |b|) → (∀ a b : ℤ, 0 < a → 0 < b → 0 < φ.symm (φ a + φ b)) → φ = MulEquiv.refl ℤ)",
+      "plain_statement": {
+        "zh": "Scholze 2026 MO#508426「固定赋范乘法幺半群、变形加法」精确基准定理：(ℤ, ·, |·|_∞) 上相容环加法的完全分类（禁绝素数置换、存在非标准素数翻号加法、正序唯一锁定）",
+        "en": "Scholze 2026 MO#508426 benchmark theorem: complete classification of norm-compatible additions on (ℤ, ·, |·|_∞) (forbids prime permutations, exhibits sign-flip additions, unique under positivity)"
+      },
+      "brief": {
+        "zh": "直击 Scholze 2026 年 2 月在 MathOverflow `#508426` 与《Gestalten》第 13 讲提出的开放前沿问题——「固定乘法与范数，到底有几种互不相容的合法环加法？」本定理在整数基准模型 `(ℤ, ·, |·|_∞)` 上给出完全精确的刻画：(1) 通过乘法自同构 `φ : ℤ ≃* ℤ` 迁移得到的环加法 `a ⊕ b := φ⁻¹(φ a + φ b)` 满足阿基米德三角不等式 `|a ⊕ b| ≤ |a| + |b|`，当且仅当 `∀ n, |φ n| = |n|`（由 Ostrowski 定理禁绝一切非平凡素数置换！）；(2) 依然存在非标准相容加法（显式构造素数 2 翻号自同构 `φ(n) = (-1)^{v_2(n)} n`，保乘法与绝对值并满足全部环公理与三角不等式，却有 `1 ⊕ 1 = -2`！）；(3) 只要额外加上一条正序相容公理（`a, b > 0 ⇒ a ⊕ b > 0`），就唯一锁死 `φ = id` 与标准加法 `+`。参考文献：P. Scholze, MO #508426 (Feb 22, 2026); P. Scholze, Gestalten (2026, Lecture 13, https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)。",
+        "en": "Concrete benchmark theorem directly at Scholze's Feb 2026 open frontier (`MO#508426` & *Gestalten* Lecture 13: compatible additions on a fixed normed multiplicative monoid). On `(ℤ, ·, |·|_∞)`, prove: (1) transported addition `a ⊕ b = φ⁻¹(φ a + φ b)` obeys the archimedean triangle inequality iff `∀ n, |φ n| = |n|` (ruling out all nontrivial prime permutations via Ostrowski!); (2) nontrivial norm-compatible additions DO exist via prime sign flips (e.g. `φ(n) = (-1)^{v_2(n)} n`, giving `1 ⊕ 1 = -2`!); (3) adding positivity (`a, b > 0 ⇒ a ⊕ b > 0`) uniquely locks `φ = id`. References: P. Scholze, MO #508426 (2026); P. Scholze, Gestalten (2026, Lecture 13)."
+      }
+    }
+  ]
+}

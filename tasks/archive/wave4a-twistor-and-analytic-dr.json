@@ -1,0 +1,173 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-gas-twistor-conic-brauer-split",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Real Local Langlands (2024–2025, Real twistor line P^1_tw = Proj R[X,Y,Z]/(X^2+Y^2+Z^2), https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf); C. Simpson (1997)",
+      "statement": "(∀ x y z : ℝ, x ^ 2 + y ^ 2 + z ^ 2 = 0 → x = 0 ∧ y = 0 ∧ z = 0) ∧ (∃ x y z : ℂ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) ∧ x ^ 2 + y ^ 2 + z ^ 2 = 0) ∧ (∀ u v : ℂ, (u ^ 2 - v ^ 2) ^ 2 + (2 * u * v) ^ 2 + (Complex.I * (u ^ 2 + v ^ 2)) ^ 2 = 0)",
+      "plain_statement": {
+        "zh": "子课题 4A-1（实无穷位 Twistor 曲线 1/4）：实 Twistor 二次曲线 X² + Y² + Z² = 0 无实点但在 ℂ 上分裂并被 ℙ¹_ℂ 参数化",
+        "en": "Sub-task 4A-1 (Real Twistor curve 1/4): conic X² + Y² + Z² = 0 has no real points yet splits over ℂ via ℙ¹_ℂ parametrization"
+      },
+      "brief": {
+        "zh": "Wave 4A 细粒度子课题（实数无穷位阿基米德 Fargues–Fontaine 曲线 / Twistor 直线 `ℙ¹_tw = Proj ℝ[X,Y,Z]/(X²+Y²+Z²)` 第 1 步）。证明：(1) 实数域 `ℝ` 上 `x² + y² + z² = 0` 仅有零解（体现布劳尔群 `Br(ℝ) ≅ ℤ/2ℤ` 的非平凡障碍，无实有理点）；(2) 在 `ℂ` 上存在非零解；(3) 有理参数化 `[u:v] ↦ [u²-v² : 2uv : i(u²+v²)]` 恒满足 `X² + Y² + Z² = 0`，实现基变换 `ℙ¹_tw ×_ℝ ℂ ≅ ℙ¹_ℂ`。参考文献：P. Scholze, Real Local Langlands (https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf); C. Simpson, The Hodge filtration on nonabelian cohomology (1997)。",
+        "en": "Wave 4A fine-grained sub-task (step 1 of the archimedean Fargues–Fontaine / Real Twistor line `ℙ¹_tw`). Prove: (1) `x²+y²+z²=0` has no nontrivial real points; (2) it splits over `ℂ`; (3) `[u:v] ↦ [u²-v² : 2uv : i(u²+v²)]` parametrizes the complexified conic. References: P. Scholze, Real Local Langlands; C. Simpson (1997)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-twistor-antipodal-no-fixed",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Real Local Langlands (2024–2025, Antipodal Galois descent on P^1_C, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf); L. Fargues & J.-M. Fontaine, Courbes et fibrés vectoriels en théorie de Hodge p-adique (Astérisque 406, 2018)",
+      "statement": "let σ : ℂ × ℂ → ℂ × ℂ := fun p => (-(starRingEnd ℂ p.2), starRingEnd ℂ p.1); (∀ p : ℂ × ℂ, σ (σ p) = (-p.1, -p.2)) ∧ (∀ (c : ℂ) (p : ℂ × ℂ), σ (c * p.1, c * p.2) = (starRingEnd ℂ c * (σ p).1, starRingEnd ℂ c * (σ p).2)) ∧ (∀ p : ℂ × ℂ, p ≠ (0, 0) → ¬ ∃ l : ℂ, σ p = (l * p.1, l * p.2))",
+      "plain_statement": {
+        "zh": "子课题 4A-2（实无穷位 Twistor 曲线 2/4）：ℙ¹_ℂ 上的对径下降对合 σ(z₀, z₁) = (-z̄₁, z̄₀) 满足 σ² = -1、ℂ-反线性且无任何射影不动点",
+        "en": "Sub-task 4A-2 (Real Twistor curve 2/4): antipodal descent σ(z₀, z₁) = (-z̄₁, z̄₀) on ℙ¹_ℂ has σ² = -1, antilinearity, and no fixed projective line"
+      },
+      "brief": {
+        "zh": "Wave 4A 细粒度子课题（实 Twistor 曲线下降数据第 2 步）。对齐次坐标上的四元数对径算子 `σ(z₀, z₁) = (-z̄₁, z̄₀)`，证明：(1) `σ(σ p) = -p`（对应四元数 `j² = -1`）；(2) `σ` 关于 `ℂ` 数乘反线性；(3) 对任何非零向量 `p ≠ (0, 0)` 不存在 `l ∈ ℂ` 使 `σ p = l • p`（否则 `σ(σ p) = |l|² p = -p` 导致 `|l|² = -1` 矛盾），直接证出对径作用在 `ℙ¹(ℂ)` 上严格无不动点。参考文献：P. Scholze, Real Local Langlands; Fargues–Fontaine (Astérisque 406, 2018)。",
+        "en": "Wave 4A fine-grained sub-task (step 2 of Real Twistor descent). For `σ(z₀, z₁) = (-z̄₁, z̄₀)` on `ℂ²`, prove `σ² = -id`, `ℂ`-antilinearity, and absence of complex eigenvectors (`|l|² = -1` impossible), showing the antipodal Galois descent on `ℙ¹(ℂ)` is fixed-point-free. References: P. Scholze, Real Local Langlands; Fargues–Fontaine (2018)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-twistor-endomorphism-quaternion",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Real Local Langlands (End(O(1/2)) ≅ ℍ on P^1_tw, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf); Fargues–Fontaine (Astérisque 406, 2018)",
+      "statement": "let J : Matrix (Fin 2) (Fin 2) ℂ := !![0, -1; 1, 0]; ∃ φ : Quaternion ℝ →+* Matrix (Fin 2) (Fin 2) ℂ, Function.Injective φ ∧ (∀ q : Quaternion ℝ, φ q * J = J * (φ q).map (starRingEnd ℂ)) ∧ (∀ M : Matrix (Fin 2) (Fin 2) ℂ, M * J = J * M.map (starRingEnd ℂ) → ∃ q : Quaternion ℝ, φ q = M)",
+      "plain_statement": {
+        "zh": "子课题 4A-3（实无穷位 Twistor 曲线 3/4）：半整数斜率丛 𝒪(1/2) 的 σ-不变自同态代数精确同构于哈密顿四元数体 ℍ",
+        "en": "Sub-task 4A-3 (Real Twistor curve 3/4): σ-invariant endomorphism algebra of the slope-1/2 twistor bundle is isomorphic to Hamilton's quaternions ℍ"
+      },
+      "brief": {
+        "zh": "Wave 4A 核心旗舰子课题（实 Fargues–Fontaine 曲线上 `End(𝒪(1/2)) ≅ ℍ` 的精确矩阵实现）。令 `J = !![0, -1; 1, 0]`，构造单射环同态 `φ : Quaternion ℝ →+* Matrix (Fin 2) (Fin 2) ℂ`（`x + yi + zj + wk ↦ !![x + yi, z + wi; -z + wi, x - yi]`），证明 `φ` 的像恰好等于所有与对径下降算子 `J ∘ conj` 交换的复 2×2 矩阵 `{M | M * J = J * M.map conj}`，从而严格确立 `End(𝒪_{ℙ¹_tw}(1/2)) ≅ ℍ`。参考文献：P. Scholze, Real Local Langlands; Fargues–Fontaine (2018)。",
+        "en": "Wave 4A centerpiece sub-task (`End(𝒪(1/2)) ≅ ℍ` on the archimedean Fargues–Fontaine / Twistor curve). Construct the injective ring homomorphism `φ : Quaternion ℝ →+* Matrix (Fin 2) (Fin 2) ℂ` whose image is precisely `{M | M * J = J * M.map conj}` (`J = !![0, -1; 1, 0]`). References: P. Scholze, Real Local Langlands; Fargues–Fontaine (2018)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-twistor-slope-even-rank",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Real Local Langlands (Classification of vector bundles on P^1_tw: integer slopes vs half-integer even-rank slopes, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)",
+      "statement": "(∀ (V : Type) [AddCommGroup V] [Module ℝ V] [Module ℂ V] [IsScalarTower ℝ ℂ V] [FiniteDimensional ℂ V] (σ : V →ₛₗ[starRingEnd ℂ] V), (∀ v : V, σ (σ v) = v) → ∃ W : Submodule ℝ V, (∀ v : V, v ∈ W ↔ σ v = v) ∧ Module.finrank ℝ W = Module.finrank ℂ V) ∧ (∀ (V : Type) [AddCommGroup V] [Module ℝ V] [Module ℂ V] [IsScalarTower ℝ ℂ V] [FiniteDimensional ℂ V] (σ : V →ₛₗ[starRingEnd ℂ] V), (∀ v : V, σ (σ v) = -v) → Even (Module.finrank ℂ V))",
+      "plain_statement": {
+        "zh": "子课题 4A-4（实无穷位 Twistor 曲线 4/4）：实结构 σ² = +1 给出等维实形式，四元数结构 σ² = -1 强制复维数必为偶数（半整数斜率秩量子化）",
+        "en": "Sub-task 4A-4 (Real Twistor curve 4/4): real structure σ² = +1 yields real form of equal rank; quaternionic structure σ² = -1 forces even complex rank"
+      },
+      "brief": {
+        "zh": "Wave 4A 旗舰子课题（实 Twistor 曲线上向量丛 Harder–Narasimhan 斜率分类的核心秩量子化定律）。对任意有限维复向量空间 `V` 上的 `ℂ`-反线性算子 `σ`：(1) 若 `σ² = +1`（整数斜率实下降结构），不动点实子空间 `W = {v | σ v = v}` 满足 `dim_ℝ W = dim_ℂ V`（由 `v = (v + σ v)/2 + i • (v - σ v)/(2i)` 拆解）；(2) 若 `σ² = -1`（半整数斜率四元数下降结构），`V` 成为四元数除环 `ℍ` 上的向量空间，强制 `dim_ℂ V` 必为偶数！参考文献：P. Scholze, Real Local Langlands。",
+        "en": "Wave 4A flagship sub-task (rank quantization of vector bundles on the Real Twistor curve `ℙ¹_tw`). For a `ℂ`-antilinear map `σ` on a finite-dimensional `ℂ`-vector space `V`: (1) `σ² = id` yields a real form `W = ker(σ - id)` with `finrank ℝ W = finrank ℂ V`; (2) `σ² = -id` induces a `Quaternion ℝ`-module structure and forces `Even (finrank ℂ V)`. References: P. Scholze, Real Local Langlands."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-formal-taylor-groupoid",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture XII: de Rham stacks); J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025)",
+      "statement": "∀ (K : Type) [Field K] [CharZero K], let T (a : K) (P : Polynomial K) : Polynomial K := ∑ n ∈ Finset.range (P.natDegree + 1), Polynomial.C (a ^ n / (Nat.factorial n : K)) * (Polynomial.derivative^[n] P); (∀ a : K, ∀ P Q : Polynomial K, T a (P * Q) = T a P * T a Q) ∧ (∀ a b : K, ∀ P : Polynomial K, T a (T b P) = T (a + b) P) ∧ (∀ a : K, ∀ P : Polynomial K, T a P = P.comp (Polynomial.X + Polynomial.C a))",
+      "plain_statement": {
+        "zh": "子课题 4B-1（解析 de Rham 叠 1/4）：特征 0 多项式环上的泰勒平移算子 exp(a∂) 满足环同态、群胚上循环律 T_a ∘ T_b = T_{a+b} 与平移等式",
+        "en": "Sub-task 4B-1 (Analytic de Rham stack 1/4): Taylor shift exp(a∂) on K[X] (char 0) is a ring hom obeying the groupoid law T_a ∘ T_b = T_{a+b}"
+      },
+      "brief": {
+        "zh": "Wave 4A 细粒度子课题（解析 de Rham 叠 `𝔸^{1,dR} = [𝔸¹ / 𝔾_a^†]` 群胚作用代数核心）。在任意特征 `0` 域 `K` 上，证明泰勒指数算子 `T_a(P) = ∑_{n ≤ deg P} (a^n / n!) ∂^n P` 严格等于代数平移 `P(X + a)`，进而自然成为环自同态且满足群胚合成律 `T_a(T_b P) = T_{a+b} P`。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Lecture XII); J. E. Rodríguez Camargo (arXiv:2510.15196, 2025)。",
+        "en": "Wave 4A fine-grained sub-task (algebraic groupoid action behind `𝔸^{1,dR}`). Over any char-`0` field `K`, prove the Taylor operator `T_a(P) = ∑_{n ≤ deg P} (a^n / n!) ∂^n P` equals `P.comp (X + C a)`, hence is a ring homomorphism obeying `T_a ∘ T_b = T_{a+b}`. References: D. Clausen & P. Scholze (arXiv:2605.11731, Lec. XII); J. E. Rodríguez Camargo (arXiv:2510.15196)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-banach-dr-exp-ode",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture XII); J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025)",
+      "statement": "∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] (D : E →L[ℂ] E), (∀ z w : ℂ, NormedSpace.exp ((z + w) • D) = NormedSpace.exp (z • D) * NormedSpace.exp (w • D)) ∧ (∀ z : ℂ, HasDerivAt (fun t : ℂ => NormedSpace.exp (t • D)) (D * NormedSpace.exp (z • D)) z)",
+      "plain_statement": {
+        "zh": "子课题 4B-2（解析 de Rham 叠 2/4）：复 Banach 空间上有界联络 D 的整函数指数传播子 exp(zD) 满足单参数群律与联络微分方程",
+        "en": "Sub-task 4B-2 (Analytic de Rham stack 2/4): entire exponential propagator exp(zD) of a bounded connection on a complex Banach space solves the group law and ODE"
+      },
+      "brief": {
+        "zh": "Wave 4A 细粒度子课题（复解析 de Rham 叠上有界联络平行移动）。对任意复 Banach 空间 `E` 上的有界线性算子 `D : E →L[ℂ] E`，证明 `NormedSpace.exp (z • D)` 在全复平面 `ℂ` 上满足单参数群律 `exp((z+w)D) = exp(zD) * exp(wD)` 与精确复导数微分方程 `d/dz exp(zD) = D * exp(zD)`（与下面 `p`-进 de Rham 收敛壁垒形成鲜明对照）。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Lecture XII); J. E. Rodríguez Camargo (arXiv:2510.15196)。",
+        "en": "Wave 4A fine-grained sub-task (parallel transport on complex analytic de Rham stacks). For any bounded operator `D : E →L[ℂ] E` on a complex Banach space, prove `NormedSpace.exp (z • D)` obeys the one-parameter group law and `HasDerivAt (t ↦ exp(t • D)) (D * exp(z • D)) z` globally on `ℂ`. References: D. Clausen & P. Scholze (arXiv:2605.11731, Lec. XII); J. E. Rodríguez Camargo (arXiv:2510.15196)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-padic-exp-radius-wall",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025, p-adic convergence radius of G_a^†); A. M. Robert, A Course in p-adic Analysis (Ch. 5, §4.1)",
+      "statement": "∀ (p : ℕ) [Fact p.Prime] (x : ℚ_[p]), Summable (fun n : ℕ => x ^ n / (Nat.factorial n : ℚ_[p])) ↔ ‖x‖ < (p : ℝ) ^ (-((1 : ℝ) / ((p : ℝ) - 1)))",
+      "plain_statement": {
+        "zh": "子课题 4B-3（解析 de Rham 叠 3/4）：p-进指数级数 exp_p(x) = ∑ x^n/n! 在 ℚ_p 中收敛当且仅当 |x|_p < p^{-1/(p-1)}（精确 Dwork / p-进 de Rham 收敛半径壁垒）",
+        "en": "Sub-task 4B-3 (Analytic de Rham stack 3/4): exact p-adic exponential convergence wall ∑ x^n/n! summable in ℚ_p ↔ ‖x‖ < p^{-1/(p-1)}"
+      },
+      "brief": {
+        "zh": "Wave 4A 旗舰子课题（`p`-进解析 de Rham 叠与复解析 de Rham 叠的本质分界：复数上 `exp` 整函数全局收敛，而 `p`-进上严格截断在半径 `p^{-1/(p-1)}`！）。利用超度量完备域中级数可和当且仅当通项趋零，结合 Mathlib 已内置的 Legendre 阶乘赋值公式 `v_p(n!) = (n - s_p(n))/(p - 1)`（以及发散侧沿 `n = p^k` 时 `s_p(p^k) = 1`），证明对所有素数 `p`（含 `p = 2`！）与一切 `x ∈ ℚ_[p]`，`∑ x^n / n!` 可和当且仅当 `‖x‖ < p^{-1/(p-1)}`。参考文献：J. E. Rodríguez Camargo (arXiv:2510.15196, 2025); A. M. Robert, Ch. 5。",
+        "en": "Wave 4A flagship sub-task (the exact `p`-adic vs complex de Rham boundary). Using non-archimedean term-to-zero summability and Legendre's valuation of `n!` (with `n = p^k` witnessing divergence on the boundary, including `p = 2`), prove `Summable (fun n => x^n / n!) ↔ ‖x‖ < p^{-1/(p-1)}` in `ℚ_[p]`. References: J. E. Rodríguez Camargo (arXiv:2510.15196); A. M. Robert, Ch. 5."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-weyl-algebra-char0-vs-charp",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze (arXiv:2605.11731, Lecture XII: D-modules); N. M. Katz, Nilpotent connections and the monodromy theorem (Publ. Math. IHES 39, 1970: p-curvature)",
+      "statement": "(∀ (K : Type) [Field K] [CharZero K] (V : Type) [AddCommGroup V] [Module K V] [FiniteDimensional K V] (A B : Module.End K V), A * B - B * A = 1 → Subsingleton V) ∧ (∀ (p : ℕ) [Fact p.Prime], ∃ A B : Matrix (Fin p) (Fin p) (ZMod p), A * B - B * A = 1)",
+      "plain_statement": {
+        "zh": "子课题 4B-4（解析 de Rham 叠 4/4）：Weyl 代数 [A, B] = 1 在特征 0 下无非零有限维表示，而在特征 p 下存在显式 p×p 矩阵实现（p-曲率源头）",
+        "en": "Sub-task 4B-4 (Analytic de Rham stack 4/4): Weyl relation [A, B] = 1 has no nonzero finite-dim rep in char 0, yet admits p×p matrix realization over 𝔽_p"
+      },
+      "brief": {
+        "zh": "Wave 4A 细粒度子课题（`D`-模与特征 `p` Cartier 下降的经典分界）。证明：(1) 特征 `0` 域 `K` 上任意有限维向量空间 `V` 若有 `AB - BA = 1`，取迹得 `0 = trace(AB - BA) = trace(1) = dim_K V`，故 `V = 0`（`Subsingleton V`）；(2) 对任意素数 `p`（含 `p = 2`），在 `𝔽_p[X]/(X^p)` 上取微分矩阵 `A` 与乘 `X` 矩阵 `B`，精确满足 `AB - BA = 1`（这正是 `𝔸^{1,dR}_{𝔽_p}` 上出现非平凡 `p`-曲率的根源）。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Lec. XII); N. M. Katz (IHES 39, 1970)。",
+        "en": "Wave 4A fine-grained sub-task (the char-`0` vs char-`p` `D`-module dichotomy). Prove: (1) in char `0`, `AB - BA = 1` on finite-dim `V` forces `Subsingleton V` via trace; (2) for every prime `p`, differentiation and multiplication by `X` on `𝔽_p[X]/(X^p)` yield `p × p` matrices over `ZMod p` with `AB - BA = 1`. References: D. Clausen & P. Scholze (arXiv:2605.11731); N. M. Katz (1970)."
+      }
+    }
+  ]
+}

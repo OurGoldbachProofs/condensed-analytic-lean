@@ -1,0 +1,215 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-gas-nuclear-is-compact",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture IX Prop. 9.4 & 9.11); P. Scholze, Real Local Langlands (Ch. VI Prop. VI.1.5, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)",
+      "statement": "∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (f : E →L[ℝ] E) (φ : ℕ → (E →L[ℝ] ℝ)) (y : ℕ → E), Summable (fun n : ℕ => ‖φ n‖ * ‖y n‖) → (∀ x : E, f x = ∑' n : ℕ, φ n x • y n) → IsCompactOperator f",
+      "plain_statement": {
+        "zh": "子课题 4a（第 4 层 Fredholm 拆分）：Banach 空间上任意绝对核/迹类算子 f(x) = ∑ φ_n(x)•y_n 都是紧算子（有限秩范数极限）",
+        "en": "Sub-task 4a (Layer-4 Fredholm): every nuclear operator f x = ∑' n, φ n x • y n on a real Banach space is compact"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度子课题（Fredholm 核算子定理第 1 步）。设实 Banach 空间 `E` 上的连续线性算子 `f` 可展为核级数 `f x = ∑' n, φ n x • y n` 且 `∑ ‖φ n‖ ‖y n‖ < ∞`。对部分和有限秩算子 `f_N x = ∑_{n<N} φ n x • y n`，每项值域 1 维故为紧算子，且 `‖f - f_N‖ ≤ ∑_{n≥N} ‖φ n‖ ‖y n‖ → 0`，直接套用 Mathlib `isCompactOperator_of_tendsto` 证得 `IsCompactOperator f`。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX); P. Scholze (https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf, Prop. VI.1.5)。",
+        "en": "Wave 3B fine-grained sub-task (step 1 of Fredholm nuclear operator theory). Show every nuclear operator `f x = ∑' n, φ n x • y n` (`∑ ‖φ n‖ * ‖y n‖ < ∞`) on a real Banach space is the operator-norm limit of finite-rank compact operators `f_N`, hence `IsCompactOperator f` via Mathlib's `isCompactOperator_of_tendsto`. References: D. Clausen & P. Scholze (arXiv:2605.11731, Lecture IX); P. Scholze (RealLocalLanglands.pdf, Prop. VI.1.5)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-compact-fredholm-ker-range",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze (arXiv:2605.11731, Prop. 9.11); Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative (B. Mehta, 2026)",
+      "statement": "∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (T : E →L[ℝ] E), IsCompactOperator T → FiniteDimensional ℝ (LinearMap.ker (ContinuousLinearMap.id ℝ E - T).toLinearMap) ∧ IsClosed (Set.range (ContinuousLinearMap.id ℝ E - T))",
+      "plain_statement": {
+        "zh": "子课题 4b（第 4 层 Fredholm 拆分）：Banach 空间上任意紧算子 T 满足 ker(1 - T) 有限维且 range(1 - T) 闭",
+        "en": "Sub-task 4b (Layer-4 Fredholm): for any compact operator T on a real Banach space, ker(1 - T) is finite-dim and range(1 - T) is closed"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度子课题（Fredholm 核算子定理第 2 步，衔接 Mathlib 2026 新增的 `Compact/FredholmAlternative.lean`）。对实 Banach 空间 `E` 上任意紧算子 `T`：(1) 在 `K = ker(1 - T)` 上 `T = id`，由 Mathlib `FiniteDimensional.of_isCompactOperator_id` 得 `K` 有限维；(2) 用 Hahn–Banach 取 `K` 的闭补空间 `W`（`E = K ⊕ W`），证 `(1 - T)|_W` 下界有界（反证抽紧子列），因 `W` 完备立得 `range(1 - T)` 闭。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Prop. 9.11); Mathlib4 `Compact/FredholmAlternative.lean`。",
+        "en": "Wave 3B fine-grained sub-task (step 2 of Fredholm nuclear operator theory, extending Mathlib's 2026 `FredholmAlternative.lean`). Prove that for any compact `T : E →L[ℝ] E` on a real Banach space, `ker(1 - T)` is finite-dimensional (via `FiniteDimensional.of_isCompactOperator_id`) and `range(1 - T)` is closed (via a closed complement of `ker(1 - T)`). References: D. Clausen & P. Scholze (arXiv:2605.11731, Prop. 9.11); Mathlib4 `Compact/FredholmAlternative.lean`."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-compact-fredholm-coker",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "D. Clausen & P. Scholze (arXiv:2605.11731, Prop. 9.11); P. Scholze, Real Local Langlands (Prop. VI.1.5, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)",
+      "statement": "∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (T : E →L[ℝ] E), IsCompactOperator T → FiniteDimensional ℝ (E ⧸ LinearMap.range (ContinuousLinearMap.id ℝ E - T).toLinearMap)",
+      "plain_statement": {
+        "zh": "子课题 4c（第 4 层 Fredholm 拆分）：Banach 空间上任意紧算子 T 满足余核 E / range(1 - T) 有限维",
+        "en": "Sub-task 4c (Layer-4 Fredholm): for any compact operator T on a real Banach space, cokernel E ⧸ range(1 - T) is finite-dimensional"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度子课题（Fredholm 核算子定理第 3 步；与 4a、4b 在本地主干拼合即得完整核算子 Fredholm 定理）。证明对实 Banach 空间 `E` 上任意紧算子 `T`，商空间 `E ⧸ range(1 - T)` 有限维（可经 Schauder 对偶紧算子 `T*` 与 `(range(1 - T))⊥ = ker(1 - T*)` 有限维证出，或直接用 Riesz 引理对严格递增闭子空间链构造矛盾）。参考文献：D. Clausen & P. Scholze (arXiv:2605.11731, Prop. 9.11); P. Scholze (RealLocalLanglands.pdf, Prop. VI.1.5)。",
+        "en": "Wave 3B fine-grained sub-task (step 3 of Fredholm nuclear operator theory; combines with 4a and 4b in our Core Spine). Prove that for any compact `T : E →L[ℝ] E` on a real Banach space, `E ⧸ range(1 - T)` is finite-dimensional (via Schauder's theorem for `T*` or direct Riesz-lemma construction). References: D. Clausen & P. Scholze (arXiv:2605.11731, Prop. 9.11); P. Scholze (RealLocalLanglands.pdf, Prop. VI.1.5)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-nakayama-surj-lift",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Real Local Langlands (Ch. VI Proposition VI.1.7, p. 52, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)",
+      "statement": "∀ (A B : Type) [CommRing A] [CommRing B] [Algebra A B], Function.Surjective (algebraMap A B) → RingHom.ker (algebraMap A B) ≤ Ideal.jacobson (⊥ : Ideal A) → ∀ (M : Type) [AddCommGroup M] [Module A M] [Module.Finite A M] (r : ℕ) (uB : (Fin r → B) →ₗ[B] TensorProduct A B M), Function.Surjective uB → ∃ u : (Fin r → A) →ₗ[A] M, Function.Surjective u ∧ ∀ i : Fin r, TensorProduct.tmul A (1 : B) (u (Pi.single i 1)) = uB (Pi.single i 1)",
+      "plain_statement": {
+        "zh": "子课题 5a（Scholze Prop VI.1.7 拆分）：沿 Jacobson 根满环同态 A → B，有限生成模的基变换满射可提升为 A-模满射",
+        "en": "Sub-task 5a (Scholze Prop VI.1.7 part 1): Nakayama lifting of a B-surjection B^r ↠ B ⊗_A M to an A-surjection A^r ↠ M"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度子课题（Scholze《Real Local Langlands》命题 VI.1.7 前半步）。设 `A → B` 满射且核含于 `Jacobson(A)`，`M` 有限生成。由于 `A → B` 满射，`B ⊗_A M` 中每个元素都能写成 `1 ⊗ₜ m`，据此把 `uB(e_i)` 提升为 `m_i ∈ M` 定义 `u : A^r →ₗ[A] M`，再由 `uB` 满射推出 `ker(A → B) • coker(u) = coker(u)`，套 Nakayama 引理即得 `u` 满射。参考文献：P. Scholze, Real Local Langlands (Prop. VI.1.7, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)。",
+        "en": "Wave 3B fine-grained sub-task (first half of Scholze *Real Local Langlands* Prop. VI.1.7). Lift each `uB (Pi.single i 1)` along the surjection `M ↠ B ⊗_A M` to define `u : A^r →ₗ[A] M`, then deduce `Function.Surjective u` by Nakayama's lemma since `ker(A → B) ≤ Jacobson(A)`. References: P. Scholze (RealLocalLanglands.pdf, Prop. VI.1.7)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-schanuel-flat-ker-zero",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, Real Local Langlands (Ch. VI Proposition VI.1.7, p. 52, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)",
+      "statement": "∀ (A B : Type) [CommRing A] [CommRing B] [Algebra A B], Function.Surjective (algebraMap A B) → RingHom.ker (algebraMap A B) ≤ Ideal.jacobson (⊥ : Ideal A) → ∀ (M : Type) [AddCommGroup M] [Module A M] [Module.FinitePresentation A M] [Module.Flat A M] (r : ℕ) (u : (Fin r → A) →ₗ[A] M), Function.Surjective u → Function.Injective (LinearMap.lTensor B u) → Function.Bijective u",
+      "plain_statement": {
+        "zh": "子课题 5b（Scholze Prop VI.1.7 拆分）：有限展示平坦模满射 u : A^r ↠ M 若在 B ⊗_A - 下单射，则 u 必双射",
+        "en": "Sub-task 5b (Scholze Prop VI.1.7 part 2): surjection A^r ↠ M onto finitely presented flat M is bijective if B ⊗_A u is injective"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度子课题（Scholze《Real Local Langlands》命题 VI.1.7 后半步；与 5a 拼合即得完整命题 VI.1.7）。对满射 `u : A^r ↠ M`，由 `M` 有限展示（Schanuel 引理）知 `K = ker u` 有限生成；由 `M` 平坦知 `0 → B ⊗_A K → B ⊗_A A^r → B ⊗_A M → 0` 仍正合；因 `lTensor B u` 单射故 `B ⊗_A K = 0` 即 `ker(A → B) • K = K`，二次套 Nakayama 引理得 `K = 0`，故 `u` 双射。参考文献：P. Scholze (https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf, Prop. VI.1.7)。",
+        "en": "Wave 3B fine-grained sub-task (second half of Scholze *Real Local Langlands* Prop. VI.1.7; combines with 5a to prove Prop. VI.1.7). By finite presentation `ker u` is finitely generated; by flatness of `M` and injectivity of `lTensor B u`, `B ⊗_A ker u = 0`, so Nakayama gives `ker u = 0`. References: P. Scholze (RealLocalLanglands.pdf, Prop. VI.1.7)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-pbanach-subadd-gaseous-in-lp",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, MathOverflow #467433 (March 2024); P. Scholze, Lectures on Analytic Geometry (2020, Lectures III–VI, https://www.math.uni-bonn.de/people/scholze/Analytic.pdf)",
+      "statement": "∀ p : ℝ, 0 < p → p < 1 → (∀ x y : ℝ, 0 ≤ x → 0 ≤ y → (x + y) ^ p ≤ x ^ p + y ^ p) ∧ (∀ (l C : ℝ) (a : ℕ → ℝ), 0 < l → l < 1 → 0 ≤ C → (∀ n : ℕ, |a n| ≤ C * l ^ n) → Summable (fun n : ℕ => |a n| ^ p))",
+      "plain_statement": {
+        "zh": "子课题 6a（液态 vs 气态分界前半）：0 < p < 1 的 p-拟范数次可加性，及一切气态指数衰减序列均落入 ℓ^p",
+        "en": "Sub-task 6a (Liquid vs Gaseous part 1): p-Banach subadditivity (x+y)^p ≤ x^p + y^p and inclusion of gaseous exponential decay in ℓ^p"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度子课题（Scholze 2024 `MO#467433` 液态/气态关系第 1 步）。对任意 `0 < p < 1`，证明 `p`-拟范数次可加性 `(x + y)^p ≤ x^p + y^p`（`x, y ≥ 0`），并证明一切气态指数衰减序列 `|a_n| ≤ C l^n`（`0 < l < 1`）都满足 `∑ |a_n|^p < ∞`（被几何级数 `C^p (l^p)^n` 控制）。参考文献：P. Scholze, MO #467433 (2024); P. Scholze, Lectures on Analytic Geometry (2020, Lectures III–VI)。",
+        "en": "Wave 3B fine-grained sub-task (Liquid vs Gaseous part 1). For `0 < p < 1`, prove `(x + y)^p ≤ x^p + y^p` for `0 ≤ x, y` and show every gaseous exponential-decay sequence `|a n| ≤ C * l ^ n` (`0 < l < 1`) is in `ℓ^p` via comparison with `C^p * (l^p)^n`. References: P. Scholze, MO #467433 (2024); P. Scholze (Analytic.pdf, Lectures III–VI)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-lp-escapes-gaseous",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "P. Scholze, MathOverflow #467433 (March 2024: Light liquid vs gaseous open frontier); P. Scholze, Lectures on Analytic Geometry (2020, Lectures III–VI)",
+      "statement": "∀ p : ℝ, 0 < p → p < 1 → Summable (fun n : ℕ => |((n : ℝ) + 1) ^ (-(2 / p))| ^ p) ∧ ∀ l : ℝ, 0 < l → l < 1 → ¬ ∃ C : ℝ, ∀ n : ℕ, |((n : ℝ) + 1) ^ (-(2 / p))| ≤ C * l ^ n",
+      "plain_statement": {
+        "zh": "子课题 6b（液态 vs 气态严格分离）：显式多项式衰减序列 (n+1)^{-2/p} 属于 ℓ^p 却逃逸一切气态指数衰减界",
+        "en": "Sub-task 6b (Liquid vs Gaseous strict separation): (n+1)^{-2/p} lies in ℓ^p yet violates every gaseous bound C l^n (0 < l < 1)"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度子课题（Scholze 2024 `MO#467433` 液态/气态严格分离第 2 步）。证明对任意 `0 < p < 1`，序列 `a_n = (n + 1)^{-2/p}` 满足 `|a_n|^p = (n + 1)^{-2}` 可和（属 `ℓ^p`），却对任何 `0 < l < 1` 都不存在常数 `C` 使 `|a_n| ≤ C l^n`（指数衰减严格快于任何负幂多项式）。参考文献：P. Scholze, MO #467433 (2024); P. Scholze (Analytic.pdf, Lectures III–VI)。",
+        "en": "Wave 3B fine-grained sub-task (Liquid vs Gaseous strict separation). For every `0 < p < 1`, prove `a_n = (n+1)^{-2/p}` satisfies `Summable (|a_n|^p)` (since `|a_n|^p = (n+1)^{-2}`) yet cannot be bounded by `C l^n` for any `0 < l < 1`. References: P. Scholze, MO #467433 (2024); P. Scholze (Analytic.pdf)."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-blaschke-bounded-holomorphic",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "L. M. Valle Thiele, Tempered holomorphic functions in analytic geometry (Bonn MSc Thesis, 2025, Theorem A, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf); W. Rudin, Real and Complex Analysis (Ch. 15 Blaschke products)",
+      "statement": "∀ N : ℕ, ∃ f : ℂ → ℂ, DifferentiableOn ℂ f (Metric.ball (0 : ℂ) 1) ∧ (∀ z ∈ Metric.ball (0 : ℂ) 1, ‖f z‖ ≤ 1) ∧ (∀ k : ℕ, N ≤ k → f ((1 - ((2 : ℝ)⁻¹) ^ (k + 1) : ℝ) : ℂ) = 0) ∧ (∀ k : ℕ, k < N → f ((1 - ((2 : ℝ)⁻¹) ^ (k + 1) : ℝ) : ℂ) ≠ 0)",
+      "plain_statement": {
+        "zh": "子课题 7a（Valle Thiele 非 Noether 拆解 1/3）：单位圆盘上有界全纯 Blaschke 乘积（在 z_k = 1 - 2^{-(k+1)} (k ≥ N) 归零且前 N 项非零）",
+        "en": "Sub-task 7a (Valle Thiele non-Noetherian 1/3): bounded holomorphic Blaschke product on 𝔻 vanishing on z_k = 1 - 2^{-(k+1)} for k ≥ N and nonzero for k < N"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度复分析子课题（Valle Thiele 2025 定理 A 的 `ℂ[[q]]_temp` 非 Noether 拆解第 1 步）。对 `z_k = 1 - 2^{-(k+1)} ∈ (0, 1)`，因 `∑ (1 - z_k) = 1 < ∞`，无穷 Blaschke 乘积 `B_N(z) = ∏_{k≥N} (z_k - z)/(1 - z_k z)` 在单位圆盘内紧致一致收敛为全纯函数，满足 `‖B_N(z)‖ ≤ 1`、对所有 `k ≥ N` 有 `B_N(z_k) = 0` 且对所有 `k < N` 有 `B_N(z_k) ≠ 0`。参考文献：L. M. Valle Thiele (2025, Theorem A, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf); W. Rudin, Ch. 15。",
+        "en": "Wave 3B fine-grained complex-analysis sub-task (step 1 of non-Noetherianity of `ℂ[[q]]_temp`). Construct the convergent Blaschke product `B_N(z) = ∏_{k≥N} (z_k - z)/(1 - z_k z)` for `z_k = 1 - 2^{-(k+1)}` on the open unit disk `𝔻`: holomorphic, bounded by `1`, vanishing for `k ≥ N`, and nonzero for `k < N`. References: L. M. Valle Thiele (2025, Theorem A); W. Rudin, Ch. 15."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-bounded-disk-cauchy-tempered",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "L. M. Valle Thiele, Tempered holomorphic functions in analytic geometry (2025, §4, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf); Mathlib.Analysis.Complex.CauchyIntegral",
+      "statement": "∀ (f : ℂ → ℂ) (M : ℝ), 0 ≤ M → DifferentiableOn ℂ f (Metric.ball (0 : ℂ) 1) → (∀ z ∈ Metric.ball (0 : ℂ) 1, ‖f z‖ ≤ M) → ∃ P : PowerSeries ℂ, (∀ m : ℕ, ‖PowerSeries.coeff m P‖ ≤ M) ∧ ∀ z ∈ Metric.ball (0 : ℂ) 1, HasSum (fun m : ℕ => PowerSeries.coeff m P * z ^ m) (f z)",
+      "plain_statement": {
+        "zh": "子课题 7b（Valle Thiele 非 Noether 拆解 2/3）：单位圆盘有界全纯函数的柯西泰勒系数一致界 ‖a_m‖ ≤ M（入驻 ℂ[[q]]_temp）",
+        "en": "Sub-task 7b (Valle Thiele non-Noetherian 2/3): Cauchy coefficient bound ‖a_m‖ ≤ M for bounded holomorphic functions on 𝔻"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度通用复分析引理（Valle Thiele 2025 拆解第 2 步，同时服务于全纯函数嵌入缓增环 `H^∞(𝔻) ↪ ℂ[[q]]_temp`）。设 `f` 在单位开圆盘 `Metric.ball 0 1` 上全纯且一致有界 `‖f z‖ ≤ M`，利用 Mathlib 的柯西积分展开定理在半径 `0 < r < 1` 圆周上得 `‖a_m‖ ≤ M / r^m`，令 `r → 1⁻` 证得 `‖a_m‖ ≤ M` 且幂级数在圆盘内逐点收敛于 `f(z)`。参考文献：L. M. Valle Thiele (2025, §4); Mathlib4 `Analysis.Complex.CauchyIntegral`。",
+        "en": "Wave 3B fine-grained Cauchy-estimate sub-task (step 2 of non-Noetherianity of `ℂ[[q]]_temp`, embedding `H^∞(𝔻) ↪ ℂ[[q]]_temp`). For any holomorphic `f` on `Metric.ball 0 1` with `‖f z‖ ≤ M`, prove its Taylor series `P : PowerSeries ℂ` converges to `f` on `Metric.ball 0 1` and satisfies `‖coeff m P‖ ≤ M` for all `m` (letting `r → 1⁻` in Cauchy's bound `M / r^m`). References: L. M. Valle Thiele (2025, §4); Mathlib4 `CauchyIntegral`."
+      }
+    },
+    {
+      "id": "L-goldbach-gas-vanishing-chain-nonnoetherian",
+      "desk": "goldbach",
+      "route_id": "condensed-gaseous-specz",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "L. M. Valle Thiele, Tempered holomorphic functions in analytic geometry (2025, Theorem A, https://vallethiele.github.io/assets/pdf/msc_thesis.pdf); D. Clausen & P. Scholze, Analytic Stacks (Lecture 14)",
+      "statement": "∀ (S : Subring (PowerSeries ℂ)), (∀ f : PowerSeries ℂ, f ∈ S ↔ ∃ (C : ℝ) (k : ℕ), ∀ m : ℕ, ‖PowerSeries.coeff m f‖ ≤ C * ((m : ℝ) + 1) ^ k) → ∀ (z : ℕ → ℂ), (∀ k : ℕ, ‖z k‖ < 1) → ∀ (b : ℕ → S), (∀ N k : ℕ, (N ≤ k → (∑' m : ℕ, PowerSeries.coeff m (b N : PowerSeries ℂ) * (z k) ^ m) = 0) ∧ (k < N → (∑' m : ℕ, PowerSeries.coeff m (b N : PowerSeries ℂ) * (z k) ^ m) ≠ 0)) → ¬ IsNoetherianRing S",
+      "plain_statement": {
+        "zh": "子课题 7c（Valle Thiele 非 Noether 拆解 3/3）：给定缓增环上的截尾归零函数族 b_N，严格递增零点理想链证出 ¬ IsNoetherianRing S",
+        "en": "Sub-task 7c (Valle Thiele non-Noetherian 3/3): tail-vanishing sequence b_N in ℂ[[q]]_temp yields strictly ascending ideal chain and ¬ IsNoetherianRing S"
+      },
+      "brief": {
+        "zh": "Wave 3B 细粒度交换代数子课题（Valle Thiele 2025 拆解第 3 步；与 7a、7b 拼合即 10 行证明 `¬ IsNoetherianRing ℂ[[q]]_temp`！）。对每个 `w ∈ 𝔻`，绝对收敛柯西乘积给出求值环同态 `ev_w : S →+* ℂ`；令 `I_N = ⨅_{k ≥ N} ker(ev_{z_k})` 为 `S` 的理想，由 `b_{N+1} ∈ I_{N+1} \\ I_N` 造出严格递增理想链 `I_0 < I_1 < I_2 < ...`，直接否定 `IsNoetherianRing S`。参考文献：L. M. Valle Thiele (2025, Theorem A); D. Clausen & P. Scholze, Analytic Stacks (Lecture 14)。",
+        "en": "Wave 3B fine-grained commutative-algebra sub-task (step 3 of non-Noetherianity of `ℂ[[q]]_temp`; combines with 7a and 7b in our Core Spine). Show each `ev_{z_k} : S →+* ℂ` is a ring homomorphism via absolute Cauchy products, then `I_N = {g ∈ S | ∀ k ≥ N, ev_{z_k} g = 0}` forms a strictly ascending chain of ideals witnessed by `b (N + 1)`, proving `¬ IsNoetherianRing S`. References: L. M. Valle Thiele (2025, Theorem A); D. Clausen & P. Scholze, Analytic Stacks (Lecture 14)."
+      }
+    }
+  ]
+}

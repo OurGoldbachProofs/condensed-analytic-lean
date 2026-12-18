@@ -1,0 +1,492 @@
+{
+  "pulled": [
+    {
+      "module": "Conjectures.Goldbach.GasArchimedeanKernel",
+      "file": "Conjectures/Goldbach/GasArchimedeanKernel.lean",
+      "git_sha": "7dd872ed3674da456d1e9a9347d222c0d02076cb"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasBanachGaseousSum",
+      "file": "Conjectures/Goldbach/GasBanachGaseousSum.lean",
+      "git_sha": "6721ea8d6dd7234d3a7498915d1f0715db288f0d"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasBerkovichNorms",
+      "file": "Conjectures/Goldbach/GasBerkovichNorms.lean",
+      "git_sha": "1f0566c3e046fc4a1d5fc72dcf4d141ff11690f8"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasBerkovichPowerFlowAction",
+      "file": "Conjectures/Goldbach/GasBerkovichPowerFlowAction.lean",
+      "git_sha": "f7a948f5b96a4d7093be00c029908333dc5969b3"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasBoundedDiskCauchyTempered",
+      "file": "Conjectures/Goldbach/GasBoundedDiskCauchyTempered.lean",
+      "git_sha": "a9551bf9ec8359ebf82a55d70da44f99671d56db"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasCrossPlaceComaximal",
+      "file": "Conjectures/Goldbach/GasCrossPlaceComaximal.lean",
+      "git_sha": "eca85030fbe3795c547ca3b40890ce15f86a9035"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasCyclotomicUnits",
+      "file": "Conjectures/Goldbach/GasCyclotomicUnits.lean",
+      "git_sha": "d1184256b6239a54d64e98d431774100923c7cf2"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasDeningerFrobeniusRescaling",
+      "file": "Conjectures/Goldbach/GasDeningerFrobeniusRescaling.lean",
+      "git_sha": "5c3fc0270c89f155a0ef24fb5bbec63f5ecd847e"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasDeningerRatRigidity",
+      "file": "Conjectures/Goldbach/GasDeningerRatRigidity.lean",
+      "git_sha": "356d8ceb75e8668374d80fe31424194cf519c84e"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasEndoLocalLimitsExt",
+      "file": "Conjectures/Goldbach/GasEndoLocalLimitsExt.lean",
+      "git_sha": "20dd86282d9ba6dc4cfae4026ea2a6bc8a94d609"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasFixedRadiusRing",
+      "file": "Conjectures/Goldbach/GasFixedRadiusRing.lean",
+      "git_sha": "bd89df3036dcec878b6030f6609fb05114561d79"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasFpProductLinearDual",
+      "file": "Conjectures/Goldbach/GasFpProductLinearDual.lean",
+      "git_sha": "2e38fc47b46434b4029a04316ee149c83053be1c"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasHabiroCyclotomicDiv",
+      "file": "Conjectures/Goldbach/GasHabiroCyclotomicDiv.lean",
+      "git_sha": "cba1bf1410a67db5f5176af44026e137e727d7ff"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasHomRealIntZero",
+      "file": "Conjectures/Goldbach/GasHomRealIntZero.lean",
+      "git_sha": "3bd022e4784aa5f4101617daa8720d988524fc74"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasLightGaseousAbelian",
+      "file": "Conjectures/Goldbach/GasLightGaseousAbelian.lean",
+      "git_sha": "bd73514157a0aa42db9f947fe211942f2ef3c8b5"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasLpEscapesGaseous",
+      "file": "Conjectures/Goldbach/GasLpEscapesGaseous.lean",
+      "git_sha": "c9c1b283d9a9329d442c14f6a5e57624ec177946"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasModPFiber",
+      "file": "Conjectures/Goldbach/GasModPFiber.lean",
+      "git_sha": "0a30c20a96acc589b524efd9f5c3748b1c1b452c"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasModularTempered",
+      "file": "Conjectures/Goldbach/GasModularTempered.lean",
+      "git_sha": "8216f21df5114c79b9c47a18904f02bd627ba7ae"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasNuclearIsCompact",
+      "file": "Conjectures/Goldbach/GasNuclearIsCompact.lean",
+      "git_sha": "3654ae3573f92d9f7f0ca4c2ab656d4615f6b02f"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasNullseqDirectSummand",
+      "file": "Conjectures/Goldbach/GasNullseqDirectSummand.lean",
+      "git_sha": "9b1938d95af575a4d36b31c9339eebcbf6868ab9"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasOstrowskiBerkovich",
+      "file": "Conjectures/Goldbach/GasOstrowskiBerkovich.lean",
+      "git_sha": "12bf7048f64216576402fafff82ba013d0d5e0f3"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasPadicKernel",
+      "file": "Conjectures/Goldbach/GasPadicKernel.lean",
+      "git_sha": "d96859c10a8d6a84fdd19ebaeb2294c559e3ac0e"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasPbanachSubaddGaseousInLp",
+      "file": "Conjectures/Goldbach/GasPbanachSubaddGaseousInLp.lean",
+      "git_sha": "dd46d461eeaab2be444bf606ff795296be84bf2d"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasR1limMittagLeffler",
+      "file": "Conjectures/Goldbach/GasR1limMittagLeffler.lean",
+      "git_sha": "116bfd827855f6e2ad1d38e63d381ad41e9c3286"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasR1limPadicNonzero",
+      "file": "Conjectures/Goldbach/GasR1limPadicNonzero.lean",
+      "git_sha": "8a5762ef87334c465eec47e4e3404e6077357f1c"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasSchanuelFlatKerZero",
+      "file": "Conjectures/Goldbach/GasSchanuelFlatKerZero.lean",
+      "git_sha": "b9856287088dd0c60ce9ec001790ab85deb6a5d1"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasScholzeAddForbidsPrimePerm",
+      "file": "Conjectures/Goldbach/GasScholzeAddForbidsPrimePerm.lean",
+      "git_sha": "eb0425178271111bcb8ff0444191e1dc8f1cc67b"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasScholzeAddPositivityRigid",
+      "file": "Conjectures/Goldbach/GasScholzeAddPositivityRigid.lean",
+      "git_sha": "3649c262f9e04aa958a6d24d4615e12fee63070f"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasScholzeAddSignFlipExotic",
+      "file": "Conjectures/Goldbach/GasScholzeAddSignFlipExotic.lean",
+      "git_sha": "e9b744384433d8aa0d7a2018ed3a0683c56ecee7"
+    },
+    {
+      "module": "Conjectures.Goldbach.GasTemperedCauchyClosure",
+      "file": "Conjectures/Goldbach/GasTemperedCauchyClosure.lean",
+      "git_sha": "bfe4f4d35d43e3c37dc445d268615b0aa94d553a"
+    }
+  ],
+  "tasks": [
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-tempered-cauchy-closure",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasTemperedCauchyClosure",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-cyclotomic-units",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasCyclotomicUnits",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-archimedean-kernel",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasArchimedeanKernel",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-padic-kernel",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasPadicKernel",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-mod-p-fiber",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasModPFiber",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-cross-place-comaximal",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasCrossPlaceComaximal",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-modular-tempered",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasModularTempered",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-berkovich-norms",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasBerkovichNorms",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-fixed-radius-ring",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasFixedRadiusRing",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-habiro-cyclotomic-div",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasHabiroCyclotomicDiv",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave1-condensed-gaseous.json",
+      "id": "L-goldbach-gas-light-gaseous-abelian",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasLightGaseousAbelian",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-nullseq-direct-summand",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasNullseqDirectSummand",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-int-light-solid",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasIntLightSolid",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-hom-real-int-zero",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasHomRealIntZero",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-endo-local-limits-ext",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasEndoLocalLimitsExt",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-banach-gaseous-sum",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasBanachGaseousSum",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-harbater-complex-kernel",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasHarbaterComplexKernel",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-harbater-padic-kernel",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasHarbaterPadicKernel",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-harbater-pid",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasHarbaterPid",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-ostrowski-berkovich",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasOstrowskiBerkovich",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave2-foundation-pillars.json",
+      "id": "L-goldbach-gas-habiro-ohtsuki-gluing",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasHabiroOhtsukiGluing",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-prodz-shift-iso",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasProdzShiftIso",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-nullseq-to-prodz-intertwine",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasNullseqToProdzIntertwine",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-solidification-nullseq",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasSolidificationNullseq",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-solid-limit-reduces-to-base",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasSolidLimitReducesToBase",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-profinite-solid-is-prod",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasProfiniteSolidIsProd",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-fp-product-linear-dual",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasFpProductLinearDual",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-mathlib-solid-fp-base",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasMathlibSolidFpBase",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-specker-theorem-int",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasSpeckerTheoremInt",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3a-solid-and-mathlib-todos.json",
+      "id": "L-goldbach-gas-mathlib-solid-int-base",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasMathlibSolidIntBase",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-nuclear-is-compact",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasNuclearIsCompact",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-compact-fredholm-ker-range",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasCompactFredholmKerRange",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-compact-fredholm-coker",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasCompactFredholmCoker",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-nakayama-surj-lift",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasNakayamaSurjLift",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-schanuel-flat-ker-zero",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasSchanuelFlatKerZero",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-pbanach-subadd-gaseous-in-lp",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasPbanachSubaddGaseousInLp",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-lp-escapes-gaseous",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasLpEscapesGaseous",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-blaschke-bounded-holomorphic",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasBlaschkeBoundedHolomorphic",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-bounded-disk-cauchy-tempered",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasBoundedDiskCauchyTempered",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3b-fredholm-and-gaseous-boundary.json",
+      "id": "L-goldbach-gas-vanishing-chain-nonnoetherian",
+      "status": "open",
+      "module": "Conjectures.Goldbach.GasVanishingChainNonnoetherian",
+      "ingested_locally": false
+    },
+    {
+      "wave": "wave3c-homological-and-gestalten.json",
+      "id": "L-goldbach-gas-r1lim-mittag-leffler",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasR1limMittagLeffler",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3c-homological-and-gestalten.json",
+      "id": "L-goldbach-gas-r1lim-padic-nonzero",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasR1limPadicNonzero",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3c-homological-and-gestalten.json",
+      "id": "L-goldbach-gas-deninger-frobenius-rescaling",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasDeningerFrobeniusRescaling",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3c-homological-and-gestalten.json",
+      "id": "L-goldbach-gas-deninger-rat-rigidity",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasDeningerRatRigidity",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3c-homological-and-gestalten.json",
+      "id": "L-goldbach-gas-berkovich-power-flow-action",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasBerkovichPowerFlowAction",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3c-homological-and-gestalten.json",
+      "id": "L-goldbach-gas-scholze-add-forbids-prime-perm",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasScholzeAddForbidsPrimePerm",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3c-homological-and-gestalten.json",
+      "id": "L-goldbach-gas-scholze-add-sign-flip-exotic",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasScholzeAddSignFlipExotic",
+      "ingested_locally": true
+    },
+    {
+      "wave": "wave3c-homological-and-gestalten.json",
+      "id": "L-goldbach-gas-scholze-add-positivity-rigid",
+      "status": "proved",
+      "module": "Conjectures.Goldbach.GasScholzeAddPositivityRigid",
+      "ingested_locally": true
+    }
+  ]
+}
