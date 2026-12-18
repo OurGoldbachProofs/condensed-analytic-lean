@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasWeylAlgebraChar0VsCharp.lean": "1d892ad8025193c777267cb06c33f6a79080d98dea521938896425d75a21b323"
+  },
+  "harvested_at": "2026-12-18T07:17:39Z",
+  "module": "Conjectures.Goldbach.GasWeylAlgebraChar0VsCharp",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "D. Clausen & P. Scholze (arXiv:2605.11731, Lecture XII: D-modules); N. M. Katz, Nilpotent connections and the monodromy theorem (Publ. Math. IHES 39, 1970: p-curvature)",
+  "task_id": "L-goldbach-gas-weyl-algebra-char0-vs-charp",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

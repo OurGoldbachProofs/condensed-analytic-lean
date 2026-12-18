@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasVanishingChainNonnoetherian.lean": "eaddac9edd71bce4e6a9b9dc11f0a0bedd10c6aea863341e8696ff0e0f9d3345"
+  },
+  "harvested_at": "2026-12-18T07:17:39Z",
+  "module": "Conjectures.Goldbach.GasVanishingChainNonnoetherian",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-vanishing-chain-nonnoetherian",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
