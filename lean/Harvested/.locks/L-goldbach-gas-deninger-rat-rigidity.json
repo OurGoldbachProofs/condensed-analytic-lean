@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasDeningerRatRigidity.lean": "128576fe6ddaf331fbd1546f4ad9773f0b4a2aaeafb0fdb96b4b7578aa3da88b"
+  },
+  "harvested_at": "2026-12-18T07:17:22Z",
+  "module": "Conjectures.Goldbach.GasDeningerRatRigidity",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-deninger-rat-rigidity",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
