@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasPadicTateH1drNonzero.lean": "54b4e09f7346832ff714b5860ea385142fa6969ae3abd04ff2f343cd7baf1d1c"
+  },
+  "harvested_at": "2026-12-18T07:17:31Z",
+  "module": "Conjectures.Goldbach.GasPadicTateH1drNonzero",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Monsky & G. Washnitzer, Formal cohomology I (Ann. of Math. 88, 1968); J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025: Why overconvergent dagger algebras are needed for H^1_dR = 0)",
+  "task_id": "L-goldbach-gas-padic-tate-h1dr-nonzero",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
