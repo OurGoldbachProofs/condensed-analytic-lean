@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasTwistorAntipodalNoFixed.lean": "4836d9110cafcafb8352361437a5d7203bd98da3248985155062c5943179db14"
+  },
+  "harvested_at": "2026-12-18T07:17:36Z",
+  "module": "Conjectures.Goldbach.GasTwistorAntipodalNoFixed",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Scholze, Real Local Langlands (2024–2025, Antipodal Galois descent on P^1_C, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf); L. Fargues & J.-M. Fontaine, Courbes et fibrés vectoriels en théorie de Hodge p-adique (Astérisque 406, 2018)",
+  "task_id": "L-goldbach-gas-twistor-antipodal-no-fixed",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
