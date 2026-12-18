@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasProdzShiftIso.lean": "57314e76544138912f8440a6d1a900e377b5464a787ba597a7c298cba69633dc"
+  },
+  "harvested_at": "2026-12-18T07:17:33Z",
+  "module": "Conjectures.Goldbach.GasProdzShiftIso",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-prodz-shift-iso",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
