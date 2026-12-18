@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasTeichmullerLiftPadic.lean": "e9f160d9a8e8d5deace6d5edc1b1a78b529602c545712022dc058e7b8ae37fb8"
+  },
+  "harvested_at": "2026-12-18T07:17:36Z",
+  "module": "Conjectures.Goldbach.GasTeichmullerLiftPadic",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Scholze, Perfectoid spaces (IHES 116, 2012, §3); P. Scholze, Gestalten (2026, Multiplicative monoid lifts on M(Z_p), https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf)",
+  "task_id": "L-goldbach-gas-teichmuller-lift-padic",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
