@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasModPFiber.lean": "72f4369fb018a7846619cab53a96a4c1d6ad5b2e9e895f6323a24f0095534706"
+  },
+  "harvested_at": "2026-12-18T07:17:28Z",
+  "module": "Conjectures.Goldbach.GasModPFiber",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-mod-p-fiber",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
