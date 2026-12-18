@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasBanachGaseousSum.lean": "cf3bdb3f8e9a9d3b592debdb019594958853690f06af38f35336243716275395"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasBanachGaseousSum",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-banach-gaseous-sum",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

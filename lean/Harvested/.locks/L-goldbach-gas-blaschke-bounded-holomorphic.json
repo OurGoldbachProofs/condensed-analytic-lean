@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasBlaschkeBoundedHolomorphic.lean": "6a68840293638d0d60f429e15dc3cbd94593b1173108adc6911b12bfaff2ccd5"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasBlaschkeBoundedHolomorphic",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-blaschke-bounded-holomorphic",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

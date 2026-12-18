@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasBanachDrExpOde.lean": "43b01f0e7b18e6f8e056283aa88178b4e5b526540fb25e70f01fdcbd4c0f01a1"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasBanachDrExpOde",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture XII); J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025)",
+  "task_id": "L-goldbach-gas-banach-dr-exp-ode",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

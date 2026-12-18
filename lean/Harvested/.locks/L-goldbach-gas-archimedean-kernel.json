@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasArchimedeanKernel.lean": "7770df2b42864e52f834493d0d6570edb90e999697e9191fe722658f5815faab"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasArchimedeanKernel",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-archimedean-kernel",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

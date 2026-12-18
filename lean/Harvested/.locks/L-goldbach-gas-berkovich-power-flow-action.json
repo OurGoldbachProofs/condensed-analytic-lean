@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasBerkovichPowerFlowAction.lean": "02dd31956ff7df93229ba9b4a4d16e983c516c028790248d4d6a44ec3df317f1"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasBerkovichPowerFlowAction",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-berkovich-power-flow-action",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

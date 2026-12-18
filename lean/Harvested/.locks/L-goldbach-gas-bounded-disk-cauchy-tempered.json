@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasBoundedDiskCauchyTempered.lean": "61d629171260fdf597e1e523b65a1a380a48d2f8947f40fea4461a7646953aaf"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasBoundedDiskCauchyTempered",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-bounded-disk-cauchy-tempered",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

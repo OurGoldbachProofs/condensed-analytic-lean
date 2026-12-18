@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasCrossPlaceComaximal.lean": "366cf6b8d78424a3aa338bf3523e9e343a24492e092ed13f56d42eda3e01bcf5"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasCrossPlaceComaximal",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-cross-place-comaximal",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

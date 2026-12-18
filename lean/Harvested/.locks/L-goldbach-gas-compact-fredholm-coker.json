@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasCompactFredholmCoker.lean": "a7ea4c080753d9f8a0ae23f143835f535d604a677446f85801fc77ddc1c60541"
+  },
+  "harvested_at": "2026-12-18T07:17:19Z",
+  "module": "Conjectures.Goldbach.GasCompactFredholmCoker",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-compact-fredholm-coker",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
