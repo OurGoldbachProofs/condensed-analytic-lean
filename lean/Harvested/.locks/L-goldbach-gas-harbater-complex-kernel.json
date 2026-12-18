@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasHarbaterComplexKernel.lean": "30da8fa3f03e905047b80167adf29c1eeb8487dc22ec0a25723eb12030cceaa5"
+  },
+  "harvested_at": "2026-12-18T07:17:25Z",
+  "module": "Conjectures.Goldbach.GasHarbaterComplexKernel",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-harbater-complex-kernel",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
