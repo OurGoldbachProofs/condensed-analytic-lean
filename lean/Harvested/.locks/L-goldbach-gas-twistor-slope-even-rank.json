@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasTwistorSlopeEvenRank.lean": "10ba3cad2555be5bb6fd08aec4bce8666f35edb3db845d13188bec15476fb09f"
+  },
+  "harvested_at": "2026-12-18T07:17:36Z",
+  "module": "Conjectures.Goldbach.GasTwistorSlopeEvenRank",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "P. Scholze, Real Local Langlands (Classification of vector bundles on P^1_tw: integer slopes vs half-integer even-rank slopes, https://people.mpim-bonn.mpg.de/scholze/RealLocalLanglands.pdf)",
+  "task_id": "L-goldbach-gas-twistor-slope-even-rank",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
