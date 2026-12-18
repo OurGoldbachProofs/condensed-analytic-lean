@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasNullseqDirectSummand.lean": "5fe7ba77b38d8b8da2c81c113f60e56bcc8d38aa322add9314bc3d5bb642d1a6"
+  },
+  "harvested_at": "2026-12-18T07:17:28Z",
+  "module": "Conjectures.Goldbach.GasNullseqDirectSummand",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-nullseq-direct-summand",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
