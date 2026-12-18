@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasSolidLimitReducesToBase.lean": "ef56a2d767fccfe91d4e805c2e607a64ee2db6061d3bcef910a8bea4292ab044"
+  },
+  "harvested_at": "2026-12-18T07:17:36Z",
+  "module": "Conjectures.Goldbach.GasSolidLimitReducesToBase",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-solid-limit-reduces-to-base",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
