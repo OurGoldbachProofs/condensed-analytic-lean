@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasHarbaterPid.lean": "48f303cb169bc4861d59f9ba83447f3e7190367e8a970ac70c74190e05a50364"
+  },
+  "harvested_at": "2026-12-18T07:17:25Z",
+  "module": "Conjectures.Goldbach.GasHarbaterPid",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-harbater-pid",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
