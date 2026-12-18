@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasPadicExpLogInverse.lean": "ff28ee70e9c68623c40f2c1f8b40dc3ae6e8841e38ae6d995934c367d1689fdb",
+    "Conjectures/Goldbach/OaiDec12B05ExtendedRiemannHypothesis/PadicLogarithmsLog.lean": "2f6b94377956e8e14fabcad3b312a362c5f6e5bceca8c49b94235f570cf20143"
+  },
+  "harvested_at": "2026-12-18T07:17:31Z",
+  "module": "Conjectures.Goldbach.GasPadicExpLogInverse",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025); A. M. Robert, A Course in p-adic Analysis (Ch. 5, §4.2: Isometric isomorphism B(0, r_p) ≃ 1 + B(0, r_p))",
+  "task_id": "L-goldbach-gas-padic-exp-log-inverse",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
