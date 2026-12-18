@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasEilenbergSwindleK0.lean": "7d4f01622ef90c8b8b1709997f5e41351fb8a5e5d61d2b6e392b512bc63c19e4"
+  },
+  "harvested_at": "2026-12-18T07:17:22Z",
+  "module": "Conjectures.Goldbach.GasEilenbergSwindleK0",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "D. Clausen, Continuous K-theory (Masterclass Copenhagen, https://www.math.ku.dk/english/calendar/events/masterclass-continuous-k-theory/Clausen1.pdf); A. Efimov, K-theory and localizing invariants of large categories (arXiv:2405.10390, 2024)",
+  "task_id": "L-goldbach-gas-eilenberg-swindle-k0",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
