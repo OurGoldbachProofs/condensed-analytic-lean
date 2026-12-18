@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasPadicLogRadius.lean": "1762b84482ebe338804d9df67dd8e2e4897dd522254afe37040950061df200c3"
+  },
+  "harvested_at": "2026-12-18T07:17:31Z",
+  "module": "Conjectures.Goldbach.GasPadicLogRadius",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025); A. M. Robert, A Course in p-adic Analysis (Ch. 5, §4.1)",
+  "task_id": "L-goldbach-gas-padic-log-radius",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
