@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasHarbaterPadicKernel.lean": "183d858329051ce23ad44b9182c139d5be73ac593a676154c66ff8fb47c35fa1"
+  },
+  "harvested_at": "2026-12-18T07:17:25Z",
+  "module": "Conjectures.Goldbach.GasHarbaterPadicKernel",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-harbater-padic-kernel",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

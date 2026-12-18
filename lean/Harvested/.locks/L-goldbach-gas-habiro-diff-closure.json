@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasHabiroDiffClosure.lean": "3013c19dc6d17e6e7cfa7e6eb8af978abc34b798f74b217fe1f296e635b42595"
+  },
+  "harvested_at": "2026-12-18T07:17:25Z",
+  "module": "Conjectures.Goldbach.GasHabiroDiffClosure",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "K. Habiro, Cyclotomic completions of polynomial rings (Publ. RIMS 40, 2004, Prop. 6.2); S. Garoufalidis, P. Scholze, C. Wheeler & D. Zagier (2024, §1, https://people.mpim-bonn.mpg.de/scholze/Habiro.pdf)",
+  "task_id": "L-goldbach-gas-habiro-diff-closure",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}

@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasHabiroCyclotomicDiv.lean": "3355191652a38a1a8d5f0b4d67f96abc20772fe6071be7c90cdc31cc418ad83e"
+  },
+  "harvested_at": "2026-12-18T07:17:25Z",
+  "module": "Conjectures.Goldbach.GasHabiroCyclotomicDiv",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "",
+  "task_id": "L-goldbach-gas-habiro-cyclotomic-div",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
