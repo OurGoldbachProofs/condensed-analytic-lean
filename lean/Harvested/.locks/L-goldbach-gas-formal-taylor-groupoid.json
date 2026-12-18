@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Goldbach/GasFormalTaylorGroupoid.lean": "b957112c185bcf1c8f13a673e2cd4bc2437c9af095f96890e087ce6a3894c52c"
+  },
+  "harvested_at": "2026-12-18T07:17:22Z",
+  "module": "Conjectures.Goldbach.GasFormalTaylorGroupoid",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "D. Clausen & P. Scholze, Condensed Mathematics and Complex Geometry (arXiv:2605.11731, Lecture XII: de Rham stacks); J. E. Rodríguez Camargo, Analytic de Rham stacks (arXiv:2510.15196, 2025)",
+  "task_id": "L-goldbach-gas-formal-taylor-groupoid",
+  "upstream_commit": "cb7cf00776a0d12fcff97c4bf916739e51990ea0"
+}
